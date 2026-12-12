@@ -127,6 +127,7 @@ def run_tracking_stability_ablation(demo_videos: List[Path], weights_path: Path)
     total_transitions = 0
     spatial_adjustments = 0
     total_reid_relinks = 0
+    total_shot_cuts = 0
     unique_tracks_total = 0
     track_lengths: List[int] = []
 
@@ -176,6 +177,7 @@ def run_tracking_stability_ablation(demo_videos: List[Path], weights_path: Path)
             fidx += 1
         cap.release()
         total_reid_relinks += refiner.reid_relink_count
+        total_shot_cuts += refiner.shot_cut_count
         unique_tracks_total += len(t_counts)
         track_lengths.extend(list(t_counts.values()))
 
@@ -194,6 +196,7 @@ def run_tracking_stability_ablation(demo_videos: List[Path], weights_path: Path)
         "flip_reduction_pct": round(reduction, 1),
         "spatial_context_adjustments": spatial_adjustments,
         "reid_relinks": total_reid_relinks,
+        "shot_cuts_detected": total_shot_cuts,
     }
     Path("reports/tracking_ablation.json").write_text(json.dumps(ablation, indent=2), encoding="utf-8")
 

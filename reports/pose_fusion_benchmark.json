@@ -1,0 +1,85 @@
+{
+  "num_clips": 9,
+  "modes": {
+    "video_only": {
+      "correct": 8,
+      "total": 9,
+      "accuracy": 0.8889
+    },
+    "video_audio": {
+      "correct": 9,
+      "total": 9,
+      "accuracy": 1.0
+    },
+    "video_audio_pose": {
+      "correct": 9,
+      "total": 9,
+      "accuracy": 1.0
+    }
+  },
+  "per_clip": [
+    {
+      "clip": "w7.mp4",
+      "ground_truth": "Wide",
+      "predicted": "Wide",
+      "confidence": 0.9859,
+      "correct": true
+    },
+    {
+      "clip": "HS0K-7HqCXQ.mp4",
+      "ground_truth": "Wide",
+      "predicted": "Wide",
+      "confidence": 0.9509,
+      "correct": true
+    },
+    {
+      "clip": "LA0q0pihutU.mp4",
+      "ground_truth": "Wide",
+      "predicted": "Wide",
+      "confidence": 0.9775,
+      "correct": true
+    },
+    {
+      "clip": "leg_bye_psl_full.mp4",
+      "ground_truth": "Leg Bye",
+      "predicted": "Leg Bye",
+      "confidence": 0.5593,
+      "correct": true
+    },
+    {
+      "clip": "OOKNXBYfc2Q.mp4",
+      "ground_truth": "Leg Bye",
+      "predicted": "Leg Bye",
+      "confidence": 0.6532,
+      "correct": true
+    },
+    {
+      "clip": "bXKDmlBPU0I.mp4",
+      "ground_truth": "Leg Bye",
+      "predicted": "Leg Bye",
+      "confidence": 0.9591,
+      "correct": true
+    },
+    {
+      "clip": "boundary_four_mcg.mp4",
+      "ground_truth": "Boundary",
+      "predicted": "Boundary",
+      "confidence": 0.8191,
+      "correct": true
+    },
+    {
+      "clip": "boundary_six_ind_eng.mp4",
+      "ground_truth": "Boundary",
+      "predicted": "Boundary",
+      "confidence": 0.9268,
+      "correct": true
+    },
+    {
+      "clip": "hoxVjXgHIHw.mp4",
+      "ground_truth": "Leg Bye",
+      "predicted": "Leg Bye",
+      "confidence": 0.5899,
+      "correct": true
+    }
+  ]
+}

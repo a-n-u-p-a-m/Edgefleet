@@ -1,0 +1,20 @@
+services:
+  edgefleet-cricket-cv:
+    build: .
+    image: edgefleet-cricket-cv:latest
+    container_name: edgefleet-cricket-cv
+    ports:
+      - "8000:8000"
+    environment:
+      - YOLO_CONFIG_DIR=/app/.ultralytics
+    volumes:
+      - ./outputs/webapp_jobs:/app/outputs/webapp_jobs
+    restart: unless-stopped
+    # Uncomment below to enable NVIDIA GPU passthrough on Docker hosts with nvidia-container-toolkit:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]

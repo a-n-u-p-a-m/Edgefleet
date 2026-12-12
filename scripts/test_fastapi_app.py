@@ -98,9 +98,36 @@ def main() -> None:
 
     r_jv = client.get(f"/api/jobs/{job_id}/video")
     r_jj = client.get(f"/api/jobs/{job_id}/annotations/json")
+    r_hl = client.get(f"/api/jobs/{job_id}/highlights")
     assert r_jv.status_code == 200 and len(r_jv.content) > 50_000
     assert r_jj.status_code == 200 and len(r_jj.json()["frames"]) > 10
-    print("[PASS] Job video stream & JSON annotation download verified!")
+    assert r_hl.status_code == 200 and len(r_hl.content) > 10_000
+    print("[PASS] Job video stream, JSON download, and Highlights Auto-Cutter verified!")
+
+    # 6. Side-by-Side Comparison endpoint (/api/compare)
+    with open(sample_vid, "rb") as f:
+        r_cmp = client.post(
+            "/api/compare",
+            files={"file": ("w7.mp4", f, "video/mp4")},
+            data={
+                "detector_a": "player_role_yolo11s.pt", "imgsz_a": "640", "activity_a": "r2plus1d_18",
+                "detector_b": "player_role_yolo11m.pt", "imgsz_b": "768", "activity_b": "ensemble",
+            },
+        )
+    assert r_cmp.status_code == 200, f"POST /api/compare failed: {r_cmp.text}"
+    cmp_id = r_cmp.json()["cmp_id"]
+    cmp_st = None
+    for _ in range(180):
+        st = client.get(f"/api/compare/{cmp_id}").json()
+        if st["status"] in ("completed", "failed"):
+            cmp_st = st
+            break
+        time.sleep(0.5)
+    assert cmp_st is not None and cmp_st["status"] == "completed", f"Compare failed: {cmp_st}"
+    assert client.get(f"/api/compare/{cmp_id}/video/a").status_code == 200
+    assert client.get(f"/api/compare/{cmp_id}/video/b").status_code == 200
+    print(f"[PASS] POST /api/compare -> A={cmp_st['result_a']['video_summary']['predicted_outcome']} ({cmp_st['result_a']['processing_fps']} FPS) "
+          f"vs B={cmp_st['result_b']['video_summary']['predicted_outcome']} ({cmp_st['result_b']['processing_fps']} FPS)")
     print("\nALL FASTAPI INTEGRATION TESTS PASSED!")
 
 

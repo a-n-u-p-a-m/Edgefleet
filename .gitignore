@@ -7,10 +7,11 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
-# Raw / Intermediate Datasets & Base Pretrained Teacher Weights
+# Raw / Intermediate Datasets, Base Weights & Generated ONNX Edge Artifacts
 data/raw/
 data/processed/
 weights/pretrained/
+weights/edge/
 outputs/webapp_jobs/
 *.zip
 *.tar.gz

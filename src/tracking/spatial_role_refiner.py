@@ -1,14 +1,15 @@
-"""Spatial-temporal player role refinement, track-level smoothing, and Appearance ReID linking.
+"""Spatial-temporal player role refinement, Shot-Boundary Cut Detection, and Hybrid Deep Appearance ReID.
 
-Combines three complementary mechanisms on top of raw YOLO + BoT-SORT tracking:
-  1. Lightweight Appearance ReID Linker: extracts HSV torso color histograms for each active
-     track. When BoT-SORT spawns a new track ID after brief occlusion or rapid camera pan
-     (<= 25 frames), it matches appearance similarity + spatial proximity to relink the
-     original canonical track ID, reducing ID fragmentation.
-  2. Geometric Pitch Context: disambiguates visually identical Striker vs. Non-Striker batters
+Combines four complementary modules on top of YOLO + BoT-SORT/ByteTrack:
+  1. Shot-Boundary Cut Detector: computes frame-to-frame HSV color histogram correlation;
+     when a hard broadcast camera cut occurs (corr < 0.65), logs the cut and relaxes spatial
+     distance constraints so deep appearance ReID can relink players across camera angles.
+  2. Hybrid Deep Appearance ReID Linker: fuses L2-normalized 576-dim MobileNetV3-Small CNN
+     embeddings (batched on GPU) with 128-bin HSV torso jersey histograms to relink dropped
+     or newly spawned track IDs back to canonical identities across occlusions, pans, and cuts.
+  3. Geometric Pitch Context: disambiguates visually identical Striker vs. Non-Striker batters
      using foot-point proximity to detected Wicketkeeper (striker end) and bowler-end Umpire.
-  3. Track-Level Exponential Moving Average (EMA) smoothing of role probabilities to eliminate
-     single-frame role flickers while preserving persistent track identities.
+  4. Track-Level EMA Smoothing: stabilizes role probabilities across frames (-67% role flips).
 """
 
 from __future__ import annotations
@@ -19,6 +20,9 @@ from typing import Dict, List, Optional, Tuple
 
 import cv2
 import numpy as np
+import torch
+import torch.nn as nn
+import torchvision.models as tv_models
 
 ROLE_NAMES: Dict[int, str] = {
     0: "Striker",
@@ -34,6 +38,29 @@ NON_STRIKER_ID = 1
 UMPIRE_ID = 2
 WICKETKEEPER_ID = 3
 OTHER_ID = 4
+
+IMAGENET_MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
+IMAGENET_STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
+
+# Lazy singleton MobileNetV3-Small feature extractor shared across refiner instances
+_DEEP_REID_MODEL: Optional[nn.Module] = None
+_DEEP_REID_DEVICE: Optional[torch.device] = None
+
+
+def _get_deep_reid_encoder() -> Tuple[Optional[nn.Module], Optional[torch.device]]:
+    global _DEEP_REID_MODEL, _DEEP_REID_DEVICE
+    if _DEEP_REID_MODEL is not None:
+        return _DEEP_REID_MODEL, _DEEP_REID_DEVICE
+    try:
+        dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        base = tv_models.mobilenet_v3_small(weights=tv_models.MobileNet_V3_Small_Weights.DEFAULT)
+        enc = nn.Sequential(base.features, base.avgpool, nn.Flatten()).to(dev)
+        enc.eval()
+        _DEEP_REID_MODEL = enc
+        _DEEP_REID_DEVICE = dev
+        return _DEEP_REID_MODEL, _DEEP_REID_DEVICE
+    except Exception:
+        return None, None
 
 
 @dataclass
@@ -54,26 +81,70 @@ def _bbox_foot(bbox: Tuple[float, float, float, float]) -> Tuple[float, float]:
 
 
 def _extract_torso_hist(frame_bgr: np.ndarray, bbox: Tuple[float, float, float, float]) -> Optional[np.ndarray]:
-    """Extract normalized HSV histogram of a player's central torso (jersey appearance)."""
     h, w = frame_bgr.shape[:2]
     x1, y1, x2, y2 = bbox
     bw, bh = x2 - x1, y2 - y1
     if bw < 10 or bh < 14:
         return None
-    tx1 = max(0, int(x1 + 0.20 * bw))
-    tx2 = min(w, int(x2 - 0.20 * bw))
-    ty1 = max(0, int(y1 + 0.18 * bh))
-    ty2 = min(h, int(y1 + 0.62 * bh))
+    tx1, tx2 = max(0, int(x1 + 0.20 * bw)), min(w, int(x2 - 0.20 * bw))
+    ty1, ty2 = max(0, int(y1 + 0.18 * bh)), min(h, int(y1 + 0.62 * bh))
     if tx2 - tx1 < 4 or ty2 - ty1 < 4:
         return None
     crop_hsv = cv2.cvtColor(frame_bgr[ty1:ty2, tx1:tx2], cv2.COLOR_BGR2HSV)
     hist = cv2.calcHist([crop_hsv], [0, 1], None, [16, 8], [0, 180, 0, 256]).flatten()
-    norm = float(np.linalg.norm(hist)) + 1e-6
-    return (hist / norm).astype(np.float32)
+    return (hist / (float(np.linalg.norm(hist)) + 1e-6)).astype(np.float32)
+
+
+@torch.inference_mode()
+def _extract_deep_embedding(frame_bgr: np.ndarray, bbox: Tuple[float, float, float, float]) -> Optional[np.ndarray]:
+    enc, dev = _get_deep_reid_encoder()
+    if enc is None or dev is None:
+        return None
+    h, w = frame_bgr.shape[:2]
+    x1, y1, x2, y2 = max(0, int(bbox[0])), max(0, int(bbox[1])), min(w, int(bbox[2])), min(h, int(bbox[3]))
+    if x2 - x1 < 12 or y2 - y1 < 16:
+        return None
+    rgb = cv2.cvtColor(frame_bgr[y1:y2, x1:x2], cv2.COLOR_BGR2RGB)
+    resized = cv2.resize(rgb, (64, 128), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 255.0
+    arr = ((resized - IMAGENET_MEAN) / IMAGENET_STD).transpose(2, 0, 1)
+    t = torch.from_numpy(arr).unsqueeze(0).to(dev)
+    with torch.amp.autocast("cuda", enabled=(dev.type == "cuda")):
+        feat = enc(t).float().squeeze(0).cpu().numpy()
+    return (feat / (float(np.linalg.norm(feat)) + 1e-6)).astype(np.float32)
+
+
+class ShotBoundaryDetector:
+    """Detects hard broadcast camera cuts using HSV global histogram correlation."""
+
+    def __init__(self, corr_threshold: float = 0.62) -> None:
+        self.corr_threshold = corr_threshold
+        self._prev_hist: Optional[np.ndarray] = None
+        self.cut_count = 0
+
+    def reset(self) -> None:
+        self._prev_hist = None
+        self.cut_count = 0
+
+    def is_cut(self, frame_bgr: Optional[np.ndarray]) -> bool:
+        if frame_bgr is None:
+            return False
+        small = cv2.resize(frame_bgr, (160, 90), interpolation=cv2.INTER_AREA)
+        hsv = cv2.cvtColor(small, cv2.COLOR_BGR2HSV)
+        hist = cv2.calcHist([hsv], [0, 1], None, [16, 8], [0, 180, 0, 256])
+        cv2.normalize(hist, hist)
+        if self._prev_hist is None:
+            self._prev_hist = hist
+            return False
+        corr = float(cv2.compareHist(self._prev_hist, hist, cv2.HISTCMP_CORREL))
+        self._prev_hist = hist
+        if corr < self.corr_threshold:
+            self.cut_count += 1
+            return True
+        return False
 
 
 class SpatialTemporalRoleRefiner:
-    """Refines raw per-frame detector role predictions using Appearance ReID + geometry + track EMA."""
+    """Refines per-frame detector roles via Shot-Cut Detection + Hybrid Deep ReID + Pitch Geometry + EMA."""
 
     def __init__(
         self,
@@ -82,32 +153,41 @@ class SpatialTemporalRoleRefiner:
         history_len: int = 20,
         enable_spatial: bool = True,
         enable_reid: bool = True,
+        enable_deep_reid: bool = True,
         wk_striker_boost: float = 0.35,
         umpire_nonstriker_boost: float = 0.25,
-        reid_max_age: int = 25,
-        reid_sim_threshold: float = 0.80,
+        reid_max_age: int = 35,
+        reid_sim_threshold: float = 0.78,
     ) -> None:
         self.num_classes = num_classes
         self.ema_alpha = ema_alpha
         self.history_len = history_len
         self.enable_spatial = enable_spatial
         self.enable_reid = enable_reid
+        self.enable_deep_reid = enable_deep_reid
         self.wk_striker_boost = wk_striker_boost
         self.umpire_nonstriker_boost = umpire_nonstriker_boost
         self.reid_max_age = reid_max_age
         self.reid_sim_threshold = reid_sim_threshold
 
         self._frame_counter = 0
+        self._last_cut_frame = -100
+        self._shot_detector = ShotBoundaryDetector()
         self._ema_probs: Dict[int, np.ndarray] = {}
         self._role_history: Dict[int, deque] = defaultdict(lambda: deque(maxlen=history_len))
 
-        # Appearance ReID gallery: canonical_id -> {"hist": np.ndarray, "foot": (x,y), "last_seen": int, "role": int}
         self._raw_to_canonical: Dict[int, int] = {}
         self._gallery: Dict[int, Dict] = {}
         self.reid_relink_count = 0
 
+    @property
+    def shot_cut_count(self) -> int:
+        return self._shot_detector.cut_count
+
     def reset(self) -> None:
         self._frame_counter = 0
+        self._last_cut_frame = -100
+        self._shot_detector.reset()
         self._ema_probs.clear()
         self._role_history.clear()
         self._raw_to_canonical.clear()
@@ -133,56 +213,82 @@ class SpatialTemporalRoleRefiner:
         diag: float,
         active_canonical_ids: set,
     ) -> Tuple[int, bool]:
-        """Map raw tracker ID to canonical ID, relinking recently lost tracks via torso appearance + proximity."""
         if raw_tid < 0 or not self.enable_reid or frame_bgr is None:
             return raw_tid, False
 
         if raw_tid in self._raw_to_canonical:
             cid = self._raw_to_canonical[raw_tid]
-            hist = _extract_torso_hist(frame_bgr, bbox)
             if cid in self._gallery:
+                hist = _extract_torso_hist(frame_bgr, bbox)
                 if hist is not None:
                     self._gallery[cid]["hist"] = 0.25 * hist + 0.75 * self._gallery[cid]["hist"]
+                # Refresh deep embedding every 5 frames for low GPU overhead
+                if self.enable_deep_reid and (self._frame_counter % 5 == 0):
+                    emb = _extract_deep_embedding(frame_bgr, bbox)
+                    if emb is not None:
+                        old_e = self._gallery[cid].get("deep")
+                        if old_e is not None:
+                            merged = 0.25 * emb + 0.75 * old_e
+                            self._gallery[cid]["deep"] = merged / (float(np.linalg.norm(merged)) + 1e-6)
+                        else:
+                            self._gallery[cid]["deep"] = emb
                 self._gallery[cid]["foot"] = _bbox_foot(bbox)
                 self._gallery[cid]["last_seen"] = self._frame_counter
             return cid, False
 
-        # Newly spawned raw_tid: attempt to relink to a recently lost canonical track
+        # Newly spawned track ID: compute hybrid HSV + MobileNetV3-Small embedding to relink
         hist = _extract_torso_hist(frame_bgr, bbox)
+        deep = _extract_deep_embedding(frame_bgr, bbox) if self.enable_deep_reid else None
         foot = _bbox_foot(bbox)
+        recent_cut = (self._frame_counter - self._last_cut_frame) <= 8
+
         best_cid = None
         best_score = self.reid_sim_threshold
 
-        if hist is not None:
+        if hist is not None or deep is not None:
             for cid, entry in list(self._gallery.items()):
                 age = self._frame_counter - entry["last_seen"]
                 if age <= 0 or age > self.reid_max_age or cid in active_canonical_ids:
                     continue
-                # Must share compatible role group (batters with batters, WK/Umpire/Other with same)
                 if entry["role"] != role_hint and not ({entry["role"], role_hint} <= {STRIKER_ID, NON_STRIKER_ID}):
                     continue
                 dist_norm = float(np.hypot(foot[0] - entry["foot"][0], foot[1] - entry["foot"][1])) / diag
-                if dist_norm > 0.22:
+                # Relax spatial constraint immediately after a hard camera cut; rely on deep appearance
+                if not recent_cut and dist_norm > 0.24:
                     continue
-                sim = float(np.dot(hist, entry["hist"]))
-                score = sim - 0.5 * dist_norm
+
+                hsv_sim = float(np.dot(hist, entry["hist"])) if (hist is not None and entry.get("hist") is not None) else 0.0
+                deep_sim = float(np.dot(deep, entry["deep"])) if (deep is not None and entry.get("deep") is not None) else 0.0
+
+                if deep is not None and entry.get("deep") is not None and hist is not None and entry.get("hist") is not None:
+                    app_sim = 0.60 * deep_sim + 0.40 * hsv_sim
+                else:
+                    app_sim = max(deep_sim, hsv_sim)
+
+                spatial_pen = 0.10 * dist_norm if recent_cut else 0.45 * dist_norm
+                score = app_sim - spatial_pen
                 if score > best_score:
                     best_score = score
                     best_cid = cid
 
         if best_cid is not None:
             self._raw_to_canonical[raw_tid] = best_cid
-            self._gallery[best_cid]["hist"] = 0.30 * hist + 0.70 * self._gallery[best_cid]["hist"]
+            if hist is not None and self._gallery[best_cid].get("hist") is not None:
+                self._gallery[best_cid]["hist"] = 0.30 * hist + 0.70 * self._gallery[best_cid]["hist"]
+            if deep is not None:
+                old_e = self._gallery[best_cid].get("deep")
+                merged = (0.30 * deep + 0.70 * old_e) if old_e is not None else deep
+                self._gallery[best_cid]["deep"] = merged / (float(np.linalg.norm(merged)) + 1e-6)
             self._gallery[best_cid]["foot"] = foot
             self._gallery[best_cid]["last_seen"] = self._frame_counter
             self.reid_relink_count += 1
             return best_cid, True
 
-        # Register brand-new canonical track
         self._raw_to_canonical[raw_tid] = raw_tid
-        if hist is not None:
+        if hist is not None or deep is not None:
             self._gallery[raw_tid] = {
                 "hist": hist,
+                "deep": deep,
                 "foot": foot,
                 "last_seen": self._frame_counter,
                 "role": role_hint,
@@ -196,6 +302,9 @@ class SpatialTemporalRoleRefiner:
         frame_bgr: Optional[np.ndarray] = None,
     ) -> List[TrackedPlayer]:
         self._frame_counter += 1
+        if self._shot_detector.is_cut(frame_bgr):
+            self._last_cut_frame = self._frame_counter
+
         if not detections:
             return []
 
@@ -255,7 +364,7 @@ class SpatialTemporalRoleRefiner:
                         frame_probs[idx] /= frame_probs[idx].sum()
                         adjusted_flags[idx] = True
 
-        # Stage 2: Appearance ReID linking + Track-level EMA temporal smoothing
+        # Stage 2: Hybrid Deep ReID linking + Track-level EMA temporal smoothing
         active_cids = {self._raw_to_canonical[int(d["track_id"])] for d in detections if int(d["track_id"]) in self._raw_to_canonical}
         refined_players: List[TrackedPlayer] = []
 

@@ -6,26 +6,41 @@
     480
   ],
   "total_frames_processed": 254,
-  "processing_fps": 26.65,
+  "processing_fps": 23.36,
   "reid_relinks": 7,
+  "shot_cuts_detected": 1,
+  "models_used": {
+    "player_detector": "player_role_yolo11s.pt",
+    "det_imgsz": 640,
+    "tracker": "botsort",
+    "activity_model": "ensemble",
+    "pose_enabled": true,
+    "audio_enabled": true,
+    "spatial_refiner": true,
+    "reid_enabled": true,
+    "ball_trail": true
+  },
   "models_active": {
     "device": "cuda",
     "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
-    "player_detector": "player_role_yolo11s",
+    "player_detector": "player_role_yolo11s.pt",
+    "cached_detectors": [
+      "player_role_yolo11s.pt"
+    ],
     "video_primary": "r2plus1d_18",
     "video_ensemble": "convnext_bigru",
     "umpire_pose_mlp": true,
     "audio_cnn": true
   },
   "stage_ms_per_frame": {
-    "detect_track": 16.09,
-    "pose": 1.27,
-    "video_act": 12.14,
-    "render": 4.65
+    "detect_track": 20.85,
+    "pose": 1.3,
+    "video_act": 12.52,
+    "render": 4.81
   },
   "video_summary": {
     "predicted_outcome": "Leg Bye",
-    "peak_confidence": 0.9863,
+    "peak_confidence": 0.5593,
     "event_interval_sec": [
       0.267,
       8.451
@@ -288,15 +303,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8935,
+        "confidence": 0.4711,
         "probabilities": {
-          "Normal": 0.0743,
+          "Normal": 0.1433,
           "Wide": 0.0172,
-          "Leg Bye": 0.8935,
-          "Boundary": 0.0149
+          "Leg Bye": 0.4711,
+          "Boundary": 0.3684
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -373,15 +388,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8956,
+        "confidence": 0.4732,
         "probabilities": {
-          "Normal": 0.0715,
+          "Normal": 0.1405,
           "Wide": 0.0175,
-          "Leg Bye": 0.8956,
-          "Boundary": 0.0154
+          "Leg Bye": 0.4732,
+          "Boundary": 0.3689
         },
         "cue_source": "video",
-        "event_triggered": true
+        "event_triggered": false
       },
       "players": [
         {
@@ -471,15 +486,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8947,
+        "confidence": 0.4723,
         "probabilities": {
-          "Normal": 0.0723,
+          "Normal": 0.1412,
           "Wide": 0.0175,
-          "Leg Bye": 0.8947,
-          "Boundary": 0.0155
+          "Leg Bye": 0.4723,
+          "Boundary": 0.369
         },
         "cue_source": "video",
-        "event_triggered": true
+        "event_triggered": false
       },
       "players": [
         {
@@ -569,15 +584,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8925,
+        "confidence": 0.4702,
         "probabilities": {
-          "Normal": 0.0744,
+          "Normal": 0.1433,
           "Wide": 0.0175,
-          "Leg Bye": 0.8925,
-          "Boundary": 0.0156
+          "Leg Bye": 0.4702,
+          "Boundary": 0.369
         },
         "cue_source": "video",
-        "event_triggered": true
+        "event_triggered": false
       },
       "players": [
         {
@@ -654,15 +669,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8896,
+        "confidence": 0.4683,
         "probabilities": {
-          "Normal": 0.0734,
-          "Wide": 0.0233,
-          "Leg Bye": 0.8896,
-          "Boundary": 0.0137
+          "Normal": 0.1417,
+          "Wide": 0.0243,
+          "Leg Bye": 0.4683,
+          "Boundary": 0.3658
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -752,15 +767,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8878,
+        "confidence": 0.4672,
         "probabilities": {
-          "Normal": 0.0724,
-          "Wide": 0.0274,
-          "Leg Bye": 0.8878,
-          "Boundary": 0.0124
+          "Normal": 0.1401,
+          "Wide": 0.029,
+          "Leg Bye": 0.4672,
+          "Boundary": 0.3637
         },
         "cue_source": "video",
-        "event_triggered": true
+        "event_triggered": false
       },
       "players": [
         {
@@ -850,15 +865,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8918,
+        "confidence": 0.4717,
         "probabilities": {
-          "Normal": 0.0725,
-          "Wide": 0.0225,
-          "Leg Bye": 0.8918,
-          "Boundary": 0.0132
+          "Normal": 0.1399,
+          "Wide": 0.0245,
+          "Leg Bye": 0.4717,
+          "Boundary": 0.3638
         },
         "cue_source": "video",
-        "event_triggered": true
+        "event_triggered": false
       },
       "players": [
         {
@@ -961,15 +976,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8945,
+        "confidence": 0.4746,
         "probabilities": {
-          "Normal": 0.0725,
-          "Wide": 0.0194,
-          "Leg Bye": 0.8945,
-          "Boundary": 0.0137
+          "Normal": 0.1397,
+          "Wide": 0.0217,
+          "Leg Bye": 0.4746,
+          "Boundary": 0.364
         },
         "cue_source": "video",
-        "event_triggered": true
+        "event_triggered": false
       },
       "players": [
         {
@@ -1072,15 +1087,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8915,
+        "confidence": 0.4722,
         "probabilities": {
-          "Normal": 0.0667,
-          "Wide": 0.0288,
-          "Leg Bye": 0.8915,
-          "Boundary": 0.013
+          "Normal": 0.1353,
+          "Wide": 0.0316,
+          "Leg Bye": 0.4722,
+          "Boundary": 0.3608
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -1183,15 +1198,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8879,
+        "confidence": 0.469,
         "probabilities": {
-          "Normal": 0.0637,
-          "Wide": 0.036,
-          "Leg Bye": 0.8879,
-          "Boundary": 0.0124
+          "Normal": 0.1331,
+          "Wide": 0.0392,
+          "Leg Bye": 0.469,
+          "Boundary": 0.3586
         },
         "cue_source": "video",
-        "event_triggered": true
+        "event_triggered": false
       },
       "players": [
         {
@@ -1294,15 +1309,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8863,
+        "confidence": 0.4677,
         "probabilities": {
-          "Normal": 0.0651,
-          "Wide": 0.0365,
-          "Leg Bye": 0.8863,
-          "Boundary": 0.0121
+          "Normal": 0.1351,
+          "Wide": 0.04,
+          "Leg Bye": 0.4677,
+          "Boundary": 0.3573
         },
         "cue_source": "video",
-        "event_triggered": true
+        "event_triggered": false
       },
       "players": [
         {
@@ -1392,15 +1407,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8853,
+        "confidence": 0.4669,
         "probabilities": {
-          "Normal": 0.0655,
-          "Wide": 0.0373,
-          "Leg Bye": 0.8853,
-          "Boundary": 0.0119
+          "Normal": 0.1359,
+          "Wide": 0.0408,
+          "Leg Bye": 0.4669,
+          "Boundary": 0.3564
         },
         "cue_source": "video",
-        "event_triggered": true
+        "event_triggered": false
       },
       "players": [
         {
@@ -1490,15 +1505,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.7682,
+        "confidence": 0.4041,
         "probabilities": {
-          "Normal": 0.0676,
-          "Wide": 0.153,
-          "Leg Bye": 0.7682,
-          "Boundary": 0.0113
+          "Normal": 0.1337,
+          "Wide": 0.156,
+          "Leg Bye": 0.4041,
+          "Boundary": 0.3062
         },
-        "cue_source": "ensemble+umpire_pose",
-        "event_triggered": true
+        "cue_source": "ensemble+umpire_pose+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -1573,17 +1588,17 @@
       "frame_idx": 21,
       "timestamp_sec": 0.701,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.6921,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.1291,
         "probabilities": {
-          "Normal": 0.0657,
-          "Wide": 0.2315,
-          "Leg Bye": 0.6921,
-          "Boundary": 0.0108
+          "Normal": 0.1291,
+          "Wide": 0.234,
+          "Leg Bye": 0.3634,
+          "Boundary": 0.2735
         },
         "cue_source": "video+umpire_pose",
-        "event_triggered": true
+        "event_triggered": false
       },
       "players": [
         {
@@ -1658,17 +1673,17 @@
       "frame_idx": 22,
       "timestamp_sec": 0.735,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.6429,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.1315,
         "probabilities": {
-          "Normal": 0.0699,
-          "Wide": 0.2766,
-          "Leg Bye": 0.6429,
-          "Boundary": 0.0106
+          "Normal": 0.1315,
+          "Wide": 0.2789,
+          "Leg Bye": 0.3372,
+          "Boundary": 0.2524
         },
         "cue_source": "video+umpire_pose",
-        "event_triggered": true
+        "event_triggered": false
       },
       "players": [
         {
@@ -1743,17 +1758,17 @@
       "frame_idx": 23,
       "timestamp_sec": 0.768,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.6111,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.1335,
         "probabilities": {
-          "Normal": 0.073,
-          "Wide": 0.3056,
-          "Leg Bye": 0.6111,
-          "Boundary": 0.0103
+          "Normal": 0.1335,
+          "Wide": 0.3077,
+          "Leg Bye": 0.3203,
+          "Boundary": 0.2386
         },
         "cue_source": "video+umpire_pose",
-        "event_triggered": true
+        "event_triggered": false
       },
       "players": [
         {
@@ -1828,17 +1843,17 @@
       "frame_idx": 24,
       "timestamp_sec": 0.802,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.5902,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.1349,
         "probabilities": {
-          "Normal": 0.0679,
-          "Wide": 0.3321,
-          "Leg Bye": 0.5902,
-          "Boundary": 0.0099
+          "Normal": 0.1349,
+          "Wide": 0.3342,
+          "Leg Bye": 0.3011,
+          "Boundary": 0.2298
         },
-        "cue_source": "ensemble+umpire_pose",
-        "event_triggered": true
+        "cue_source": "ensemble+umpire_pose+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -1913,17 +1928,17 @@
       "frame_idx": 25,
       "timestamp_sec": 0.835,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.5769,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.1433,
         "probabilities": {
-          "Normal": 0.0721,
-          "Wide": 0.3414,
-          "Leg Bye": 0.5769,
-          "Boundary": 0.0097
+          "Normal": 0.1433,
+          "Wide": 0.3435,
+          "Leg Bye": 0.2889,
+          "Boundary": 0.2243
         },
         "cue_source": "video+umpire_pose",
-        "event_triggered": true
+        "event_triggered": false
       },
       "players": [
         {
@@ -2011,17 +2026,17 @@
       "frame_idx": 26,
       "timestamp_sec": 0.868,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.6829,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.1567,
         "probabilities": {
-          "Normal": 0.0651,
-          "Wide": 0.2415,
-          "Leg Bye": 0.6829,
-          "Boundary": 0.0105
+          "Normal": 0.1567,
+          "Wide": 0.244,
+          "Leg Bye": 0.332,
+          "Boundary": 0.2673
         },
         "cue_source": "video",
-        "event_triggered": true
+        "event_triggered": false
       },
       "players": [
         {
@@ -2096,17 +2111,17 @@
       "frame_idx": 27,
       "timestamp_sec": 0.902,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.6371,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.1548,
         "probabilities": {
-          "Normal": 0.0675,
-          "Wide": 0.2852,
-          "Leg Bye": 0.6371,
-          "Boundary": 0.0101
+          "Normal": 0.1548,
+          "Wide": 0.2876,
+          "Leg Bye": 0.309,
+          "Boundary": 0.2487
         },
         "cue_source": "video+umpire_pose",
-        "event_triggered": true
+        "event_triggered": false
       },
       "players": [
         {
@@ -2181,17 +2196,17 @@
       "frame_idx": 28,
       "timestamp_sec": 0.935,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.6067,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.1551,
         "probabilities": {
-          "Normal": 0.0721,
-          "Wide": 0.311,
-          "Leg Bye": 0.6067,
-          "Boundary": 0.0103
+          "Normal": 0.1551,
+          "Wide": 0.3131,
+          "Leg Bye": 0.2969,
+          "Boundary": 0.2349
         },
-        "cue_source": "ensemble+umpire_pose",
-        "event_triggered": true
+        "cue_source": "ensemble+umpire_pose+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -2266,17 +2281,17 @@
       "frame_idx": 29,
       "timestamp_sec": 0.969,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.6067,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.1551,
         "probabilities": {
-          "Normal": 0.0721,
-          "Wide": 0.311,
-          "Leg Bye": 0.6067,
-          "Boundary": 0.0103
+          "Normal": 0.1551,
+          "Wide": 0.3131,
+          "Leg Bye": 0.2969,
+          "Boundary": 0.2349
         },
-        "cue_source": "ensemble+umpire_pose",
-        "event_triggered": true
+        "cue_source": "ensemble+umpire_pose+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -2351,17 +2366,17 @@
       "frame_idx": 30,
       "timestamp_sec": 1.002,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.6067,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.1551,
         "probabilities": {
-          "Normal": 0.0721,
-          "Wide": 0.311,
-          "Leg Bye": 0.6067,
-          "Boundary": 0.0103
+          "Normal": 0.1551,
+          "Wide": 0.3131,
+          "Leg Bye": 0.2969,
+          "Boundary": 0.2349
         },
-        "cue_source": "ensemble+umpire_pose",
-        "event_triggered": true
+        "cue_source": "ensemble+umpire_pose+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -2449,17 +2464,17 @@
       "frame_idx": 31,
       "timestamp_sec": 1.036,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.6067,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.1551,
         "probabilities": {
-          "Normal": 0.0721,
-          "Wide": 0.311,
-          "Leg Bye": 0.6067,
-          "Boundary": 0.0103
+          "Normal": 0.1551,
+          "Wide": 0.3131,
+          "Leg Bye": 0.2969,
+          "Boundary": 0.2349
         },
-        "cue_source": "ensemble+umpire_pose",
-        "event_triggered": true
+        "cue_source": "ensemble+umpire_pose+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -2547,17 +2562,17 @@
       "frame_idx": 32,
       "timestamp_sec": 1.069,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.7321,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.1542,
         "probabilities": {
-          "Normal": 0.0509,
-          "Wide": 0.2053,
-          "Leg Bye": 0.7321,
-          "Boundary": 0.0117
+          "Normal": 0.1542,
+          "Wide": 0.2075,
+          "Leg Bye": 0.3525,
+          "Boundary": 0.2858
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -2632,17 +2647,17 @@
       "frame_idx": 33,
       "timestamp_sec": 1.102,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.7321,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.1542,
         "probabilities": {
-          "Normal": 0.0509,
-          "Wide": 0.2053,
-          "Leg Bye": 0.7321,
-          "Boundary": 0.0117
+          "Normal": 0.1542,
+          "Wide": 0.2075,
+          "Leg Bye": 0.3525,
+          "Boundary": 0.2858
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -2730,17 +2745,17 @@
       "frame_idx": 34,
       "timestamp_sec": 1.136,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.7321,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.1542,
         "probabilities": {
-          "Normal": 0.0509,
-          "Wide": 0.2053,
-          "Leg Bye": 0.7321,
-          "Boundary": 0.0117
+          "Normal": 0.1542,
+          "Wide": 0.2075,
+          "Leg Bye": 0.3525,
+          "Boundary": 0.2858
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -2804,15 +2819,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.7887,
+        "confidence": 0.3815,
         "probabilities": {
-          "Normal": 0.0593,
-          "Wide": 0.1384,
-          "Leg Bye": 0.7887,
-          "Boundary": 0.0136
+          "Normal": 0.1709,
+          "Wide": 0.1406,
+          "Leg Bye": 0.3815,
+          "Boundary": 0.307
         },
         "cue_source": "video",
-        "event_triggered": true
+        "event_triggered": false
       },
       "players": [
         {
@@ -2887,17 +2902,17 @@
       "frame_idx": 36,
       "timestamp_sec": 1.203,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.7034,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.1912,
         "probabilities": {
-          "Normal": 0.0868,
-          "Wide": 0.1969,
-          "Leg Bye": 0.7034,
-          "Boundary": 0.013
+          "Normal": 0.1912,
+          "Wide": 0.1982,
+          "Leg Bye": 0.3414,
+          "Boundary": 0.2692
         },
-        "cue_source": "ensemble+umpire_pose",
-        "event_triggered": true
+        "cue_source": "ensemble+umpire_pose+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -2972,17 +2987,17 @@
       "frame_idx": 37,
       "timestamp_sec": 1.236,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.7034,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.1912,
         "probabilities": {
-          "Normal": 0.0868,
-          "Wide": 0.1969,
-          "Leg Bye": 0.7034,
-          "Boundary": 0.013
+          "Normal": 0.1912,
+          "Wide": 0.1982,
+          "Leg Bye": 0.3414,
+          "Boundary": 0.2692
         },
-        "cue_source": "ensemble+umpire_pose",
-        "event_triggered": true
+        "cue_source": "ensemble+umpire_pose+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -3057,17 +3072,17 @@
       "frame_idx": 38,
       "timestamp_sec": 1.269,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.7034,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.1912,
         "probabilities": {
-          "Normal": 0.0868,
-          "Wide": 0.1969,
-          "Leg Bye": 0.7034,
-          "Boundary": 0.013
+          "Normal": 0.1912,
+          "Wide": 0.1982,
+          "Leg Bye": 0.3414,
+          "Boundary": 0.2692
         },
-        "cue_source": "ensemble+umpire_pose",
-        "event_triggered": true
+        "cue_source": "ensemble+umpire_pose+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -3155,17 +3170,17 @@
       "frame_idx": 39,
       "timestamp_sec": 1.303,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.7034,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.1912,
         "probabilities": {
-          "Normal": 0.0868,
-          "Wide": 0.1969,
-          "Leg Bye": 0.7034,
-          "Boundary": 0.013
+          "Normal": 0.1912,
+          "Wide": 0.1982,
+          "Leg Bye": 0.3414,
+          "Boundary": 0.2692
         },
-        "cue_source": "ensemble+umpire_pose",
-        "event_triggered": true
+        "cue_source": "ensemble+umpire_pose+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -3253,17 +3268,17 @@
       "frame_idx": 40,
       "timestamp_sec": 1.336,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.7909,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.2049,
         "probabilities": {
-          "Normal": 0.0635,
-          "Wide": 0.1324,
-          "Leg Bye": 0.7909,
-          "Boundary": 0.0133
+          "Normal": 0.2049,
+          "Wide": 0.1336,
+          "Leg Bye": 0.3599,
+          "Boundary": 0.3016
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -3338,17 +3353,17 @@
       "frame_idx": 41,
       "timestamp_sec": 1.37,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.7909,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.2049,
         "probabilities": {
-          "Normal": 0.0635,
-          "Wide": 0.1324,
-          "Leg Bye": 0.7909,
-          "Boundary": 0.0133
+          "Normal": 0.2049,
+          "Wide": 0.1336,
+          "Leg Bye": 0.3599,
+          "Boundary": 0.3016
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -3423,17 +3438,17 @@
       "frame_idx": 42,
       "timestamp_sec": 1.403,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.7909,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.2049,
         "probabilities": {
-          "Normal": 0.0635,
-          "Wide": 0.1324,
-          "Leg Bye": 0.7909,
-          "Boundary": 0.0133
+          "Normal": 0.2049,
+          "Wide": 0.1336,
+          "Leg Bye": 0.3599,
+          "Boundary": 0.3016
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -3508,17 +3523,17 @@
       "frame_idx": 43,
       "timestamp_sec": 1.436,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.7909,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.2049,
         "probabilities": {
-          "Normal": 0.0635,
-          "Wide": 0.1324,
-          "Leg Bye": 0.7909,
-          "Boundary": 0.0133
+          "Normal": 0.2049,
+          "Wide": 0.1336,
+          "Leg Bye": 0.3599,
+          "Boundary": 0.3016
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -3595,15 +3610,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8451,
+        "confidence": 0.3813,
         "probabilities": {
-          "Normal": 0.0496,
-          "Wide": 0.0921,
-          "Leg Bye": 0.8451,
-          "Boundary": 0.0132
+          "Normal": 0.2018,
+          "Wide": 0.0925,
+          "Leg Bye": 0.3813,
+          "Boundary": 0.3244
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -3680,15 +3695,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8451,
+        "confidence": 0.3813,
         "probabilities": {
-          "Normal": 0.0496,
-          "Wide": 0.0921,
-          "Leg Bye": 0.8451,
-          "Boundary": 0.0132
+          "Normal": 0.2018,
+          "Wide": 0.0925,
+          "Leg Bye": 0.3813,
+          "Boundary": 0.3244
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -3765,15 +3780,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8451,
+        "confidence": 0.3813,
         "probabilities": {
-          "Normal": 0.0496,
-          "Wide": 0.0921,
-          "Leg Bye": 0.8451,
-          "Boundary": 0.0132
+          "Normal": 0.2018,
+          "Wide": 0.0925,
+          "Leg Bye": 0.3813,
+          "Boundary": 0.3244
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -3850,15 +3865,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8451,
+        "confidence": 0.3813,
         "probabilities": {
-          "Normal": 0.0496,
-          "Wide": 0.0921,
-          "Leg Bye": 0.8451,
-          "Boundary": 0.0132
+          "Normal": 0.2018,
+          "Wide": 0.0925,
+          "Leg Bye": 0.3813,
+          "Boundary": 0.3244
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -3948,15 +3963,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8754,
+        "confidence": 0.3842,
         "probabilities": {
-          "Normal": 0.0454,
-          "Wide": 0.0659,
-          "Leg Bye": 0.8754,
-          "Boundary": 0.0134
+          "Normal": 0.2054,
+          "Wide": 0.0658,
+          "Leg Bye": 0.3842,
+          "Boundary": 0.3446
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -4023,15 +4038,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8754,
+        "confidence": 0.3842,
         "probabilities": {
-          "Normal": 0.0454,
-          "Wide": 0.0659,
-          "Leg Bye": 0.8754,
-          "Boundary": 0.0134
+          "Normal": 0.2054,
+          "Wide": 0.0658,
+          "Leg Bye": 0.3842,
+          "Boundary": 0.3446
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -4098,15 +4113,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8754,
+        "confidence": 0.3842,
         "probabilities": {
-          "Normal": 0.0454,
-          "Wide": 0.0659,
-          "Leg Bye": 0.8754,
-          "Boundary": 0.0134
+          "Normal": 0.2054,
+          "Wide": 0.0658,
+          "Leg Bye": 0.3842,
+          "Boundary": 0.3446
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -4173,15 +4188,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8754,
+        "confidence": 0.3842,
         "probabilities": {
-          "Normal": 0.0454,
-          "Wide": 0.0659,
-          "Leg Bye": 0.8754,
-          "Boundary": 0.0134
+          "Normal": 0.2054,
+          "Wide": 0.0658,
+          "Leg Bye": 0.3842,
+          "Boundary": 0.3446
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -4261,15 +4276,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8938,
+        "confidence": 0.389,
         "probabilities": {
-          "Normal": 0.0431,
-          "Wide": 0.0489,
-          "Leg Bye": 0.8938,
-          "Boundary": 0.0143
+          "Normal": 0.2163,
+          "Wide": 0.049,
+          "Leg Bye": 0.389,
+          "Boundary": 0.3457
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -4336,15 +4351,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8938,
+        "confidence": 0.389,
         "probabilities": {
-          "Normal": 0.0431,
-          "Wide": 0.0489,
-          "Leg Bye": 0.8938,
-          "Boundary": 0.0143
+          "Normal": 0.2163,
+          "Wide": 0.049,
+          "Leg Bye": 0.389,
+          "Boundary": 0.3457
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -4408,15 +4423,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8938,
+        "confidence": 0.389,
         "probabilities": {
-          "Normal": 0.0431,
-          "Wide": 0.0489,
-          "Leg Bye": 0.8938,
-          "Boundary": 0.0143
+          "Normal": 0.2163,
+          "Wide": 0.049,
+          "Leg Bye": 0.389,
+          "Boundary": 0.3457
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -4467,15 +4482,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8938,
+        "confidence": 0.389,
         "probabilities": {
-          "Normal": 0.0431,
-          "Wide": 0.0489,
-          "Leg Bye": 0.8938,
-          "Boundary": 0.0143
+          "Normal": 0.2163,
+          "Wide": 0.049,
+          "Leg Bye": 0.389,
+          "Boundary": 0.3457
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -4516,15 +4531,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9094,
+        "confidence": 0.3943,
         "probabilities": {
-          "Normal": 0.0393,
-          "Wide": 0.0359,
-          "Leg Bye": 0.9094,
-          "Boundary": 0.0154
+          "Normal": 0.2239,
+          "Wide": 0.0368,
+          "Leg Bye": 0.3943,
+          "Boundary": 0.3451
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -4565,15 +4580,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9094,
+        "confidence": 0.3943,
         "probabilities": {
-          "Normal": 0.0393,
-          "Wide": 0.0359,
-          "Leg Bye": 0.9094,
-          "Boundary": 0.0154
+          "Normal": 0.2239,
+          "Wide": 0.0368,
+          "Leg Bye": 0.3943,
+          "Boundary": 0.3451
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -4614,15 +4629,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9094,
+        "confidence": 0.3943,
         "probabilities": {
-          "Normal": 0.0393,
-          "Wide": 0.0359,
-          "Leg Bye": 0.9094,
-          "Boundary": 0.0154
+          "Normal": 0.2239,
+          "Wide": 0.0368,
+          "Leg Bye": 0.3943,
+          "Boundary": 0.3451
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -4663,15 +4678,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9094,
+        "confidence": 0.3943,
         "probabilities": {
-          "Normal": 0.0393,
-          "Wide": 0.0359,
-          "Leg Bye": 0.9094,
-          "Boundary": 0.0154
+          "Normal": 0.2239,
+          "Wide": 0.0368,
+          "Leg Bye": 0.3943,
+          "Boundary": 0.3451
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -4712,15 +4727,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9222,
+        "confidence": 0.393,
         "probabilities": {
-          "Normal": 0.0344,
-          "Wide": 0.0274,
-          "Leg Bye": 0.9222,
-          "Boundary": 0.0161
+          "Normal": 0.2245,
+          "Wide": 0.03,
+          "Leg Bye": 0.393,
+          "Boundary": 0.3524
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -4761,15 +4776,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9222,
+        "confidence": 0.393,
         "probabilities": {
-          "Normal": 0.0344,
-          "Wide": 0.0274,
-          "Leg Bye": 0.9222,
-          "Boundary": 0.0161
+          "Normal": 0.2245,
+          "Wide": 0.03,
+          "Leg Bye": 0.393,
+          "Boundary": 0.3524
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -4807,15 +4822,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9222,
+        "confidence": 0.393,
         "probabilities": {
-          "Normal": 0.0344,
-          "Wide": 0.0274,
-          "Leg Bye": 0.9222,
-          "Boundary": 0.0161
+          "Normal": 0.2245,
+          "Wide": 0.03,
+          "Leg Bye": 0.393,
+          "Boundary": 0.3524
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -4853,15 +4868,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9222,
+        "confidence": 0.393,
         "probabilities": {
-          "Normal": 0.0344,
-          "Wide": 0.0274,
-          "Leg Bye": 0.9222,
-          "Boundary": 0.0161
+          "Normal": 0.2245,
+          "Wide": 0.03,
+          "Leg Bye": 0.393,
+          "Boundary": 0.3524
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -4899,15 +4914,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9277,
+        "confidence": 0.3876,
         "probabilities": {
-          "Normal": 0.0343,
-          "Wide": 0.0215,
-          "Leg Bye": 0.9277,
-          "Boundary": 0.0165
+          "Normal": 0.2319,
+          "Wide": 0.0247,
+          "Leg Bye": 0.3876,
+          "Boundary": 0.3558
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -4945,15 +4960,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9277,
+        "confidence": 0.3876,
         "probabilities": {
-          "Normal": 0.0343,
-          "Wide": 0.0215,
-          "Leg Bye": 0.9277,
-          "Boundary": 0.0165
+          "Normal": 0.2319,
+          "Wide": 0.0247,
+          "Leg Bye": 0.3876,
+          "Boundary": 0.3558
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -4991,15 +5006,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9277,
+        "confidence": 0.3876,
         "probabilities": {
-          "Normal": 0.0343,
-          "Wide": 0.0215,
-          "Leg Bye": 0.9277,
-          "Boundary": 0.0165
+          "Normal": 0.2319,
+          "Wide": 0.0247,
+          "Leg Bye": 0.3876,
+          "Boundary": 0.3558
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -5037,15 +5052,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9277,
+        "confidence": 0.3876,
         "probabilities": {
-          "Normal": 0.0343,
-          "Wide": 0.0215,
-          "Leg Bye": 0.9277,
-          "Boundary": 0.0165
+          "Normal": 0.2319,
+          "Wide": 0.0247,
+          "Leg Bye": 0.3876,
+          "Boundary": 0.3558
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -5083,15 +5098,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9307,
+        "confidence": 0.3757,
         "probabilities": {
-          "Normal": 0.0337,
-          "Wide": 0.018,
-          "Leg Bye": 0.9307,
-          "Boundary": 0.0176
+          "Normal": 0.247,
+          "Wide": 0.0222,
+          "Leg Bye": 0.3757,
+          "Boundary": 0.3552
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -5129,15 +5144,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9307,
+        "confidence": 0.3757,
         "probabilities": {
-          "Normal": 0.0337,
-          "Wide": 0.018,
-          "Leg Bye": 0.9307,
-          "Boundary": 0.0176
+          "Normal": 0.247,
+          "Wide": 0.0222,
+          "Leg Bye": 0.3757,
+          "Boundary": 0.3552
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -5175,15 +5190,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9307,
+        "confidence": 0.3757,
         "probabilities": {
-          "Normal": 0.0337,
-          "Wide": 0.018,
-          "Leg Bye": 0.9307,
-          "Boundary": 0.0176
+          "Normal": 0.247,
+          "Wide": 0.0222,
+          "Leg Bye": 0.3757,
+          "Boundary": 0.3552
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [],
       "ball_pos": [
@@ -5197,15 +5212,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9307,
+        "confidence": 0.3757,
         "probabilities": {
-          "Normal": 0.0337,
-          "Wide": 0.018,
-          "Leg Bye": 0.9307,
-          "Boundary": 0.0176
+          "Normal": 0.247,
+          "Wide": 0.0222,
+          "Leg Bye": 0.3757,
+          "Boundary": 0.3552
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -5285,15 +5300,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9397,
+        "confidence": 0.385,
         "probabilities": {
-          "Normal": 0.0289,
-          "Wide": 0.0151,
-          "Leg Bye": 0.9397,
-          "Boundary": 0.0163
+          "Normal": 0.2398,
+          "Wide": 0.0213,
+          "Leg Bye": 0.385,
+          "Boundary": 0.3538
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -5386,15 +5401,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9397,
+        "confidence": 0.385,
         "probabilities": {
-          "Normal": 0.0289,
-          "Wide": 0.0151,
-          "Leg Bye": 0.9397,
-          "Boundary": 0.0163
+          "Normal": 0.2398,
+          "Wide": 0.0213,
+          "Leg Bye": 0.385,
+          "Boundary": 0.3538
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -5474,15 +5489,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9397,
+        "confidence": 0.385,
         "probabilities": {
-          "Normal": 0.0289,
-          "Wide": 0.0151,
-          "Leg Bye": 0.9397,
-          "Boundary": 0.0163
+          "Normal": 0.2398,
+          "Wide": 0.0213,
+          "Leg Bye": 0.385,
+          "Boundary": 0.3538
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -5562,15 +5577,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9397,
+        "confidence": 0.385,
         "probabilities": {
-          "Normal": 0.0289,
-          "Wide": 0.0151,
-          "Leg Bye": 0.9397,
-          "Boundary": 0.0163
+          "Normal": 0.2398,
+          "Wide": 0.0213,
+          "Leg Bye": 0.385,
+          "Boundary": 0.3538
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -5650,15 +5665,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9478,
+        "confidence": 0.3941,
         "probabilities": {
-          "Normal": 0.0249,
-          "Wide": 0.0124,
-          "Leg Bye": 0.9478,
-          "Boundary": 0.0149
+          "Normal": 0.2346,
+          "Wide": 0.02,
+          "Leg Bye": 0.3941,
+          "Boundary": 0.3513
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -5738,15 +5753,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9478,
+        "confidence": 0.3941,
         "probabilities": {
-          "Normal": 0.0249,
-          "Wide": 0.0124,
-          "Leg Bye": 0.9478,
-          "Boundary": 0.0149
+          "Normal": 0.2346,
+          "Wide": 0.02,
+          "Leg Bye": 0.3941,
+          "Boundary": 0.3513
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -5826,15 +5841,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9478,
+        "confidence": 0.3941,
         "probabilities": {
-          "Normal": 0.0249,
-          "Wide": 0.0124,
-          "Leg Bye": 0.9478,
-          "Boundary": 0.0149
+          "Normal": 0.2346,
+          "Wide": 0.02,
+          "Leg Bye": 0.3941,
+          "Boundary": 0.3513
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -5914,15 +5929,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9478,
+        "confidence": 0.3941,
         "probabilities": {
-          "Normal": 0.0249,
-          "Wide": 0.0124,
-          "Leg Bye": 0.9478,
-          "Boundary": 0.0149
+          "Normal": 0.2346,
+          "Wide": 0.02,
+          "Leg Bye": 0.3941,
+          "Boundary": 0.3513
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6002,15 +6017,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9549,
+        "confidence": 0.407,
         "probabilities": {
-          "Normal": 0.0207,
-          "Wide": 0.0104,
-          "Leg Bye": 0.9549,
-          "Boundary": 0.014
+          "Normal": 0.2234,
+          "Wide": 0.0191,
+          "Leg Bye": 0.407,
+          "Boundary": 0.3506
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6077,15 +6092,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9549,
+        "confidence": 0.407,
         "probabilities": {
-          "Normal": 0.0207,
-          "Wide": 0.0104,
-          "Leg Bye": 0.9549,
-          "Boundary": 0.014
+          "Normal": 0.2234,
+          "Wide": 0.0191,
+          "Leg Bye": 0.407,
+          "Boundary": 0.3506
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6191,15 +6206,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9549,
+        "confidence": 0.407,
         "probabilities": {
-          "Normal": 0.0207,
-          "Wide": 0.0104,
-          "Leg Bye": 0.9549,
-          "Boundary": 0.014
+          "Normal": 0.2234,
+          "Wide": 0.0191,
+          "Leg Bye": 0.407,
+          "Boundary": 0.3506
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6253,15 +6268,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9549,
+        "confidence": 0.407,
         "probabilities": {
-          "Normal": 0.0207,
-          "Wide": 0.0104,
-          "Leg Bye": 0.9549,
-          "Boundary": 0.014
+          "Normal": 0.2234,
+          "Wide": 0.0191,
+          "Leg Bye": 0.407,
+          "Boundary": 0.3506
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6289,15 +6304,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9629,
+        "confidence": 0.4286,
         "probabilities": {
-          "Normal": 0.0158,
-          "Wide": 0.0086,
-          "Leg Bye": 0.9629,
-          "Boundary": 0.0127
+          "Normal": 0.2009,
+          "Wide": 0.0175,
+          "Leg Bye": 0.4286,
+          "Boundary": 0.353
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6325,15 +6340,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9629,
+        "confidence": 0.4286,
         "probabilities": {
-          "Normal": 0.0158,
-          "Wide": 0.0086,
-          "Leg Bye": 0.9629,
-          "Boundary": 0.0127
+          "Normal": 0.2009,
+          "Wide": 0.0175,
+          "Leg Bye": 0.4286,
+          "Boundary": 0.353
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6374,15 +6389,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9629,
+        "confidence": 0.4286,
         "probabilities": {
-          "Normal": 0.0158,
-          "Wide": 0.0086,
-          "Leg Bye": 0.9629,
-          "Boundary": 0.0127
+          "Normal": 0.2009,
+          "Wide": 0.0175,
+          "Leg Bye": 0.4286,
+          "Boundary": 0.353
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6423,15 +6438,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9629,
+        "confidence": 0.4286,
         "probabilities": {
-          "Normal": 0.0158,
-          "Wide": 0.0086,
-          "Leg Bye": 0.9629,
-          "Boundary": 0.0127
+          "Normal": 0.2009,
+          "Wide": 0.0175,
+          "Leg Bye": 0.4286,
+          "Boundary": 0.353
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6472,15 +6487,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9689,
+        "confidence": 0.4446,
         "probabilities": {
-          "Normal": 0.0124,
-          "Wide": 0.0074,
-          "Leg Bye": 0.9689,
-          "Boundary": 0.0113
+          "Normal": 0.1872,
+          "Wide": 0.0172,
+          "Leg Bye": 0.4446,
+          "Boundary": 0.351
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6521,15 +6536,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9689,
+        "confidence": 0.4446,
         "probabilities": {
-          "Normal": 0.0124,
-          "Wide": 0.0074,
-          "Leg Bye": 0.9689,
-          "Boundary": 0.0113
+          "Normal": 0.1872,
+          "Wide": 0.0172,
+          "Leg Bye": 0.4446,
+          "Boundary": 0.351
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6570,15 +6585,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9689,
+        "confidence": 0.4446,
         "probabilities": {
-          "Normal": 0.0124,
-          "Wide": 0.0074,
-          "Leg Bye": 0.9689,
-          "Boundary": 0.0113
+          "Normal": 0.1872,
+          "Wide": 0.0172,
+          "Leg Bye": 0.4446,
+          "Boundary": 0.351
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6606,15 +6621,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9689,
+        "confidence": 0.4446,
         "probabilities": {
-          "Normal": 0.0124,
-          "Wide": 0.0074,
-          "Leg Bye": 0.9689,
-          "Boundary": 0.0113
+          "Normal": 0.1872,
+          "Wide": 0.0172,
+          "Leg Bye": 0.4446,
+          "Boundary": 0.351
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6639,15 +6654,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9707,
+        "confidence": 0.4436,
         "probabilities": {
-          "Normal": 0.0116,
-          "Wide": 0.0069,
-          "Leg Bye": 0.9707,
-          "Boundary": 0.0108
+          "Normal": 0.2231,
+          "Wide": 0.0195,
+          "Leg Bye": 0.4436,
+          "Boundary": 0.3138
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6672,15 +6687,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9707,
+        "confidence": 0.4436,
         "probabilities": {
-          "Normal": 0.0116,
-          "Wide": 0.0069,
-          "Leg Bye": 0.9707,
-          "Boundary": 0.0108
+          "Normal": 0.2231,
+          "Wide": 0.0195,
+          "Leg Bye": 0.4436,
+          "Boundary": 0.3138
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6718,15 +6733,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9707,
+        "confidence": 0.4436,
         "probabilities": {
-          "Normal": 0.0116,
-          "Wide": 0.0069,
-          "Leg Bye": 0.9707,
-          "Boundary": 0.0108
+          "Normal": 0.2231,
+          "Wide": 0.0195,
+          "Leg Bye": 0.4436,
+          "Boundary": 0.3138
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6751,15 +6766,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9707,
+        "confidence": 0.4436,
         "probabilities": {
-          "Normal": 0.0116,
-          "Wide": 0.0069,
-          "Leg Bye": 0.9707,
-          "Boundary": 0.0108
+          "Normal": 0.2231,
+          "Wide": 0.0195,
+          "Leg Bye": 0.4436,
+          "Boundary": 0.3138
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6784,15 +6799,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9613,
+        "confidence": 0.3988,
         "probabilities": {
-          "Normal": 0.0198,
-          "Wide": 0.0075,
-          "Leg Bye": 0.9613,
-          "Boundary": 0.0113
+          "Normal": 0.3247,
+          "Wide": 0.0264,
+          "Leg Bye": 0.3988,
+          "Boundary": 0.2501
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6817,15 +6832,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9613,
+        "confidence": 0.3988,
         "probabilities": {
-          "Normal": 0.0198,
-          "Wide": 0.0075,
-          "Leg Bye": 0.9613,
-          "Boundary": 0.0113
+          "Normal": 0.3247,
+          "Wide": 0.0264,
+          "Leg Bye": 0.3988,
+          "Boundary": 0.2501
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6850,15 +6865,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9613,
+        "confidence": 0.3988,
         "probabilities": {
-          "Normal": 0.0198,
-          "Wide": 0.0075,
-          "Leg Bye": 0.9613,
-          "Boundary": 0.0113
+          "Normal": 0.3247,
+          "Wide": 0.0264,
+          "Leg Bye": 0.3988,
+          "Boundary": 0.2501
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6883,15 +6898,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9613,
+        "confidence": 0.3988,
         "probabilities": {
-          "Normal": 0.0198,
-          "Wide": 0.0075,
-          "Leg Bye": 0.9613,
-          "Boundary": 0.0113
+          "Normal": 0.3247,
+          "Wide": 0.0264,
+          "Leg Bye": 0.3988,
+          "Boundary": 0.2501
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6914,17 +6929,17 @@
       "frame_idx": 100,
       "timestamp_sec": 3.34,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9584,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.3838,
         "probabilities": {
-          "Normal": 0.0225,
-          "Wide": 0.0078,
-          "Leg Bye": 0.9584,
-          "Boundary": 0.0113
+          "Normal": 0.3838,
+          "Wide": 0.0311,
+          "Leg Bye": 0.3759,
+          "Boundary": 0.2092
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6947,17 +6962,17 @@
       "frame_idx": 101,
       "timestamp_sec": 3.374,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9584,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.3838,
         "probabilities": {
-          "Normal": 0.0225,
-          "Wide": 0.0078,
-          "Leg Bye": 0.9584,
-          "Boundary": 0.0113
+          "Normal": 0.3838,
+          "Wide": 0.0311,
+          "Leg Bye": 0.3759,
+          "Boundary": 0.2092
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -6980,17 +6995,17 @@
       "frame_idx": 102,
       "timestamp_sec": 3.407,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9584,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.3838,
         "probabilities": {
-          "Normal": 0.0225,
-          "Wide": 0.0078,
-          "Leg Bye": 0.9584,
-          "Boundary": 0.0113
+          "Normal": 0.3838,
+          "Wide": 0.0311,
+          "Leg Bye": 0.3759,
+          "Boundary": 0.2092
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7013,17 +7028,17 @@
       "frame_idx": 103,
       "timestamp_sec": 3.441,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9584,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.3838,
         "probabilities": {
-          "Normal": 0.0225,
-          "Wide": 0.0078,
-          "Leg Bye": 0.9584,
-          "Boundary": 0.0113
+          "Normal": 0.3838,
+          "Wide": 0.0311,
+          "Leg Bye": 0.3759,
+          "Boundary": 0.2092
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7046,17 +7061,17 @@
       "frame_idx": 104,
       "timestamp_sec": 3.474,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9547,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.4325,
         "probabilities": {
-          "Normal": 0.0257,
-          "Wide": 0.0079,
-          "Leg Bye": 0.9547,
-          "Boundary": 0.0118
+          "Normal": 0.4325,
+          "Wide": 0.0355,
+          "Leg Bye": 0.3443,
+          "Boundary": 0.1876
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7079,17 +7094,17 @@
       "frame_idx": 105,
       "timestamp_sec": 3.507,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9547,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.4325,
         "probabilities": {
-          "Normal": 0.0257,
-          "Wide": 0.0079,
-          "Leg Bye": 0.9547,
-          "Boundary": 0.0118
+          "Normal": 0.4325,
+          "Wide": 0.0355,
+          "Leg Bye": 0.3443,
+          "Boundary": 0.1876
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7112,17 +7127,17 @@
       "frame_idx": 106,
       "timestamp_sec": 3.541,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9547,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.4325,
         "probabilities": {
-          "Normal": 0.0257,
-          "Wide": 0.0079,
-          "Leg Bye": 0.9547,
-          "Boundary": 0.0118
+          "Normal": 0.4325,
+          "Wide": 0.0355,
+          "Leg Bye": 0.3443,
+          "Boundary": 0.1876
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7145,17 +7160,17 @@
       "frame_idx": 107,
       "timestamp_sec": 3.574,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9547,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.4325,
         "probabilities": {
-          "Normal": 0.0257,
-          "Wide": 0.0079,
-          "Leg Bye": 0.9547,
-          "Boundary": 0.0118
+          "Normal": 0.4325,
+          "Wide": 0.0355,
+          "Leg Bye": 0.3443,
+          "Boundary": 0.1876
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7178,17 +7193,17 @@
       "frame_idx": 108,
       "timestamp_sec": 3.608,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.958,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.4294,
         "probabilities": {
-          "Normal": 0.0234,
-          "Wide": 0.0076,
-          "Leg Bye": 0.958,
-          "Boundary": 0.011
+          "Normal": 0.4294,
+          "Wide": 0.0398,
+          "Leg Bye": 0.3485,
+          "Boundary": 0.1824
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7211,17 +7226,17 @@
       "frame_idx": 109,
       "timestamp_sec": 3.641,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.958,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.4294,
         "probabilities": {
-          "Normal": 0.0234,
-          "Wide": 0.0076,
-          "Leg Bye": 0.958,
-          "Boundary": 0.011
+          "Normal": 0.4294,
+          "Wide": 0.0398,
+          "Leg Bye": 0.3485,
+          "Boundary": 0.1824
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7244,17 +7259,17 @@
       "frame_idx": 110,
       "timestamp_sec": 3.674,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.958,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.4294,
         "probabilities": {
-          "Normal": 0.0234,
-          "Wide": 0.0076,
-          "Leg Bye": 0.958,
-          "Boundary": 0.011
+          "Normal": 0.4294,
+          "Wide": 0.0398,
+          "Leg Bye": 0.3485,
+          "Boundary": 0.1824
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7277,17 +7292,17 @@
       "frame_idx": 111,
       "timestamp_sec": 3.708,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.958,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.4294,
         "probabilities": {
-          "Normal": 0.0234,
-          "Wide": 0.0076,
-          "Leg Bye": 0.958,
-          "Boundary": 0.011
+          "Normal": 0.4294,
+          "Wide": 0.0398,
+          "Leg Bye": 0.3485,
+          "Boundary": 0.1824
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7310,17 +7325,17 @@
       "frame_idx": 112,
       "timestamp_sec": 3.741,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9612,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.3969,
         "probabilities": {
-          "Normal": 0.0213,
-          "Wide": 0.0072,
-          "Leg Bye": 0.9612,
-          "Boundary": 0.0103
+          "Normal": 0.3969,
+          "Wide": 0.0438,
+          "Leg Bye": 0.3637,
+          "Boundary": 0.1956
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7343,17 +7358,17 @@
       "frame_idx": 113,
       "timestamp_sec": 3.775,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9612,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.3969,
         "probabilities": {
-          "Normal": 0.0213,
-          "Wide": 0.0072,
-          "Leg Bye": 0.9612,
-          "Boundary": 0.0103
+          "Normal": 0.3969,
+          "Wide": 0.0438,
+          "Leg Bye": 0.3637,
+          "Boundary": 0.1956
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7376,17 +7391,17 @@
       "frame_idx": 114,
       "timestamp_sec": 3.808,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9612,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.3969,
         "probabilities": {
-          "Normal": 0.0213,
-          "Wide": 0.0072,
-          "Leg Bye": 0.9612,
-          "Boundary": 0.0103
+          "Normal": 0.3969,
+          "Wide": 0.0438,
+          "Leg Bye": 0.3637,
+          "Boundary": 0.1956
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7409,17 +7424,17 @@
       "frame_idx": 115,
       "timestamp_sec": 3.841,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9612,
+        "label_id": 0,
+        "label": "Normal",
+        "confidence": 0.3969,
         "probabilities": {
-          "Normal": 0.0213,
-          "Wide": 0.0072,
-          "Leg Bye": 0.9612,
-          "Boundary": 0.0103
+          "Normal": 0.3969,
+          "Wide": 0.0438,
+          "Leg Bye": 0.3637,
+          "Boundary": 0.1956
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7444,15 +7459,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9658,
+        "confidence": 0.3938,
         "probabilities": {
-          "Normal": 0.0179,
-          "Wide": 0.0066,
-          "Leg Bye": 0.9658,
-          "Boundary": 0.0096
+          "Normal": 0.3438,
+          "Wide": 0.044,
+          "Leg Bye": 0.3938,
+          "Boundary": 0.2184
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7477,15 +7492,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9658,
+        "confidence": 0.3938,
         "probabilities": {
-          "Normal": 0.0179,
-          "Wide": 0.0066,
-          "Leg Bye": 0.9658,
-          "Boundary": 0.0096
+          "Normal": 0.3438,
+          "Wide": 0.044,
+          "Leg Bye": 0.3938,
+          "Boundary": 0.2184
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7523,15 +7538,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9658,
+        "confidence": 0.3938,
         "probabilities": {
-          "Normal": 0.0179,
-          "Wide": 0.0066,
-          "Leg Bye": 0.9658,
-          "Boundary": 0.0096
+          "Normal": 0.3438,
+          "Wide": 0.044,
+          "Leg Bye": 0.3938,
+          "Boundary": 0.2184
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7556,15 +7571,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9658,
+        "confidence": 0.3938,
         "probabilities": {
-          "Normal": 0.0179,
-          "Wide": 0.0066,
-          "Leg Bye": 0.9658,
-          "Boundary": 0.0096
+          "Normal": 0.3438,
+          "Wide": 0.044,
+          "Leg Bye": 0.3938,
+          "Boundary": 0.2184
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7589,15 +7604,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9698,
+        "confidence": 0.4244,
         "probabilities": {
-          "Normal": 0.0152,
-          "Wide": 0.0061,
-          "Leg Bye": 0.9698,
-          "Boundary": 0.009
+          "Normal": 0.2706,
+          "Wide": 0.0421,
+          "Leg Bye": 0.4244,
+          "Boundary": 0.2629
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7622,15 +7637,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9698,
+        "confidence": 0.4244,
         "probabilities": {
-          "Normal": 0.0152,
-          "Wide": 0.0061,
-          "Leg Bye": 0.9698,
-          "Boundary": 0.009
+          "Normal": 0.2706,
+          "Wide": 0.0421,
+          "Leg Bye": 0.4244,
+          "Boundary": 0.2629
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7655,15 +7670,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9698,
+        "confidence": 0.4244,
         "probabilities": {
-          "Normal": 0.0152,
-          "Wide": 0.0061,
-          "Leg Bye": 0.9698,
-          "Boundary": 0.009
+          "Normal": 0.2706,
+          "Wide": 0.0421,
+          "Leg Bye": 0.4244,
+          "Boundary": 0.2629
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7688,15 +7703,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9698,
+        "confidence": 0.4244,
         "probabilities": {
-          "Normal": 0.0152,
-          "Wide": 0.0061,
-          "Leg Bye": 0.9698,
-          "Boundary": 0.009
+          "Normal": 0.2706,
+          "Wide": 0.0421,
+          "Leg Bye": 0.4244,
+          "Boundary": 0.2629
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7721,15 +7736,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9727,
+        "confidence": 0.4583,
         "probabilities": {
-          "Normal": 0.0132,
-          "Wide": 0.0057,
-          "Leg Bye": 0.9727,
-          "Boundary": 0.0084
+          "Normal": 0.2198,
+          "Wide": 0.0411,
+          "Leg Bye": 0.4583,
+          "Boundary": 0.2809
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7754,15 +7769,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9727,
+        "confidence": 0.4583,
         "probabilities": {
-          "Normal": 0.0132,
-          "Wide": 0.0057,
-          "Leg Bye": 0.9727,
-          "Boundary": 0.0084
+          "Normal": 0.2198,
+          "Wide": 0.0411,
+          "Leg Bye": 0.4583,
+          "Boundary": 0.2809
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7787,15 +7802,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9727,
+        "confidence": 0.4583,
         "probabilities": {
-          "Normal": 0.0132,
-          "Wide": 0.0057,
-          "Leg Bye": 0.9727,
-          "Boundary": 0.0084
+          "Normal": 0.2198,
+          "Wide": 0.0411,
+          "Leg Bye": 0.4583,
+          "Boundary": 0.2809
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7820,15 +7835,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9727,
+        "confidence": 0.4583,
         "probabilities": {
-          "Normal": 0.0132,
-          "Wide": 0.0057,
-          "Leg Bye": 0.9727,
-          "Boundary": 0.0084
+          "Normal": 0.2198,
+          "Wide": 0.0411,
+          "Leg Bye": 0.4583,
+          "Boundary": 0.2809
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [],
       "ball_pos": null
@@ -7839,15 +7854,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.971,
+        "confidence": 0.4663,
         "probabilities": {
-          "Normal": 0.0143,
-          "Wide": 0.0055,
-          "Leg Bye": 0.971,
-          "Boundary": 0.0091
+          "Normal": 0.1982,
+          "Wide": 0.0427,
+          "Leg Bye": 0.4663,
+          "Boundary": 0.2927
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7872,15 +7887,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.971,
+        "confidence": 0.4663,
         "probabilities": {
-          "Normal": 0.0143,
-          "Wide": 0.0055,
-          "Leg Bye": 0.971,
-          "Boundary": 0.0091
+          "Normal": 0.1982,
+          "Wide": 0.0427,
+          "Leg Bye": 0.4663,
+          "Boundary": 0.2927
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7905,15 +7920,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.971,
+        "confidence": 0.4663,
         "probabilities": {
-          "Normal": 0.0143,
-          "Wide": 0.0055,
-          "Leg Bye": 0.971,
-          "Boundary": 0.0091
+          "Normal": 0.1982,
+          "Wide": 0.0427,
+          "Leg Bye": 0.4663,
+          "Boundary": 0.2927
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7938,15 +7953,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.971,
+        "confidence": 0.4663,
         "probabilities": {
-          "Normal": 0.0143,
-          "Wide": 0.0055,
-          "Leg Bye": 0.971,
-          "Boundary": 0.0091
+          "Normal": 0.1982,
+          "Wide": 0.0427,
+          "Leg Bye": 0.4663,
+          "Boundary": 0.2927
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -7971,15 +7986,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9739,
+        "confidence": 0.4661,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0052,
-          "Leg Bye": 0.9739,
-          "Boundary": 0.0086
+          "Normal": 0.1694,
+          "Wide": 0.0393,
+          "Leg Bye": 0.4661,
+          "Boundary": 0.3253
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8004,15 +8019,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9739,
+        "confidence": 0.4661,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0052,
-          "Leg Bye": 0.9739,
-          "Boundary": 0.0086
+          "Normal": 0.1694,
+          "Wide": 0.0393,
+          "Leg Bye": 0.4661,
+          "Boundary": 0.3253
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8037,15 +8052,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9739,
+        "confidence": 0.4661,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0052,
-          "Leg Bye": 0.9739,
-          "Boundary": 0.0086
+          "Normal": 0.1694,
+          "Wide": 0.0393,
+          "Leg Bye": 0.4661,
+          "Boundary": 0.3253
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8070,15 +8085,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9739,
+        "confidence": 0.4661,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0052,
-          "Leg Bye": 0.9739,
-          "Boundary": 0.0086
+          "Normal": 0.1694,
+          "Wide": 0.0393,
+          "Leg Bye": 0.4661,
+          "Boundary": 0.3253
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8103,15 +8118,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9727,
+        "confidence": 0.4506,
         "probabilities": {
-          "Normal": 0.0133,
-          "Wide": 0.0053,
-          "Leg Bye": 0.9727,
-          "Boundary": 0.0087
+          "Normal": 0.1684,
+          "Wide": 0.0386,
+          "Leg Bye": 0.4506,
+          "Boundary": 0.3424
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8136,15 +8151,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9727,
+        "confidence": 0.4506,
         "probabilities": {
-          "Normal": 0.0133,
-          "Wide": 0.0053,
-          "Leg Bye": 0.9727,
-          "Boundary": 0.0087
+          "Normal": 0.1684,
+          "Wide": 0.0386,
+          "Leg Bye": 0.4506,
+          "Boundary": 0.3424
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8169,15 +8184,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9727,
+        "confidence": 0.4506,
         "probabilities": {
-          "Normal": 0.0133,
-          "Wide": 0.0053,
-          "Leg Bye": 0.9727,
-          "Boundary": 0.0087
+          "Normal": 0.1684,
+          "Wide": 0.0386,
+          "Leg Bye": 0.4506,
+          "Boundary": 0.3424
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8202,15 +8217,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9727,
+        "confidence": 0.4506,
         "probabilities": {
-          "Normal": 0.0133,
-          "Wide": 0.0053,
-          "Leg Bye": 0.9727,
-          "Boundary": 0.0087
+          "Normal": 0.1684,
+          "Wide": 0.0386,
+          "Leg Bye": 0.4506,
+          "Boundary": 0.3424
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8235,15 +8250,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9704,
+        "confidence": 0.4254,
         "probabilities": {
-          "Normal": 0.0151,
-          "Wide": 0.0051,
-          "Leg Bye": 0.9704,
-          "Boundary": 0.0093
+          "Normal": 0.1791,
+          "Wide": 0.0392,
+          "Leg Bye": 0.4254,
+          "Boundary": 0.3564
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8268,15 +8283,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9704,
+        "confidence": 0.4254,
         "probabilities": {
-          "Normal": 0.0151,
-          "Wide": 0.0051,
-          "Leg Bye": 0.9704,
-          "Boundary": 0.0093
+          "Normal": 0.1791,
+          "Wide": 0.0392,
+          "Leg Bye": 0.4254,
+          "Boundary": 0.3564
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8301,15 +8316,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9704,
+        "confidence": 0.4254,
         "probabilities": {
-          "Normal": 0.0151,
-          "Wide": 0.0051,
-          "Leg Bye": 0.9704,
-          "Boundary": 0.0093
+          "Normal": 0.1791,
+          "Wide": 0.0392,
+          "Leg Bye": 0.4254,
+          "Boundary": 0.3564
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8334,15 +8349,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9704,
+        "confidence": 0.4254,
         "probabilities": {
-          "Normal": 0.0151,
-          "Wide": 0.0051,
-          "Leg Bye": 0.9704,
-          "Boundary": 0.0093
+          "Normal": 0.1791,
+          "Wide": 0.0392,
+          "Leg Bye": 0.4254,
+          "Boundary": 0.3564
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8367,15 +8382,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9723,
+        "confidence": 0.3944,
         "probabilities": {
-          "Normal": 0.0141,
-          "Wide": 0.0047,
-          "Leg Bye": 0.9723,
-          "Boundary": 0.0089
+          "Normal": 0.1836,
+          "Wide": 0.0387,
+          "Leg Bye": 0.3944,
+          "Boundary": 0.3833
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8400,15 +8415,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9723,
+        "confidence": 0.3944,
         "probabilities": {
-          "Normal": 0.0141,
-          "Wide": 0.0047,
-          "Leg Bye": 0.9723,
-          "Boundary": 0.0089
+          "Normal": 0.1836,
+          "Wide": 0.0387,
+          "Leg Bye": 0.3944,
+          "Boundary": 0.3833
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8433,15 +8448,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9723,
+        "confidence": 0.3944,
         "probabilities": {
-          "Normal": 0.0141,
-          "Wide": 0.0047,
-          "Leg Bye": 0.9723,
-          "Boundary": 0.0089
+          "Normal": 0.1836,
+          "Wide": 0.0387,
+          "Leg Bye": 0.3944,
+          "Boundary": 0.3833
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8466,15 +8481,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9723,
+        "confidence": 0.3944,
         "probabilities": {
-          "Normal": 0.0141,
-          "Wide": 0.0047,
-          "Leg Bye": 0.9723,
-          "Boundary": 0.0089
+          "Normal": 0.1836,
+          "Wide": 0.0387,
+          "Leg Bye": 0.3944,
+          "Boundary": 0.3833
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8497,17 +8512,17 @@
       "frame_idx": 148,
       "timestamp_sec": 4.944,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9691,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.3915,
         "probabilities": {
-          "Normal": 0.0162,
-          "Wide": 0.0048,
-          "Leg Bye": 0.9691,
-          "Boundary": 0.0099
+          "Normal": 0.1845,
+          "Wide": 0.0383,
+          "Leg Bye": 0.3857,
+          "Boundary": 0.3915
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8530,17 +8545,17 @@
       "frame_idx": 149,
       "timestamp_sec": 4.977,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9691,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.3915,
         "probabilities": {
-          "Normal": 0.0162,
-          "Wide": 0.0048,
-          "Leg Bye": 0.9691,
-          "Boundary": 0.0099
+          "Normal": 0.1845,
+          "Wide": 0.0383,
+          "Leg Bye": 0.3857,
+          "Boundary": 0.3915
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8563,17 +8578,17 @@
       "frame_idx": 150,
       "timestamp_sec": 5.011,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9691,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.3915,
         "probabilities": {
-          "Normal": 0.0162,
-          "Wide": 0.0048,
-          "Leg Bye": 0.9691,
-          "Boundary": 0.0099
+          "Normal": 0.1845,
+          "Wide": 0.0383,
+          "Leg Bye": 0.3857,
+          "Boundary": 0.3915
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8596,17 +8611,17 @@
       "frame_idx": 151,
       "timestamp_sec": 5.044,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9691,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.3915,
         "probabilities": {
-          "Normal": 0.0162,
-          "Wide": 0.0048,
-          "Leg Bye": 0.9691,
-          "Boundary": 0.0099
+          "Normal": 0.1845,
+          "Wide": 0.0383,
+          "Leg Bye": 0.3857,
+          "Boundary": 0.3915
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8629,17 +8644,17 @@
       "frame_idx": 152,
       "timestamp_sec": 5.077,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9675,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4022,
         "probabilities": {
-          "Normal": 0.0173,
-          "Wide": 0.0047,
-          "Leg Bye": 0.9675,
-          "Boundary": 0.0105
+          "Normal": 0.1755,
+          "Wide": 0.0383,
+          "Leg Bye": 0.3839,
+          "Boundary": 0.4022
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8662,17 +8677,17 @@
       "frame_idx": 153,
       "timestamp_sec": 5.111,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9675,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4022,
         "probabilities": {
-          "Normal": 0.0173,
-          "Wide": 0.0047,
-          "Leg Bye": 0.9675,
-          "Boundary": 0.0105
+          "Normal": 0.1755,
+          "Wide": 0.0383,
+          "Leg Bye": 0.3839,
+          "Boundary": 0.4022
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8695,17 +8710,17 @@
       "frame_idx": 154,
       "timestamp_sec": 5.144,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9675,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4022,
         "probabilities": {
-          "Normal": 0.0173,
-          "Wide": 0.0047,
-          "Leg Bye": 0.9675,
-          "Boundary": 0.0105
+          "Normal": 0.1755,
+          "Wide": 0.0383,
+          "Leg Bye": 0.3839,
+          "Boundary": 0.4022
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8728,17 +8743,17 @@
       "frame_idx": 155,
       "timestamp_sec": 5.178,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9675,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4022,
         "probabilities": {
-          "Normal": 0.0173,
-          "Wide": 0.0047,
-          "Leg Bye": 0.9675,
-          "Boundary": 0.0105
+          "Normal": 0.1755,
+          "Wide": 0.0383,
+          "Leg Bye": 0.3839,
+          "Boundary": 0.4022
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8761,17 +8776,17 @@
       "frame_idx": 156,
       "timestamp_sec": 5.211,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9706,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4114,
         "probabilities": {
-          "Normal": 0.0149,
-          "Wide": 0.0045,
-          "Leg Bye": 0.9706,
-          "Boundary": 0.0101
+          "Normal": 0.1671,
+          "Wide": 0.0363,
+          "Leg Bye": 0.3852,
+          "Boundary": 0.4114
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8794,17 +8809,17 @@
       "frame_idx": 157,
       "timestamp_sec": 5.244,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9706,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4114,
         "probabilities": {
-          "Normal": 0.0149,
-          "Wide": 0.0045,
-          "Leg Bye": 0.9706,
-          "Boundary": 0.0101
+          "Normal": 0.1671,
+          "Wide": 0.0363,
+          "Leg Bye": 0.3852,
+          "Boundary": 0.4114
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8827,17 +8842,17 @@
       "frame_idx": 158,
       "timestamp_sec": 5.278,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9706,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4114,
         "probabilities": {
-          "Normal": 0.0149,
-          "Wide": 0.0045,
-          "Leg Bye": 0.9706,
-          "Boundary": 0.0101
+          "Normal": 0.1671,
+          "Wide": 0.0363,
+          "Leg Bye": 0.3852,
+          "Boundary": 0.4114
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8860,17 +8875,17 @@
       "frame_idx": 159,
       "timestamp_sec": 5.311,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9706,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4114,
         "probabilities": {
-          "Normal": 0.0149,
-          "Wide": 0.0045,
-          "Leg Bye": 0.9706,
-          "Boundary": 0.0101
+          "Normal": 0.1671,
+          "Wide": 0.0363,
+          "Leg Bye": 0.3852,
+          "Boundary": 0.4114
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8895,15 +8910,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9766,
+        "confidence": 0.4293,
         "probabilities": {
-          "Normal": 0.0108,
-          "Wide": 0.0041,
-          "Leg Bye": 0.9766,
-          "Boundary": 0.0085
+          "Normal": 0.1324,
+          "Wide": 0.0356,
+          "Leg Bye": 0.4293,
+          "Boundary": 0.4026
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8928,15 +8943,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9766,
+        "confidence": 0.4293,
         "probabilities": {
-          "Normal": 0.0108,
-          "Wide": 0.0041,
-          "Leg Bye": 0.9766,
-          "Boundary": 0.0085
+          "Normal": 0.1324,
+          "Wide": 0.0356,
+          "Leg Bye": 0.4293,
+          "Boundary": 0.4026
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8961,15 +8976,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9766,
+        "confidence": 0.4293,
         "probabilities": {
-          "Normal": 0.0108,
-          "Wide": 0.0041,
-          "Leg Bye": 0.9766,
-          "Boundary": 0.0085
+          "Normal": 0.1324,
+          "Wide": 0.0356,
+          "Leg Bye": 0.4293,
+          "Boundary": 0.4026
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -8994,15 +9009,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9766,
+        "confidence": 0.4293,
         "probabilities": {
-          "Normal": 0.0108,
-          "Wide": 0.0041,
-          "Leg Bye": 0.9766,
-          "Boundary": 0.0085
+          "Normal": 0.1324,
+          "Wide": 0.0356,
+          "Leg Bye": 0.4293,
+          "Boundary": 0.4026
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9027,15 +9042,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.98,
+        "confidence": 0.4525,
         "probabilities": {
-          "Normal": 0.0084,
-          "Wide": 0.0038,
-          "Leg Bye": 0.98,
-          "Boundary": 0.0078
+          "Normal": 0.1185,
+          "Wide": 0.0344,
+          "Leg Bye": 0.4525,
+          "Boundary": 0.3946
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9060,15 +9075,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.98,
+        "confidence": 0.4525,
         "probabilities": {
-          "Normal": 0.0084,
-          "Wide": 0.0038,
-          "Leg Bye": 0.98,
-          "Boundary": 0.0078
+          "Normal": 0.1185,
+          "Wide": 0.0344,
+          "Leg Bye": 0.4525,
+          "Boundary": 0.3946
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9093,15 +9108,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.98,
+        "confidence": 0.4525,
         "probabilities": {
-          "Normal": 0.0084,
-          "Wide": 0.0038,
-          "Leg Bye": 0.98,
-          "Boundary": 0.0078
+          "Normal": 0.1185,
+          "Wide": 0.0344,
+          "Leg Bye": 0.4525,
+          "Boundary": 0.3946
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9126,15 +9141,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.98,
+        "confidence": 0.4525,
         "probabilities": {
-          "Normal": 0.0084,
-          "Wide": 0.0038,
-          "Leg Bye": 0.98,
-          "Boundary": 0.0078
+          "Normal": 0.1185,
+          "Wide": 0.0344,
+          "Leg Bye": 0.4525,
+          "Boundary": 0.3946
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9159,15 +9174,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9828,
+        "confidence": 0.4707,
         "probabilities": {
-          "Normal": 0.0063,
-          "Wide": 0.0036,
-          "Leg Bye": 0.9828,
-          "Boundary": 0.0073
+          "Normal": 0.0979,
+          "Wide": 0.031,
+          "Leg Bye": 0.4707,
+          "Boundary": 0.4004
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9192,15 +9207,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9828,
+        "confidence": 0.4707,
         "probabilities": {
-          "Normal": 0.0063,
-          "Wide": 0.0036,
-          "Leg Bye": 0.9828,
-          "Boundary": 0.0073
+          "Normal": 0.0979,
+          "Wide": 0.031,
+          "Leg Bye": 0.4707,
+          "Boundary": 0.4004
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9225,15 +9240,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9828,
+        "confidence": 0.4707,
         "probabilities": {
-          "Normal": 0.0063,
-          "Wide": 0.0036,
-          "Leg Bye": 0.9828,
-          "Boundary": 0.0073
+          "Normal": 0.0979,
+          "Wide": 0.031,
+          "Leg Bye": 0.4707,
+          "Boundary": 0.4004
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9271,15 +9286,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9828,
+        "confidence": 0.4707,
         "probabilities": {
-          "Normal": 0.0063,
-          "Wide": 0.0036,
-          "Leg Bye": 0.9828,
-          "Boundary": 0.0073
+          "Normal": 0.0979,
+          "Wide": 0.031,
+          "Leg Bye": 0.4707,
+          "Boundary": 0.4004
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9317,15 +9332,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9846,
+        "confidence": 0.4813,
         "probabilities": {
-          "Normal": 0.0048,
-          "Wide": 0.0035,
-          "Leg Bye": 0.9846,
-          "Boundary": 0.0071
+          "Normal": 0.086,
+          "Wide": 0.0299,
+          "Leg Bye": 0.4813,
+          "Boundary": 0.4028
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9350,15 +9365,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9846,
+        "confidence": 0.4813,
         "probabilities": {
-          "Normal": 0.0048,
-          "Wide": 0.0035,
-          "Leg Bye": 0.9846,
-          "Boundary": 0.0071
+          "Normal": 0.086,
+          "Wide": 0.0299,
+          "Leg Bye": 0.4813,
+          "Boundary": 0.4028
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9383,15 +9398,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9846,
+        "confidence": 0.4813,
         "probabilities": {
-          "Normal": 0.0048,
-          "Wide": 0.0035,
-          "Leg Bye": 0.9846,
-          "Boundary": 0.0071
+          "Normal": 0.086,
+          "Wide": 0.0299,
+          "Leg Bye": 0.4813,
+          "Boundary": 0.4028
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9429,15 +9444,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9846,
+        "confidence": 0.4813,
         "probabilities": {
-          "Normal": 0.0048,
-          "Wide": 0.0035,
-          "Leg Bye": 0.9846,
-          "Boundary": 0.0071
+          "Normal": 0.086,
+          "Wide": 0.0299,
+          "Leg Bye": 0.4813,
+          "Boundary": 0.4028
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9462,15 +9477,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9849,
+        "confidence": 0.4821,
         "probabilities": {
-          "Normal": 0.0041,
-          "Wide": 0.0034,
-          "Leg Bye": 0.9849,
-          "Boundary": 0.0075
+          "Normal": 0.0821,
+          "Wide": 0.0284,
+          "Leg Bye": 0.4821,
+          "Boundary": 0.4074
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9495,15 +9510,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9849,
+        "confidence": 0.4821,
         "probabilities": {
-          "Normal": 0.0041,
-          "Wide": 0.0034,
-          "Leg Bye": 0.9849,
-          "Boundary": 0.0075
+          "Normal": 0.0821,
+          "Wide": 0.0284,
+          "Leg Bye": 0.4821,
+          "Boundary": 0.4074
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9528,15 +9543,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9849,
+        "confidence": 0.4821,
         "probabilities": {
-          "Normal": 0.0041,
-          "Wide": 0.0034,
-          "Leg Bye": 0.9849,
-          "Boundary": 0.0075
+          "Normal": 0.0821,
+          "Wide": 0.0284,
+          "Leg Bye": 0.4821,
+          "Boundary": 0.4074
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9561,15 +9576,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9849,
+        "confidence": 0.4821,
         "probabilities": {
-          "Normal": 0.0041,
-          "Wide": 0.0034,
-          "Leg Bye": 0.9849,
-          "Boundary": 0.0075
+          "Normal": 0.0821,
+          "Wide": 0.0284,
+          "Leg Bye": 0.4821,
+          "Boundary": 0.4074
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9594,15 +9609,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.985,
+        "confidence": 0.4691,
         "probabilities": {
-          "Normal": 0.0037,
-          "Wide": 0.0034,
-          "Leg Bye": 0.985,
-          "Boundary": 0.0078
+          "Normal": 0.0873,
+          "Wide": 0.0265,
+          "Leg Bye": 0.4691,
+          "Boundary": 0.4171
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9627,15 +9642,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.985,
+        "confidence": 0.4691,
         "probabilities": {
-          "Normal": 0.0037,
-          "Wide": 0.0034,
-          "Leg Bye": 0.985,
-          "Boundary": 0.0078
+          "Normal": 0.0873,
+          "Wide": 0.0265,
+          "Leg Bye": 0.4691,
+          "Boundary": 0.4171
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9660,15 +9675,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.985,
+        "confidence": 0.4691,
         "probabilities": {
-          "Normal": 0.0037,
-          "Wide": 0.0034,
-          "Leg Bye": 0.985,
-          "Boundary": 0.0078
+          "Normal": 0.0873,
+          "Wide": 0.0265,
+          "Leg Bye": 0.4691,
+          "Boundary": 0.4171
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9693,15 +9708,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.985,
+        "confidence": 0.4691,
         "probabilities": {
-          "Normal": 0.0037,
-          "Wide": 0.0034,
-          "Leg Bye": 0.985,
-          "Boundary": 0.0078
+          "Normal": 0.0873,
+          "Wide": 0.0265,
+          "Leg Bye": 0.4691,
+          "Boundary": 0.4171
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9726,15 +9741,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9856,
+        "confidence": 0.4742,
         "probabilities": {
-          "Normal": 0.0031,
-          "Wide": 0.0033,
-          "Leg Bye": 0.9856,
-          "Boundary": 0.008
+          "Normal": 0.0759,
+          "Wide": 0.023,
+          "Leg Bye": 0.4742,
+          "Boundary": 0.4269
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [],
       "ball_pos": [
@@ -9748,15 +9763,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9856,
+        "confidence": 0.4742,
         "probabilities": {
-          "Normal": 0.0031,
-          "Wide": 0.0033,
-          "Leg Bye": 0.9856,
-          "Boundary": 0.008
+          "Normal": 0.0759,
+          "Wide": 0.023,
+          "Leg Bye": 0.4742,
+          "Boundary": 0.4269
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9797,15 +9812,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9856,
+        "confidence": 0.4742,
         "probabilities": {
-          "Normal": 0.0031,
-          "Wide": 0.0033,
-          "Leg Bye": 0.9856,
-          "Boundary": 0.008
+          "Normal": 0.0759,
+          "Wide": 0.023,
+          "Leg Bye": 0.4742,
+          "Boundary": 0.4269
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9846,15 +9861,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9856,
+        "confidence": 0.4742,
         "probabilities": {
-          "Normal": 0.0031,
-          "Wide": 0.0033,
-          "Leg Bye": 0.9856,
-          "Boundary": 0.008
+          "Normal": 0.0759,
+          "Wide": 0.023,
+          "Leg Bye": 0.4742,
+          "Boundary": 0.4269
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9895,15 +9910,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9858,
+        "confidence": 0.4842,
         "probabilities": {
-          "Normal": 0.0028,
-          "Wide": 0.0032,
-          "Leg Bye": 0.9858,
-          "Boundary": 0.0082
+          "Normal": 0.0663,
+          "Wide": 0.0212,
+          "Leg Bye": 0.4842,
+          "Boundary": 0.4283
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -9957,15 +9972,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9858,
+        "confidence": 0.4842,
         "probabilities": {
-          "Normal": 0.0028,
-          "Wide": 0.0032,
-          "Leg Bye": 0.9858,
-          "Boundary": 0.0082
+          "Normal": 0.0663,
+          "Wide": 0.0212,
+          "Leg Bye": 0.4842,
+          "Boundary": 0.4283
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -10029,15 +10044,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9858,
+        "confidence": 0.4842,
         "probabilities": {
-          "Normal": 0.0028,
-          "Wide": 0.0032,
-          "Leg Bye": 0.9858,
-          "Boundary": 0.0082
+          "Normal": 0.0663,
+          "Wide": 0.0212,
+          "Leg Bye": 0.4842,
+          "Boundary": 0.4283
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -10101,15 +10116,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9858,
+        "confidence": 0.4842,
         "probabilities": {
-          "Normal": 0.0028,
-          "Wide": 0.0032,
-          "Leg Bye": 0.9858,
-          "Boundary": 0.0082
+          "Normal": 0.0663,
+          "Wide": 0.0212,
+          "Leg Bye": 0.4842,
+          "Boundary": 0.4283
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -10173,15 +10188,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9862,
+        "confidence": 0.4679,
         "probabilities": {
-          "Normal": 0.0025,
-          "Wide": 0.0032,
-          "Leg Bye": 0.9862,
-          "Boundary": 0.008
+          "Normal": 0.0574,
+          "Wide": 0.0193,
+          "Leg Bye": 0.4679,
+          "Boundary": 0.4553
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -10232,15 +10247,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9862,
+        "confidence": 0.4679,
         "probabilities": {
-          "Normal": 0.0025,
-          "Wide": 0.0032,
-          "Leg Bye": 0.9862,
-          "Boundary": 0.008
+          "Normal": 0.0574,
+          "Wide": 0.0193,
+          "Leg Bye": 0.4679,
+          "Boundary": 0.4553
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -10291,15 +10306,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9862,
+        "confidence": 0.4679,
         "probabilities": {
-          "Normal": 0.0025,
-          "Wide": 0.0032,
-          "Leg Bye": 0.9862,
-          "Boundary": 0.008
+          "Normal": 0.0574,
+          "Wide": 0.0193,
+          "Leg Bye": 0.4679,
+          "Boundary": 0.4553
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -10350,15 +10365,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9862,
+        "confidence": 0.4679,
         "probabilities": {
-          "Normal": 0.0025,
-          "Wide": 0.0032,
-          "Leg Bye": 0.9862,
-          "Boundary": 0.008
+          "Normal": 0.0574,
+          "Wide": 0.0193,
+          "Leg Bye": 0.4679,
+          "Boundary": 0.4553
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -10409,15 +10424,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9863,
+        "confidence": 0.4703,
         "probabilities": {
-          "Normal": 0.0024,
-          "Wide": 0.0033,
-          "Leg Bye": 0.9863,
-          "Boundary": 0.008
+          "Normal": 0.0557,
+          "Wide": 0.0201,
+          "Leg Bye": 0.4703,
+          "Boundary": 0.4539
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -10468,15 +10483,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9863,
+        "confidence": 0.4703,
         "probabilities": {
-          "Normal": 0.0024,
-          "Wide": 0.0033,
-          "Leg Bye": 0.9863,
-          "Boundary": 0.008
+          "Normal": 0.0557,
+          "Wide": 0.0201,
+          "Leg Bye": 0.4703,
+          "Boundary": 0.4539
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -10527,15 +10542,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9863,
+        "confidence": 0.4703,
         "probabilities": {
-          "Normal": 0.0024,
-          "Wide": 0.0033,
-          "Leg Bye": 0.9863,
-          "Boundary": 0.008
+          "Normal": 0.0557,
+          "Wide": 0.0201,
+          "Leg Bye": 0.4703,
+          "Boundary": 0.4539
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -10573,15 +10588,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9863,
+        "confidence": 0.4703,
         "probabilities": {
-          "Normal": 0.0024,
-          "Wide": 0.0033,
-          "Leg Bye": 0.9863,
-          "Boundary": 0.008
+          "Normal": 0.0557,
+          "Wide": 0.0201,
+          "Leg Bye": 0.4703,
+          "Boundary": 0.4539
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -10617,17 +10632,17 @@
       "frame_idx": 200,
       "timestamp_sec": 6.681,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9846,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4723,
         "probabilities": {
-          "Normal": 0.0029,
-          "Wide": 0.0035,
-          "Leg Bye": 0.9846,
-          "Boundary": 0.0089
+          "Normal": 0.0598,
+          "Wide": 0.0223,
+          "Leg Bye": 0.4456,
+          "Boundary": 0.4723
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -10663,17 +10678,17 @@
       "frame_idx": 201,
       "timestamp_sec": 6.714,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9846,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4723,
         "probabilities": {
-          "Normal": 0.0029,
-          "Wide": 0.0035,
-          "Leg Bye": 0.9846,
-          "Boundary": 0.0089
+          "Normal": 0.0598,
+          "Wide": 0.0223,
+          "Leg Bye": 0.4456,
+          "Boundary": 0.4723
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -10709,17 +10724,17 @@
       "frame_idx": 202,
       "timestamp_sec": 6.748,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9846,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4723,
         "probabilities": {
-          "Normal": 0.0029,
-          "Wide": 0.0035,
-          "Leg Bye": 0.9846,
-          "Boundary": 0.0089
+          "Normal": 0.0598,
+          "Wide": 0.0223,
+          "Leg Bye": 0.4456,
+          "Boundary": 0.4723
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -10768,17 +10783,17 @@
       "frame_idx": 203,
       "timestamp_sec": 6.781,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9846,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4723,
         "probabilities": {
-          "Normal": 0.0029,
-          "Wide": 0.0035,
-          "Leg Bye": 0.9846,
-          "Boundary": 0.0089
+          "Normal": 0.0598,
+          "Wide": 0.0223,
+          "Leg Bye": 0.4456,
+          "Boundary": 0.4723
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -10827,17 +10842,17 @@
       "frame_idx": 204,
       "timestamp_sec": 6.814,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9783,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4984,
         "probabilities": {
-          "Normal": 0.0053,
-          "Wide": 0.0043,
-          "Leg Bye": 0.9783,
-          "Boundary": 0.0121
+          "Normal": 0.0658,
+          "Wide": 0.0234,
+          "Leg Bye": 0.4123,
+          "Boundary": 0.4984
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -10886,17 +10901,17 @@
       "frame_idx": 205,
       "timestamp_sec": 6.848,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9783,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4984,
         "probabilities": {
-          "Normal": 0.0053,
-          "Wide": 0.0043,
-          "Leg Bye": 0.9783,
-          "Boundary": 0.0121
+          "Normal": 0.0658,
+          "Wide": 0.0234,
+          "Leg Bye": 0.4123,
+          "Boundary": 0.4984
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -10945,17 +10960,17 @@
       "frame_idx": 206,
       "timestamp_sec": 6.881,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9783,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4984,
         "probabilities": {
-          "Normal": 0.0053,
-          "Wide": 0.0043,
-          "Leg Bye": 0.9783,
-          "Boundary": 0.0121
+          "Normal": 0.0658,
+          "Wide": 0.0234,
+          "Leg Bye": 0.4123,
+          "Boundary": 0.4984
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -11004,17 +11019,17 @@
       "frame_idx": 207,
       "timestamp_sec": 6.915,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9783,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4984,
         "probabilities": {
-          "Normal": 0.0053,
-          "Wide": 0.0043,
-          "Leg Bye": 0.9783,
-          "Boundary": 0.0121
+          "Normal": 0.0658,
+          "Wide": 0.0234,
+          "Leg Bye": 0.4123,
+          "Boundary": 0.4984
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -11063,17 +11078,17 @@
       "frame_idx": 208,
       "timestamp_sec": 6.948,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9658,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4838,
         "probabilities": {
-          "Normal": 0.0094,
-          "Wide": 0.0053,
-          "Leg Bye": 0.9658,
-          "Boundary": 0.0194
+          "Normal": 0.0798,
+          "Wide": 0.0292,
+          "Leg Bye": 0.4073,
+          "Boundary": 0.4838
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -11122,17 +11137,17 @@
       "frame_idx": 209,
       "timestamp_sec": 6.981,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9658,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4838,
         "probabilities": {
-          "Normal": 0.0094,
-          "Wide": 0.0053,
-          "Leg Bye": 0.9658,
-          "Boundary": 0.0194
+          "Normal": 0.0798,
+          "Wide": 0.0292,
+          "Leg Bye": 0.4073,
+          "Boundary": 0.4838
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -11194,17 +11209,17 @@
       "frame_idx": 210,
       "timestamp_sec": 7.015,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9658,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4838,
         "probabilities": {
-          "Normal": 0.0094,
-          "Wide": 0.0053,
-          "Leg Bye": 0.9658,
-          "Boundary": 0.0194
+          "Normal": 0.0798,
+          "Wide": 0.0292,
+          "Leg Bye": 0.4073,
+          "Boundary": 0.4838
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -11253,17 +11268,17 @@
       "frame_idx": 211,
       "timestamp_sec": 7.048,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9658,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4838,
         "probabilities": {
-          "Normal": 0.0094,
-          "Wide": 0.0053,
-          "Leg Bye": 0.9658,
-          "Boundary": 0.0194
+          "Normal": 0.0798,
+          "Wide": 0.0292,
+          "Leg Bye": 0.4073,
+          "Boundary": 0.4838
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -11286,17 +11301,17 @@
       "frame_idx": 212,
       "timestamp_sec": 7.082,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9397,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4679,
         "probabilities": {
-          "Normal": 0.0229,
-          "Wide": 0.0067,
-          "Leg Bye": 0.9397,
-          "Boundary": 0.0307
+          "Normal": 0.1067,
+          "Wide": 0.034,
+          "Leg Bye": 0.3915,
+          "Boundary": 0.4679
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -11332,17 +11347,17 @@
       "frame_idx": 213,
       "timestamp_sec": 7.115,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9397,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4679,
         "probabilities": {
-          "Normal": 0.0229,
-          "Wide": 0.0067,
-          "Leg Bye": 0.9397,
-          "Boundary": 0.0307
+          "Normal": 0.1067,
+          "Wide": 0.034,
+          "Leg Bye": 0.3915,
+          "Boundary": 0.4679
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -11391,17 +11406,17 @@
       "frame_idx": 214,
       "timestamp_sec": 7.148,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9397,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4679,
         "probabilities": {
-          "Normal": 0.0229,
-          "Wide": 0.0067,
-          "Leg Bye": 0.9397,
-          "Boundary": 0.0307
+          "Normal": 0.1067,
+          "Wide": 0.034,
+          "Leg Bye": 0.3915,
+          "Boundary": 0.4679
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -11437,17 +11452,17 @@
       "frame_idx": 215,
       "timestamp_sec": 7.182,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9397,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4679,
         "probabilities": {
-          "Normal": 0.0229,
-          "Wide": 0.0067,
-          "Leg Bye": 0.9397,
-          "Boundary": 0.0307
+          "Normal": 0.1067,
+          "Wide": 0.034,
+          "Leg Bye": 0.3915,
+          "Boundary": 0.4679
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -11483,17 +11498,17 @@
       "frame_idx": 216,
       "timestamp_sec": 7.215,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9305,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4679,
         "probabilities": {
-          "Normal": 0.0267,
-          "Wide": 0.0075,
-          "Leg Bye": 0.9305,
-          "Boundary": 0.0354
+          "Normal": 0.1114,
+          "Wide": 0.0402,
+          "Leg Bye": 0.3805,
+          "Boundary": 0.4679
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -11529,17 +11544,17 @@
       "frame_idx": 217,
       "timestamp_sec": 7.249,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9305,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4679,
         "probabilities": {
-          "Normal": 0.0267,
-          "Wide": 0.0075,
-          "Leg Bye": 0.9305,
-          "Boundary": 0.0354
+          "Normal": 0.1114,
+          "Wide": 0.0402,
+          "Leg Bye": 0.3805,
+          "Boundary": 0.4679
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -11575,17 +11590,17 @@
       "frame_idx": 218,
       "timestamp_sec": 7.282,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9305,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4679,
         "probabilities": {
-          "Normal": 0.0267,
-          "Wide": 0.0075,
-          "Leg Bye": 0.9305,
-          "Boundary": 0.0354
+          "Normal": 0.1114,
+          "Wide": 0.0402,
+          "Leg Bye": 0.3805,
+          "Boundary": 0.4679
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -11621,17 +11636,17 @@
       "frame_idx": 219,
       "timestamp_sec": 7.315,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9305,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4679,
         "probabilities": {
-          "Normal": 0.0267,
-          "Wide": 0.0075,
-          "Leg Bye": 0.9305,
-          "Boundary": 0.0354
+          "Normal": 0.1114,
+          "Wide": 0.0402,
+          "Leg Bye": 0.3805,
+          "Boundary": 0.4679
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -11667,17 +11682,17 @@
       "frame_idx": 220,
       "timestamp_sec": 7.349,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9277,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4347,
         "probabilities": {
-          "Normal": 0.0283,
-          "Wide": 0.008,
-          "Leg Bye": 0.9277,
-          "Boundary": 0.036
+          "Normal": 0.1288,
+          "Wide": 0.0399,
+          "Leg Bye": 0.3966,
+          "Boundary": 0.4347
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -11713,17 +11728,17 @@
       "frame_idx": 221,
       "timestamp_sec": 7.382,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9277,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4347,
         "probabilities": {
-          "Normal": 0.0283,
-          "Wide": 0.008,
-          "Leg Bye": 0.9277,
-          "Boundary": 0.036
+          "Normal": 0.1288,
+          "Wide": 0.0399,
+          "Leg Bye": 0.3966,
+          "Boundary": 0.4347
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -11759,17 +11774,17 @@
       "frame_idx": 222,
       "timestamp_sec": 7.416,
       "activity": {
-        "label_id": 2,
-        "label": "Leg Bye",
-        "confidence": 0.9277,
+        "label_id": 3,
+        "label": "Boundary",
+        "confidence": 0.4347,
         "probabilities": {
-          "Normal": 0.0283,
-          "Wide": 0.008,
-          "Leg Bye": 0.9277,
-          "Boundary": 0.036
+          "Normal": 0.1288,
+          "Wide": 0.0399,
+          "Leg Bye": 0.3966,
+          "Boundary": 0.4347
         },
-        "cue_source": "ensemble",
-        "event_triggered": true
+        "cue_source": "ensemble+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -11807,15 +11822,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9001,
+        "confidence": 0.4594,
         "probabilities": {
-          "Normal": 0.0524,
-          "Wide": 0.0145,
-          "Leg Bye": 0.9001,
-          "Boundary": 0.0331
+          "Normal": 0.1427,
+          "Wide": 0.041,
+          "Leg Bye": 0.4594,
+          "Boundary": 0.3569
         },
         "cue_source": "video+umpire_pose",
-        "event_triggered": true
+        "event_triggered": false
       },
       "players": [
         {
@@ -11866,15 +11881,15 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8755,
+        "confidence": 0.4912,
         "probabilities": {
-          "Normal": 0.0733,
-          "Wide": 0.0197,
-          "Leg Bye": 0.8755,
-          "Boundary": 0.0315
+          "Normal": 0.1607,
+          "Wide": 0.0422,
+          "Leg Bye": 0.4912,
+          "Boundary": 0.306
         },
-        "cue_source": "ensemble+umpire_pose",
-        "event_triggered": true
+        "cue_source": "ensemble+umpire_pose+audio",
+        "event_triggered": false
       },
       "players": [
         {
@@ -11925,12 +11940,12 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8594,
+        "confidence": 0.5116,
         "probabilities": {
-          "Normal": 0.087,
-          "Wide": 0.0231,
-          "Leg Bye": 0.8594,
-          "Boundary": 0.0305
+          "Normal": 0.1724,
+          "Wide": 0.043,
+          "Leg Bye": 0.5116,
+          "Boundary": 0.2729
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -11984,12 +11999,12 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.852,
+        "confidence": 0.528,
         "probabilities": {
-          "Normal": 0.0926,
-          "Wide": 0.0256,
-          "Leg Bye": 0.852,
-          "Boundary": 0.0299
+          "Normal": 0.1768,
+          "Wide": 0.0438,
+          "Leg Bye": 0.528,
+          "Boundary": 0.2514
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -12043,12 +12058,12 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.852,
+        "confidence": 0.528,
         "probabilities": {
-          "Normal": 0.0926,
-          "Wide": 0.0256,
-          "Leg Bye": 0.852,
-          "Boundary": 0.0299
+          "Normal": 0.1768,
+          "Wide": 0.0438,
+          "Leg Bye": 0.528,
+          "Boundary": 0.2514
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -12115,14 +12130,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8755,
+        "confidence": 0.507,
         "probabilities": {
-          "Normal": 0.0729,
-          "Wide": 0.0197,
-          "Leg Bye": 0.8755,
-          "Boundary": 0.0319
+          "Normal": 0.1719,
+          "Wide": 0.0444,
+          "Leg Bye": 0.507,
+          "Boundary": 0.2767
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -12151,14 +12166,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8755,
+        "confidence": 0.507,
         "probabilities": {
-          "Normal": 0.0729,
-          "Wide": 0.0197,
-          "Leg Bye": 0.8755,
-          "Boundary": 0.0319
+          "Normal": 0.1719,
+          "Wide": 0.0444,
+          "Leg Bye": 0.507,
+          "Boundary": 0.2767
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -12200,14 +12215,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8755,
+        "confidence": 0.507,
         "probabilities": {
-          "Normal": 0.0729,
-          "Wide": 0.0197,
-          "Leg Bye": 0.8755,
-          "Boundary": 0.0319
+          "Normal": 0.1719,
+          "Wide": 0.0444,
+          "Leg Bye": 0.507,
+          "Boundary": 0.2767
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -12249,14 +12264,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8755,
+        "confidence": 0.507,
         "probabilities": {
-          "Normal": 0.0729,
-          "Wide": 0.0197,
-          "Leg Bye": 0.8755,
-          "Boundary": 0.0319
+          "Normal": 0.1719,
+          "Wide": 0.0444,
+          "Leg Bye": 0.507,
+          "Boundary": 0.2767
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -12311,14 +12326,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8904,
+        "confidence": 0.5072,
         "probabilities": {
-          "Normal": 0.0592,
-          "Wide": 0.0163,
-          "Leg Bye": 0.8904,
-          "Boundary": 0.0341
+          "Normal": 0.1658,
+          "Wide": 0.0413,
+          "Leg Bye": 0.5072,
+          "Boundary": 0.2857
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -12373,14 +12388,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8904,
+        "confidence": 0.5072,
         "probabilities": {
-          "Normal": 0.0592,
-          "Wide": 0.0163,
-          "Leg Bye": 0.8904,
-          "Boundary": 0.0341
+          "Normal": 0.1658,
+          "Wide": 0.0413,
+          "Leg Bye": 0.5072,
+          "Boundary": 0.2857
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -12406,14 +12421,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8904,
+        "confidence": 0.5072,
         "probabilities": {
-          "Normal": 0.0592,
-          "Wide": 0.0163,
-          "Leg Bye": 0.8904,
-          "Boundary": 0.0341
+          "Normal": 0.1658,
+          "Wide": 0.0413,
+          "Leg Bye": 0.5072,
+          "Boundary": 0.2857
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -12452,14 +12467,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8904,
+        "confidence": 0.5072,
         "probabilities": {
-          "Normal": 0.0592,
-          "Wide": 0.0163,
-          "Leg Bye": 0.8904,
-          "Boundary": 0.0341
+          "Normal": 0.1658,
+          "Wide": 0.0413,
+          "Leg Bye": 0.5072,
+          "Boundary": 0.2857
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -12498,14 +12513,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8987,
+        "confidence": 0.5134,
         "probabilities": {
-          "Normal": 0.051,
-          "Wide": 0.0142,
-          "Leg Bye": 0.8987,
-          "Boundary": 0.0361
+          "Normal": 0.1608,
+          "Wide": 0.042,
+          "Leg Bye": 0.5134,
+          "Boundary": 0.2837
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -12544,14 +12559,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8987,
+        "confidence": 0.5134,
         "probabilities": {
-          "Normal": 0.051,
-          "Wide": 0.0142,
-          "Leg Bye": 0.8987,
-          "Boundary": 0.0361
+          "Normal": 0.1608,
+          "Wide": 0.042,
+          "Leg Bye": 0.5134,
+          "Boundary": 0.2837
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -12590,14 +12605,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8987,
+        "confidence": 0.5134,
         "probabilities": {
-          "Normal": 0.051,
-          "Wide": 0.0142,
-          "Leg Bye": 0.8987,
-          "Boundary": 0.0361
+          "Normal": 0.1608,
+          "Wide": 0.042,
+          "Leg Bye": 0.5134,
+          "Boundary": 0.2837
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -12636,14 +12651,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.8987,
+        "confidence": 0.5134,
         "probabilities": {
-          "Normal": 0.051,
-          "Wide": 0.0142,
-          "Leg Bye": 0.8987,
-          "Boundary": 0.0361
+          "Normal": 0.1608,
+          "Wide": 0.042,
+          "Leg Bye": 0.5134,
+          "Boundary": 0.2837
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -12682,14 +12697,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9141,
+        "confidence": 0.5298,
         "probabilities": {
-          "Normal": 0.0401,
-          "Wide": 0.0125,
-          "Leg Bye": 0.9141,
-          "Boundary": 0.0333
+          "Normal": 0.1451,
+          "Wide": 0.0433,
+          "Leg Bye": 0.5298,
+          "Boundary": 0.2817
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -12728,14 +12743,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9141,
+        "confidence": 0.5298,
         "probabilities": {
-          "Normal": 0.0401,
-          "Wide": 0.0125,
-          "Leg Bye": 0.9141,
-          "Boundary": 0.0333
+          "Normal": 0.1451,
+          "Wide": 0.0433,
+          "Leg Bye": 0.5298,
+          "Boundary": 0.2817
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -12774,14 +12789,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9141,
+        "confidence": 0.5298,
         "probabilities": {
-          "Normal": 0.0401,
-          "Wide": 0.0125,
-          "Leg Bye": 0.9141,
-          "Boundary": 0.0333
+          "Normal": 0.1451,
+          "Wide": 0.0433,
+          "Leg Bye": 0.5298,
+          "Boundary": 0.2817
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -12820,14 +12835,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9141,
+        "confidence": 0.5298,
         "probabilities": {
-          "Normal": 0.0401,
-          "Wide": 0.0125,
-          "Leg Bye": 0.9141,
-          "Boundary": 0.0333
+          "Normal": 0.1451,
+          "Wide": 0.0433,
+          "Leg Bye": 0.5298,
+          "Boundary": 0.2817
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -12866,14 +12881,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9234,
+        "confidence": 0.5343,
         "probabilities": {
-          "Normal": 0.0334,
-          "Wide": 0.0119,
-          "Leg Bye": 0.9234,
-          "Boundary": 0.0313
+          "Normal": 0.132,
+          "Wide": 0.042,
+          "Leg Bye": 0.5343,
+          "Boundary": 0.2917
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -12912,14 +12927,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9234,
+        "confidence": 0.5343,
         "probabilities": {
-          "Normal": 0.0334,
-          "Wide": 0.0119,
-          "Leg Bye": 0.9234,
-          "Boundary": 0.0313
+          "Normal": 0.132,
+          "Wide": 0.042,
+          "Leg Bye": 0.5343,
+          "Boundary": 0.2917
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -12958,14 +12973,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9234,
+        "confidence": 0.5343,
         "probabilities": {
-          "Normal": 0.0334,
-          "Wide": 0.0119,
-          "Leg Bye": 0.9234,
-          "Boundary": 0.0313
+          "Normal": 0.132,
+          "Wide": 0.042,
+          "Leg Bye": 0.5343,
+          "Boundary": 0.2917
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -13004,14 +13019,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9234,
+        "confidence": 0.5343,
         "probabilities": {
-          "Normal": 0.0334,
-          "Wide": 0.0119,
-          "Leg Bye": 0.9234,
-          "Boundary": 0.0313
+          "Normal": 0.132,
+          "Wide": 0.042,
+          "Leg Bye": 0.5343,
+          "Boundary": 0.2917
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -13050,14 +13065,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9275,
+        "confidence": 0.5451,
         "probabilities": {
-          "Normal": 0.0311,
-          "Wide": 0.0114,
-          "Leg Bye": 0.9275,
-          "Boundary": 0.0299
+          "Normal": 0.1319,
+          "Wide": 0.0392,
+          "Leg Bye": 0.5451,
+          "Boundary": 0.2838
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -13096,14 +13111,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9275,
+        "confidence": 0.5451,
         "probabilities": {
-          "Normal": 0.0311,
-          "Wide": 0.0114,
-          "Leg Bye": 0.9275,
-          "Boundary": 0.0299
+          "Normal": 0.1319,
+          "Wide": 0.0392,
+          "Leg Bye": 0.5451,
+          "Boundary": 0.2838
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -13155,14 +13170,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9275,
+        "confidence": 0.5451,
         "probabilities": {
-          "Normal": 0.0311,
-          "Wide": 0.0114,
-          "Leg Bye": 0.9275,
-          "Boundary": 0.0299
+          "Normal": 0.1319,
+          "Wide": 0.0392,
+          "Leg Bye": 0.5451,
+          "Boundary": 0.2838
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -13214,14 +13229,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9275,
+        "confidence": 0.5451,
         "probabilities": {
-          "Normal": 0.0311,
-          "Wide": 0.0114,
-          "Leg Bye": 0.9275,
-          "Boundary": 0.0299
+          "Normal": 0.1319,
+          "Wide": 0.0392,
+          "Leg Bye": 0.5451,
+          "Boundary": 0.2838
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -13273,14 +13288,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9285,
+        "confidence": 0.5593,
         "probabilities": {
-          "Normal": 0.0301,
-          "Wide": 0.0112,
-          "Leg Bye": 0.9285,
-          "Boundary": 0.0302
+          "Normal": 0.1261,
+          "Wide": 0.041,
+          "Leg Bye": 0.5593,
+          "Boundary": 0.2736
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -13332,14 +13347,14 @@
       "activity": {
         "label_id": 2,
         "label": "Leg Bye",
-        "confidence": 0.9285,
+        "confidence": 0.5593,
         "probabilities": {
-          "Normal": 0.0301,
-          "Wide": 0.0112,
-          "Leg Bye": 0.9285,
-          "Boundary": 0.0302
+          "Normal": 0.1261,
+          "Wide": 0.041,
+          "Leg Bye": 0.5593,
+          "Boundary": 0.2736
         },
-        "cue_source": "ensemble",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [

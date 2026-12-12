@@ -1,18 +1,19 @@
 # EdgeFleet.AI Cricket CV Studio — Demo & Feature Guide
 
-This guide explains how to launch and use the **EdgeFleet.AI Cricket CV Analytics Studio** (FastAPI backend + interactive dark-mode web UI), run single-command CLI inference, and explore every feature, API endpoint, and output artifact the system provides.
+This guide explains how to launch and use the **EdgeFleet.AI Cricket CV Analytics Studio** (FastAPI backend + interactive dark-mode web UI + Docker container), run single-command CLI inference, export models to ONNX for edge deployment, and explore every feature and API endpoint.
+
+> Want to understand how every module works under the hood? Read [`CODEBASE_EXPLANATION.md`](CODEBASE_EXPLANATION.md).
 
 ---
 
 ## 1. Prerequisites & Quick Setup
 
-- **OS:** Windows 10/11 (PowerShell) or Linux/macOS
+- **OS:** Windows 10/11 (PowerShell), Linux, or macOS (or Docker Desktop)
 - **Python:** 3.10–3.12 (tested on Python 3.12)
-- **Hardware:** NVIDIA CUDA GPU recommended (tested on RTX 4050 6 GB VRAM, ~24–38 FPS); CPU inference works automatically if no GPU is available.
-- **Pre-included Weights:** All 6 trained/inference checkpoints are bundled in `weights/` — no separate model download is required to run the demo.
+- **Hardware:** NVIDIA CUDA GPU recommended (tested on RTX 4050 6 GB VRAM, ~22–35 FPS); CPU inference works automatically if no GPU is available.
+- **Pre-included Weights:** All 7 trained/inference checkpoints are bundled in `weights/` (every file < 60 MB) — no manual model download is required to run the demo.
 
-If you have not already created the virtual environment:
-
+### Option A: Local Python Virtual Environment
 ```powershell
 # 1. Create & activate virtual environment
 python -m venv .venv
@@ -21,13 +22,19 @@ python -m venv .venv
 # 2. Install PyTorch (CUDA 11.8 build; or see https://pytorch.org for CPU/CUDA 12.x)
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
 
-# 3. Install project & FastAPI dependencies
+# 3. Install project, FastAPI, yt-dlp, and ONNX dependencies
 pip install -r requirements.txt
 ```
 
+### Option B: One-Command Docker Launch
+```bash
+docker compose up --build
+```
+The containerized studio mounts `weights/` and `outputs/` and listens on `http://localhost:8000`.
+
 ---
 
-## 2. How to Launch the Interactive Web Demo
+## 2. How to Launch the Interactive Web Demo (Local)
 
 Run the FastAPI server from the repository root (`Edgefleet_CV/`):
 
@@ -52,94 +59,92 @@ To stop the server, press `Ctrl + C` in the terminal.
 
 1. **Instant Held-Out Test Presets (Zero Wait Time)**
    Click any of the **4 pre-processed held-out cricket scenarios** in the left panel to immediately inspect the annotated H.264 video, probability curves, and per-frame tracked players:
-   - **`Wide Demo`** — Pitch-view wide delivery with `Striker`, `Non-Striker`, `Wicketkeeper`, and `Other Person` tracked (`Wide`, 96.7% peak confidence).
-   - **`Leg Bye Demo`** — Broadcast PSL leg-bye sequence (`Leg Bye`, 98.6% peak confidence).
-   - **`Boundary Four Demo`** — Straight-drive four crossing the boundary rope (`Boundary`, 76.4% peak confidence).
-   - **`Boundary Six Demo`** — Lofted six into the stands (`Boundary`, 62.6% peak confidence).
+   - **`Wide Demo`** — Pitch-view wide delivery with central pitch-strip corridor + wide guidelines and persistent role tracking (`Wide`, **98.6%** peak confidence).
+   - **`Leg Bye Demo`** — Broadcast PSL leg-bye sequence with live audio-visual fusion (`Leg Bye`, **55.9%** peak confidence).
+   - **`Boundary Four Demo`** — Straight-drive four with glowing ball trajectory trail and crowd audio fusion (`Boundary`, **81.9%** peak confidence).
+   - **`Boundary Six Demo`** — Lofted six into the stands with glowing ball trajectory trail (`Boundary`, **92.7%** peak confidence).
 
-2. **Upload & Analyze Any Custom Cricket Video**
-   - Drag and drop (or browse for) any `.mp4`, `.mov`, `.avi`, `.mkv`, or `.webm` clip.
-   - Click **Run Full Analytics Pipeline**.
-   - Processing runs asynchronously on a dedicated single-GPU background worker so the browser stays responsive while displaying a live **frame-by-frame progress bar** (`Processing frame X / Y`).
+2. **Analyze Custom Footage — Local Upload OR YouTube URL Trimmer**
+   Toggle between **Upload File** and **YouTube URL** right inside the left sidebar:
+   - **Upload File:** Drag and drop (or browse for) any `.mp4`, `.mov`, `.avi`, `.mkv`, or `.webm` clip.
+   - **YouTube URL Trimmer:** Paste any public YouTube cricket clip URL, set **Start (sec)** and **Duration (sec, 3–30s)**, and click **Fetch & Analyze Clip** — the backend downloads and slices the exact segment via `yt-dlp` + FFmpeg and feeds it straight into the GPU pipeline.
+   - Processing runs asynchronously on a dedicated single-GPU worker while displaying a live **frame-by-frame progress bar**.
 
 3. **Dynamic Model Selection & Pipeline Controls (For Custom Videos)**
-   Before uploading a custom video, select which exact models to load from the left sidebar (populated dynamically from `GET /api/models` — dropping any additional YOLO `.pt` checkpoint into `weights/` makes it appear automatically):
-   - **Player Role Detector:** Switch live between **`YOLO11s @ 640`** (default — fastest, 59.1% test mAP) and **`YOLO11m @ 768`** (higher recall & 67.8% val mAP), or any custom `.pt` placed in `weights/`. Switching detectors auto-selects the recommended input resolution.
-   - **Detection Resolution:** Choose **`640 px`** (real-time) or **`768 px`** (sharper distant players).
-   - **Activity Classification Backbone:** Switch between **`Ensemble (R(2+1)D-18 + ConvNeXt-BiGRU)`** (default — highest accuracy), **`R(2+1)D-18 Only`** (3D CNN), or **`ConvNeXt-Tiny + BiGRU Only`** (2D + Recurrent Attention).
+   Populated dynamically from `GET /api/models` (dropping any extra YOLO `.pt` file into `weights/` exposes it automatically in the dropdown):
+   - **Player Role Detector:** Hot-switch between **`YOLO11s @ 640`** (default — fastest, 59.1% test mAP) and **`YOLO11m @ 768`** (higher recall & 67.8% val mAP). Switching detectors auto-updates the recommended resolution.
+   - **Detection Resolution:** Choose **`640 px`** (real-time) or **`768 px`** (sharper distant fielders/umpire).
+   - **Activity Classification Backbone:** Switch between **`Ensemble (R(2+1)D-18 + ConvNeXt-BiGRU)`**, **`R(2+1)D-18 Only`** (Focal Loss + 3-Crop TTA 3D CNN, highest Macro-F1 `0.761`), or **`ConvNeXt-Tiny + BiGRU Only`**.
    - **Multi-Object Tracker:** Switch between **`BoT-SORT`** (GMC camera-pan compensation) and **`ByteTrack`** (lightweight ultra-fast).
-   - **Detection Confidence Slider (`0.15 – 0.75`, default `0.30`):** Controls player bounding-box recall vs. precision.
-   - **Umpire Pose Branch Toggle + Pose Fusion Weight (`0.00 – 0.75`, default `0.45`):** Toggles `YOLO11n-pose + UmpirePoseMLP` and adjusts its fusion weight when an on-field umpire signals.
-   - **Audio-Visual Spectral CNN Toggle:** Enables/disables `CricketAudioCNN` Log-Mel spectrogram fusion (automatically bypassed on silent videos).
-   - **Spatial Role Refiner Toggle:** Enables/disables pitch-geometry disambiguation for `Striker` vs. `Non-Striker` + track-level EMA smoothing.
-   - **Appearance ReID Track Linker Toggle:** Enables/disables 128-bin HSV torso histogram relinking across short occlusions and camera pans.
-   - **Ball Trajectory Trail Toggle:** Toggles the glowing motion-filtered cricket ball trajectory overlay.
-   - An **Active Model Config** pill bar beneath the video summary confirms the exact detector, resolution, tracker, and activity branches used for the current run.
+   - **Detection Confidence Slider (`0.15 – 0.75`, default `0.30`)** and **Pose Fusion Weight (`0.00 – 0.75`, default `0.45`)**.
+   - **Feature Toggles:** `Umpire Pose Branch`, `Audio-Visual Spectral CNN`, `Spatial Role Refiner`, `Hybrid Deep + HSV ReID Track Linker`, and `Ball Trail & Pitch Corridor`.
 
-4. **Annotated Video Player & Broadcast HUD**
+4. **Annotated Video Player, Pitch Corridor & Broadcast HUD**
    Every processed MP4 is transcoded to browser-friendly **H.264 (`yuv420p +faststart`)** with:
-   - Color-coded rounded bounding boxes (`Striker`: Green, `Non-Striker`: Cyan, `Wicketkeeper`: Amber, `Umpire`: Red, `Other Person`: Slate) with persistent `#TrackID`, role label, and confidence score.
-   - Subtle umpire skeleton keypoints overlay when the pose branch activates.
-   - Responsive top-left **Activity HUD** with real-time probability bars for `Wide`, `Leg Bye`, `Boundary`, and `Normal`, plus active cue badge (`ensemble`, `+audio`, `+umpire_pose`).
-   - Top-right **Player Roles Legend** with live per-role counts.
-   - Color-coded **Event Alert Banner & Border Highlight** when a non-Normal event triggers.
+   - Color-coded rounded bounding boxes (`Striker`: Green, `Non-Striker`: Cyan, `Wicketkeeper`: Amber, `Umpire`: Red, `Other Person`: Slate) with persistent `#TrackID`, role, and confidence.
+   - Perspective **Pitch-Strip Corridor & Wide-Guideline** overlay when pitch anchors are visible, plus glowing **Ball Trajectory Trail** and optional umpire skeleton overlay.
+   - Responsive top-left **Activity HUD** with real-time probability bars + active cue badge (`ensemble+audio`, `+umpire_pose`), top-right **Player Roles Legend**, and color-coded **Event Alert Banner**.
 
-5. **Interactive Seekable Probability Timeline (HTML5 Canvas)**
-   - Displays synchronized probability curves across the entire video duration for `Wide` (orange), `Leg Bye` (purple), `Boundary` (emerald), and `Normal` (slate).
-   - Features a live playhead synced to video playback.
-   - **Click anywhere on the timeline** to jump the video directly to that timestamp.
+5. **Interactive Seekable Probability Timeline & Live Player Inspector**
+   - Synchronized HTML5 Canvas plotting `Wide`, `Leg Bye`, `Boundary`, and `Normal` probability curves with a live playhead — **click anywhere on the chart to seek the video**.
+   - Live per-frame tracked player table displaying `Track ID`, `Role`, `Confidence`, `BBox`, and refinement tags (`Pitch-Geom`, `ReID-Linked`).
 
-6. **Live Per-Frame Tracked Player Inspector**
-   - Updates live as the video plays, listing every detected person in the current frame: `Track ID`, `Assigned Role`, `Confidence`, exact `Bounding Box [x1, y1, x2, y2]`, and refinement tags (`Pitch-Geom`, `ReID-Linked`).
-
-7. **Summary Metrics Strip & One-Click Downloads**
-   - Displays **Predicted Outcome**, **Peak Confidence**, **Event Time Window**, **Processing FPS**, and **Total Frames / ReID Relinks**.
-   - Direct download buttons for:
-     - **Annotated H.264 Video (`.mp4`)**
-     - **Per-Frame Structured Annotations (`.json`)**
-     - **Flattened Tabular Annotations (`.csv`)**
+6. **One-Click Downloads + Match Highlights Auto-Cutter**
+   - Download the **Annotated H.264 MP4**, **Per-Frame JSON**, **Flattened CSV**, or click **`✂ Highlights`** to auto-cut and merge only the detected `Wide` / `Leg Bye` / `Boundary` event windows (with ±1.5 s context padding) into a standalone highlight reel via FFmpeg!
 
 ---
 
-### B. Benchmarks & Ablations Tab
-Click **Benchmarks & Ablations** in the top navigation bar to view live metrics loaded from `reports/*.json` alongside all high-resolution evaluation figures:
+### B. Compare Models Tab (Side-by-Side A/B Evaluation)
+Click **Compare Models** in the top navigation bar to benchmark two pipeline configurations side-by-side on the exact same video clip:
+- Upload any clip and choose **Config A** (e.g., `YOLO11s @ 640 + BoT-SORT + R(2+1)D-18`) vs. **Config B** (e.g., `YOLO11m @ 768 + ByteTrack + ConvNeXt-BiGRU`).
+- Runs both configurations sequentially on the GPU and renders **dual side-by-side video players** with live **FPS delta**, **Predicted Outcome**, **Peak Confidence**, and **ReID Relink** comparisons.
+
+---
+
+### C. Benchmarks & Ablations Tab
+Click **Benchmarks & Ablations** in the top navigation bar to view live JSON metrics and 12 high-resolution evaluation figures:
 - Player Detector comparison (`YOLO11s @ 640` vs. `YOLO11m @ 768`)
-- 4-Way Activity Ablation (`R(2+1)D-18` vs. `ConvNeXt-BiGRU` vs. Video Ensemble vs. Audio-Visual Ensemble)
-- Tracking Role-Stability & ReID Ablation (`-67.2%` role-flip reduction)
-- Per-class AP charts, confusion matrices, training curves, latency breakdown, and qualitative contact sheets
+- Multi-Cue Activity Ablation (52 held-out clips with Focal Loss + Balanced Oversampling + 3-Crop TTA)
+- End-to-End 3-Modality Streaming Benchmark (`Video-Only` `88.9%` → `Video+Audio+Pose` `100.0%`)
+- Hybrid Deep ReID + Shot-Cut Detector Role Stability Ablation (`-67.2%` role flips)
+- **ONNX Edge Deployment Benchmark** (PyTorch CPU vs. ONNX Runtime CPU vs. CUDA FP16 across all 4 models)
 
 ---
 
-### C. REST API & Swagger Documentation (`/docs`)
-
-You can also integrate the pipeline programmatically via REST calls:
+### D. REST API & Swagger Documentation (`/docs`)
 
 | Method & Endpoint | Description |
 | :--- | :--- |
-| `GET /api/health` | Returns GPU availability, active device name, loaded models, and active job count. |
-| `GET /api/models` | Dynamically lists all selectable player detectors in `weights/`, detection resolutions, activity backbones, trackers, and auxiliary branches. |
-| `GET /api/demos` | Lists all pre-computed held-out demo scenarios with summary metadata and URLs. |
-| `GET /api/demos/{demo_id}` | Returns full per-frame JSON annotations for a preset demo (`wide_demo`, `leg_bye_demo`, `boundary_four_demo`, `boundary_six_demo`). |
+| `GET /api/health` | Returns GPU availability, device name, loaded models, and active job count. |
+| `GET /api/models` | Dynamically lists all selectable player detectors in `weights/`, resolutions, activity backbones, trackers, and auxiliary branches. |
+| `GET /api/demos` | Lists all 4 pre-computed held-out demo scenarios with summary metadata and download/highlights URLs. |
+| `GET /api/demos/{demo_id}` | Returns full per-frame JSON annotations for a preset demo. |
 | `GET /api/demos/{demo_id}/video` | Streams the annotated H.264 MP4 (supports HTTP Range scrubbing). |
 | `GET /api/demos/{demo_id}/annotations/{fmt}` | Downloads `json` or `csv` annotations for a preset demo. |
-| `POST /api/analyze` | Multipart form upload (`file` + optional config parameters); returns `{"job_id": "...", "status": "queued"}`. |
-| `GET /api/jobs/{job_id}` | Polls job status (`queued`, `processing`, `completed`, `failed`), live `progress_pct`, and completed summary payload. |
-| `GET /api/jobs/{job_id}/video` | Streams the processed H.264 MP4 for a completed upload job. |
-| `GET /api/jobs/{job_id}/annotations/{fmt}` | Downloads `json` or `csv` annotations for a completed upload job. |
-| `GET /api/metrics` | Returns aggregated detector, activity, audio, pose, and tracking evaluation metrics + figure URLs. |
+| `GET /api/demos/{demo_id}/highlights` | Generates and downloads an auto-cut event highlight reel MP4 for a preset demo. |
+| `POST /api/analyze` | Multipart upload (`file` + optional model/pipeline parameters); returns `{"job_id": "...", "status": "queued"}`. |
+| `POST /api/analyze-url` | Downloads & trims a YouTube cricket clip (`url`, `start_sec`, `duration_sec` + model config) and queues async GPU analysis. |
+| `GET /api/jobs/{job_id}` | Polls job status (`queued`, `processing`, `completed`, `failed`), live `progress_pct`, and summary payload. |
+| `GET /api/jobs/{job_id}/video` | Streams the processed H.264 MP4 for a completed job. |
+| `GET /api/jobs/{job_id}/annotations/{fmt}` | Downloads `json` or `csv` annotations for a completed job. |
+| `GET /api/jobs/{job_id}/highlights` | Auto-cuts and downloads a highlight reel MP4 containing only detected non-Normal event windows. |
+| `POST /api/compare` | Runs two pipeline configurations (`A` vs. `B`) on one uploaded clip; returns `{"compare_id": "..."}`. |
+| `GET /api/compare/{compare_id}` | Polls side-by-side comparison status and returns dual summaries + video URLs. |
+| `GET /api/compare/{compare_id}/video/{side}` | Streams side `a` or `b` annotated H.264 MP4. |
+| `GET /api/metrics` | Returns aggregated detector, activity, audio, pose, tracking, 3-modality fusion, and ONNX edge metrics + figure URLs. |
 
 #### Example API Usage (PowerShell)
 ```powershell
 # Check server & GPU health
 Invoke-RestMethod http://127.0.0.1:8000/api/health
 
-# Submit a video clip for analysis with custom model selection
+# Submit a local video with custom model selection
 $res = curl.exe -s -X POST http://127.0.0.1:8000/api/analyze `
   -F "file=@outputs/videos/wide_demo.mp4" `
   -F "player_detector=player_role_yolo11m.pt" `
   -F "det_imgsz=768" `
   -F "tracker_type=botsort" `
-  -F "activity_model=ensemble" `
+  -F "activity_model=r2plus1d_18" `
   -F "conf_threshold=0.30" | ConvertFrom-Json
 
 # Poll job status until completed
@@ -151,13 +156,11 @@ Invoke-RestMethod "http://127.0.0.1:8000/api/jobs/$($res.job_id)"
 ## 4. Other Ways to Run the System
 
 ### Single-Command CLI Inference (Headless / Batch Processing)
-Process any local video directly without starting the web server:
-
 ```powershell
 .\.venv\Scripts\python.exe scripts\run_inference.py `
   --video path\to\match_clip.mp4 `
-  --player-detector player_role_yolo11m.pt `
-  --imgsz 768 `
+  --player-detector player_role_yolo11s.pt `
+  --imgsz 640 `
   --tracker botsort `
   --activity-model ensemble `
   --output-video outputs\videos\my_result.mp4 `
@@ -165,25 +168,23 @@ Process any local video directly without starting the web server:
   --output-csv outputs\annotations\my_result.csv
 ```
 
-### Automated End-to-End API Integration Tests
-Verify all FastAPI endpoints, streaming MP4s, downloads, and live GPU upload processing in ~15 seconds:
-
+### ONNX Edge Export & Latency Benchmark
+Exports `YOLO11s`, `R(2+1)D-18`, `UmpirePoseMLP`, and `CricketAudioCNN` to `weights/edge/*.onnx`, verifies numerical parity, and writes `reports/edge_benchmark.json` + `reports/figures/edge_onnx_benchmark.png`:
 ```powershell
-.\.venv\Scripts\python.exe scripts\test_fastapi_app.py
+.\.venv\Scripts\python.exe scripts\export_edge.py
 ```
 
-### Regenerate All Demo Outputs, Figures & PDF Technical Report
+### Automated End-to-End API Integration Tests
+Verifies all FastAPI endpoints, custom model hot-swapping, Highlights Auto-Cutter, and Side-by-Side Compare Mode in ~25 seconds:
 ```powershell
-.\.venv\Scripts\python.exe scripts\select_and_run_demos.py
-.\.venv\Scripts\python.exe scripts\evaluate.py
-.\.venv\Scripts\python.exe scripts\export_report_pdf.py
+.\.venv\Scripts\python.exe scripts\test_fastapi_app.py
 ```
 
 ---
 
 ## 5. Structured Output Formats (JSON & CSV)
 
-- **Per-Frame JSON (`outputs/annotations/<name>.json`):** Contains top-level video metadata (`fps`, `resolution`, `processing_fps`, `reid_relinks`, `stage_ms_per_frame`, `video_summary`) plus a `frames` array with per-frame `activity` (`label`, `confidence`, `probabilities`, `cue_source`, `event_triggered`), `ball_pos`, and `players` (`track_id`, `role`, `confidence`, `bbox_xyxy`, `spatial_adjusted`, `reid_relinked`).
+- **Per-Frame JSON (`outputs/annotations/<name>.json`):** Contains top-level metadata (`fps`, `resolution`, `processing_fps`, `models_used`, `reid_relinks`, `shot_cuts_detected`, `stage_ms_per_frame`, `video_summary`) plus a `frames` array with per-frame `activity` (`label`, `confidence`, `probabilities`, `cue_source`, `event_triggered`), `ball_pos`, `ball_outside_wide`, and `players` (`track_id`, `role`, `confidence`, `bbox_xyxy`, `spatial_adjusted`, `reid_relinked`).
 - **Per-Frame CSV (`outputs/annotations/<name>.csv`):** Flattened tabular format (`frame_idx, timestamp_sec, activity_label, activity_conf, event_triggered, cue_source, track_id, player_role, role_conf, x1, y1, x2, y2`) ready for Excel, pandas, or BI dashboards.
 
 ---
@@ -191,6 +192,6 @@ Verify all FastAPI endpoints, streaming MP4s, downloads, and live GPU upload pro
 ## 6. Troubleshooting
 
 - **Port `8000` already in use:** Launch on another port, e.g., `--port 8080`.
-- **First upload takes a few extra seconds:** The pipeline lazy-loads all 5 PyTorch/YOLO models onto the GPU on the first `/api/analyze` call; subsequent uploads reuse the warm GPU models immediately.
-- **Running on CPU-only machines:** The system auto-detects `cuda` vs. `cpu`; to keep CPU latency fast, uncheck **Video Ensemble** in the left sidebar to run only the primary video branch.
-- **Offline environments:** All model weights are bundled in `weights/`. If running completely offline, set `$env:HF_HUB_OFFLINE="1"` before starting Uvicorn.
+- **First upload takes a few extra seconds:** The pipeline lazy-loads its PyTorch/YOLO models onto the GPU on the first inference request; subsequent uploads reuse the warm cached models immediately.
+- **Running on CPU-only machines:** The system auto-detects `cuda` vs. `cpu`; select `R(2+1)D-18 Only` + `ByteTrack` for faster CPU throughput, or export to ONNX (`scripts/export_edge.py`) for 2.4×–19× faster CPU inference.
+- **Offline environments:** All checkpoints are bundled in `weights/`. Set `$env:HF_HUB_OFFLINE="1"` before starting Uvicorn if running without internet access.

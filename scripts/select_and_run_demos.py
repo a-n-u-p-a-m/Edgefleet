@@ -46,7 +46,10 @@ def extract_clean_clip(src: Path, dst: Path, start_sec: float, duration_sec: flo
         "veryfast",
         "-crf",
         "22",
-        "-an",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "96k",
         str(dst),
     ]
     res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)

@@ -403,7 +403,10 @@ class CricketAnalyticsPipeline:
                         "bbox_xyxy": tuple(float(v) for v in box),
                     })
             players = refiner.update(raw_dets, frame_shape=(height, width), frame_bgr=frame_bgr)
-            ball_trail = ball_tracker.update(frame_bgr, players) if enable_ball_trail else []
+            bp_state = ball_tracker.update(frame_bgr, players) if enable_ball_trail else None
+            ball_trail = bp_state.ball_trail if bp_state is not None else []
+            pitch_poly = bp_state.pitch_polygon if bp_state is not None else None
+            ball_wide_flag = bp_state.ball_outside_wide_corridor if bp_state is not None else False
             timings["detect_track"] += time.perf_counter() - t0
 
             # 2. Umpire Pose Branch
@@ -439,6 +442,8 @@ class CricketAnalyticsPipeline:
                 fps_proc=proc_fps,
                 umpire_keypoints=umpire_kps,
                 ball_trail=ball_trail,
+                pitch_polygon=pitch_poly,
+                ball_outside_wide=ball_wide_flag,
             )
             writer.write(vis_frame)
             timings["render"] += time.perf_counter() - t3
@@ -529,6 +534,7 @@ class CricketAnalyticsPipeline:
             "total_frames_processed": frame_idx,
             "processing_fps": round(frame_idx / total_elapsed, 2),
             "reid_relinks": refiner.reid_relink_count,
+            "shot_cuts_detected": refiner.shot_cut_count,
             "models_used": {
                 "player_detector": active_detector_name,
                 "det_imgsz": det_imgsz,

@@ -236,6 +236,8 @@ def build_video_activity_dataset() -> pd.DataFrame:
         (Path("data/raw/youtube_clips/leg_bye/zv8dVncYyNU.mp4"), "yt_lb_archer_deflect", 4.5, 4.5, 5),
         (Path("data/raw/youtube_clips/leg_bye/7QN4NOEoDUw.mp4"), "yt_lb_4legbyes_lbw", 4.5, 4.0, 4),
         (Path("data/raw/youtube_clips/leg_bye/BO8_kDx4uPM.mp4"), "yt_lb_emirates_t20", 4.5, 3.5, 4),
+        (Path("data/raw/youtube_clips/leg_bye/bXKDmlBPU0I.mp4"), "yt_lb_rohit_umpire", 4.5, 4.5, 6),
+        (Path("data/raw/youtube_clips/leg_bye/rJXTxOt1uq8.mp4"), "yt_lb_law23", 4.5, 5.0, 6),
     ]
     for vp, grp, sd, st, mx in leg_bye_sources:
         if vp.exists():

@@ -88,16 +88,36 @@ class CricketOverlayRenderer:
         fps_proc: float = 0.0,
         umpire_keypoints: Optional[np.ndarray] = None,
         ball_trail: Optional[List[Tuple[int, int]]] = None,
+        pitch_polygon: Optional[List[Tuple[int, int]]] = None,
+        ball_outside_wide: bool = False,
     ) -> np.ndarray:
         canvas = frame_bgr.copy()
         h, w = canvas.shape[:2]
 
-        # 0. Draw subtle glowing ball trajectory tail when tracked
+        # 0a. Draw subtle perspective pitch corridor & wide guidelines when pitch is visible
+        if pitch_polygon and len(pitch_polygon) == 4:
+            pts = np.array(pitch_polygon, dtype=np.int32)
+            overlay_p = canvas.copy()
+            cv2.polylines(overlay_p, [pts], isClosed=True, color=(56, 189, 248), thickness=1, lineType=cv2.LINE_AA)
+            # Project subtle dashed wide-line offset 12% outside left/right pitch edges
+            tl, tr, br, bl = pts
+            top_w = max(tr[0] - tl[0], 10)
+            bot_w = max(br[0] - bl[0], 10)
+            wl_t = (max(0, int(tl[0] - 0.12 * top_w)), int(tl[1]))
+            wl_b = (max(0, int(bl[0] - 0.12 * bot_w)), int(bl[1]))
+            wr_t = (min(w - 1, int(tr[0] + 0.12 * top_w)), int(tr[1]))
+            wr_b = (min(w - 1, int(br[0] + 0.12 * bot_w)), int(br[1]))
+            wide_col = (22, 115, 249) if ball_outside_wide else (148, 163, 184)
+            cv2.line(overlay_p, wl_t, wl_b, wide_col, 1, cv2.LINE_AA)
+            cv2.line(overlay_p, wr_t, wr_b, wide_col, 1, cv2.LINE_AA)
+            cv2.addWeighted(overlay_p, 0.55, canvas, 0.45, 0, canvas)
+
+        # 0b. Draw subtle glowing ball trajectory tail when tracked
         if ball_trail and len(ball_trail) >= 2:
             for i in range(1, len(ball_trail)):
                 alpha_i = i / float(len(ball_trail))
                 thickness = max(1, int(round(1 + 3 * alpha_i)))
-                color = (0, int(180 + 75 * alpha_i), 255)  # Warm gold-yellow trail
+                color = (22, 115, 249) if ball_outside_wide else (0, int(180 + 75 * alpha_i), 255)
                 cv2.line(canvas, ball_trail[i - 1], ball_trail[i], color, thickness, cv2.LINE_AA)
             cv2.circle(canvas, ball_trail[-1], 5, (0, 255, 255), -1, cv2.LINE_AA)
             cv2.circle(canvas, ball_trail[-1], 7, (0, 140, 255), 1, cv2.LINE_AA)

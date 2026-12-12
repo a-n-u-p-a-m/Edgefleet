@@ -24,7 +24,8 @@ import pandas as pd
 import torch
 import torch.nn as nn
 from sklearn.metrics import classification_report, confusion_matrix, f1_score
-from torch.utils.data import DataLoader, Dataset
+from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
+import torch.nn.functional as F
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,6 +55,7 @@ def load_video_clip_frames(
     num_frames: int = 16,
     frame_size: int = 160,
     is_train: bool = False,
+    crop_span: Tuple[float, float] = (0.0, 1.0),
 ) -> np.ndarray:
     """Decode uniformly sampled T frames from a video clip with optional video-safe augmentation."""
     cap = cv2.VideoCapture(video_path)
@@ -69,16 +71,19 @@ def load_video_clip_frames(
         cap.release()
         if not frames:
             return np.zeros((3, num_frames, frame_size, frame_size), dtype=np.float32)
-        idxs = np.linspace(0, len(frames) - 1, num_frames).round().astype(int)
-        sampled = [frames[i] for i in idxs]
+        s0 = int(len(frames) * crop_span[0])
+        s1 = max(s0 + 1, int(len(frames) * crop_span[1]))
+        sub_frames = frames[s0:s1]
+        idxs = np.linspace(0, len(sub_frames) - 1, num_frames).round().astype(int)
+        sampled = [sub_frames[i] for i in idxs]
     else:
-        # Temporal jitter during training (sample a 80-100% temporal sub-span)
         if is_train and total > num_frames:
-            span = int(total * random.uniform(0.80, 1.0))
+            span = int(total * random.uniform(0.75, 1.0))
             start = random.randint(0, max(0, total - span))
             end = min(total - 1, start + span - 1)
         else:
-            start, end = 0, total - 1
+            start = int(total * crop_span[0])
+            end = min(total - 1, max(start + 1, int(total * crop_span[1]) - 1))
 
         target_idxs = np.linspace(start, end, num_frames).round().astype(int)
         target_set = set(int(i) for i in target_idxs)
@@ -177,6 +182,40 @@ class PoseFeatureDataset(Dataset):
         return torch.from_numpy(x), int(self.y[idx])
 
 
+class FocalCrossEntropyLoss(nn.Module):
+    """Class-weighted Focal Loss with label smoothing to boost minority Leg Bye recall."""
+
+    def __init__(self, weight: torch.Tensor, gamma: float = 1.5, label_smoothing: float = 0.08) -> None:
+        super().__init__()
+        self.weight = weight
+        self.gamma = gamma
+        self.label_smoothing = label_smoothing
+
+    def forward(self, logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
+        ce = F.cross_entropy(logits, targets, weight=self.weight, reduction="none", label_smoothing=self.label_smoothing)
+        pt = torch.exp(-F.cross_entropy(logits, targets, reduction="none"))
+        return (((1.0 - pt) ** self.gamma) * ce).mean()
+
+
+@torch.inference_mode()
+def evaluate_video_tta(model: nn.Module, df: pd.DataFrame, num_frames: int, frame_size: int, device: torch.device) -> Tuple[float, np.ndarray, np.ndarray]:
+    """3-Crop Temporal Test-Time Augmentation (early [0..85%], full [0..100%], late [15..100%])."""
+    model.eval()
+    spans = [(0.0, 0.85), (0.0, 1.0), (0.15, 1.0)]
+    y_true, y_pred = [], []
+    for _, row in df.iterrows():
+        y_true.append(ACTIVITY_NAME_TO_ID[str(row["label"])])
+        probs_acc = np.zeros(4, dtype=np.float32)
+        for sp in spans:
+            clip = load_video_clip_frames(str(row["video_path"]), num_frames, frame_size, is_train=False, crop_span=sp)
+            x = torch.from_numpy(clip).unsqueeze(0).to(device)
+            with torch.amp.autocast("cuda", enabled=(device.type == "cuda")):
+                probs_acc += torch.softmax(model(x).float(), dim=-1).squeeze(0).cpu().numpy()
+        y_pred.append(int(np.argmax(probs_acc)))
+    y_t, p_t = np.array(y_true), np.array(y_pred)
+    return float(f1_score(y_t, p_t, average="macro", zero_division=0)), y_t, p_t
+
+
 @torch.inference_mode()
 def evaluate_model(model: nn.Module, loader: DataLoader, device: torch.device) -> Tuple[float, np.ndarray, np.ndarray]:
     model.eval()
@@ -218,17 +257,20 @@ def train_video_branch(cfg: Dict, splits_csv: Path, arch_override: str | None = 
     val_ds = CricketVideoDataset(val_df, num_frames=num_frames, frame_size=frame_size, is_train=False)
     test_ds = CricketVideoDataset(test_df, num_frames=num_frames, frame_size=frame_size, is_train=False)
 
-    train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True, num_workers=2, pin_memory=True, persistent_workers=True, drop_last=False)
+    # Balanced WeightedRandomSampler + Focal Loss to lift minority Leg Bye recall
+    counts = np.array([max(1, (train_df["label"] == ACTIVITY_CLASSES[i]).sum()) for i in range(4)], dtype=np.float32)
+    sample_weights = [1.0 / counts[ACTIVITY_NAME_TO_ID[str(lbl)]] for lbl in train_df["label"]]
+    sampler = WeightedRandomSampler(weights=sample_weights, num_samples=len(train_df), replacement=True)
+
+    train_loader = DataLoader(train_ds, batch_size=batch_size, sampler=sampler, num_workers=2, pin_memory=True, persistent_workers=True, drop_last=False)
     val_loader = DataLoader(val_ds, batch_size=batch_size, shuffle=False, num_workers=2, pin_memory=True, persistent_workers=True)
     test_loader = DataLoader(test_ds, batch_size=batch_size, shuffle=False, num_workers=2, pin_memory=True, persistent_workers=True)
 
-    # Inverse-frequency class weights for balanced Macro-F1
-    counts = np.array([max(1, (train_df["label"] == ACTIVITY_CLASSES[i]).sum()) for i in range(4)], dtype=np.float32)
-    cls_weights = counts.sum() / (4.0 * counts)
-    cls_weights = np.clip(cls_weights, 0.5, 3.0)
-    criterion = nn.CrossEntropyLoss(
+    cls_weights = np.clip(counts.sum() / (4.0 * counts), 0.7, 2.2)
+    criterion = FocalCrossEntropyLoss(
         weight=torch.tensor(cls_weights, device=device),
-        label_smoothing=float(vcfg.get("label_smoothing", 0.1)),
+        gamma=1.5,
+        label_smoothing=float(vcfg.get("label_smoothing", 0.08)),
     )
 
     model = CricketVideoClassifier(architecture=arch, num_classes=4, pretrained=True).to(device)
@@ -307,10 +349,10 @@ def train_video_branch(cfg: Dict, splits_csv: Path, arch_override: str | None = 
                 out_ckpt,
             )
 
-    # Reload best weights (convert fp16 state dict back to fp32 for eval)
+    # Reload best weights & evaluate with 3-Crop Temporal TTA on held-out test set
     ckpt = torch.load(out_ckpt, map_location=device, weights_only=False)
     model.load_state_dict({k: v.float() for k, v in ckpt["model_state_dict"].items()})
-    test_f1, y_t, p_t = evaluate_model(model, test_loader, device)
+    test_f1, y_t, p_t = evaluate_video_tta(model, test_df, num_frames, frame_size, device)
     test_acc = float((y_t == p_t).mean())
     target_names = [ACTIVITY_CLASSES[i] for i in range(4)]
     report = classification_report(y_t, p_t, labels=[0, 1, 2, 3], target_names=target_names, output_dict=True, zero_division=0)

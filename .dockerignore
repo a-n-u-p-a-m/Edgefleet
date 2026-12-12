@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.git/
+runs/
+data/raw/
+data/processed/
+weights/pretrained/
+outputs/webapp_jobs/
+edgefleet_ai_test_kit.pdf

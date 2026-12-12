@@ -185,6 +185,7 @@
   </div>
   <div class="nav-tabs">
     <button class="tab-btn active" onclick="switchTab('analyzer', this)">Live Analyzer</button>
+    <button class="tab-btn" onclick="switchTab('compare', this)">Compare Models</button>
     <button class="tab-btn" onclick="switchTab('metrics', this)">Benchmarks &amp; Ablations</button>
     <a class="tab-btn" href="/docs" target="_blank">FastAPI Swagger ↗</a>
     <span class="gpu-pill" id="gpuPill">Checking GPU...</span>
@@ -196,15 +197,41 @@
   <div id="tab-analyzer" class="grid-main">
     <div>
       <div class="card">
-        <h2>1. Upload Cricket Clip</h2>
-        <label class="dropzone" id="dropzone">
-          <input type="file" id="fileInput" accept=".mp4,.mov,.avi,.mkv,.webm" />
-          <div style="font-size:26px;">🎬</div>
-          <div style="font-size:13px; font-weight:600; margin-top:4px;">Drop MP4 clip here or click to browse</div>
-          <div style="font-size:11px; color:var(--muted); margin-top:3px;">Supports MP4 / MOV / AVI / MKV</div>
-          <div class="fname" id="selectedFile">No file selected</div>
-        </label>
-        <button class="btn-primary" id="analyzeBtn" disabled onclick="startUploadJob()">Run Full Analytics Pipeline</button>
+        <h2>1. Input Cricket Clip</h2>
+        <div style="display:flex; gap:6px; margin-bottom:10px;">
+          <button class="btn-secondary" id="modeFileBtn" style="flex:1; justify-content:center; border-color:var(--accent);" onclick="setInputMode('file')">Upload MP4</button>
+          <button class="btn-secondary" id="modeUrlBtn" style="flex:1; justify-content:center;" onclick="setInputMode('url')">YouTube URL</button>
+        </div>
+        <div id="inputFileBox">
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept=".mp4,.mov,.avi,.mkv,.webm" />
+            <div style="font-size:26px;">🎬</div>
+            <div style="font-size:13px; font-weight:600; margin-top:4px;">Drop MP4 clip here or click to browse</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:3px;">Supports MP4 / MOV / AVI / MKV</div>
+            <div class="fname" id="selectedFile">No file selected</div>
+          </label>
+          <button class="btn-primary" id="analyzeBtn" disabled onclick="startUploadJob()">Run Full Analytics Pipeline</button>
+        </div>
+        <div id="inputUrlBox" class="hidden">
+          <div class="field-group">
+            <label for="ytUrl">Public YouTube Cricket Clip URL</label>
+            <input type="text" id="ytUrl" placeholder="https://www.youtube.com/watch?v=..."
+                   style="width:100%; background:var(--panel-2); color:var(--text); border:1px solid var(--border); border-radius:7px; padding:8px 10px; font-size:12px;" />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div class="field-group">
+              <label for="ytStart">Start (sec)</label>
+              <input type="number" id="ytStart" value="0" min="0" step="1"
+                     style="width:100%; background:var(--panel-2); color:var(--text); border:1px solid var(--border); border-radius:7px; padding:7px;" />
+            </div>
+            <div class="field-group">
+              <label for="ytDur">Duration (sec, max 30)</label>
+              <input type="number" id="ytDur" value="10" min="3" max="30" step="1"
+                     style="width:100%; background:var(--panel-2); color:var(--text); border:1px solid var(--border); border-radius:7px; padding:7px;" />
+            </div>
+          </div>
+          <button class="btn-primary" id="analyzeUrlBtn" onclick="startUrlJob()">Trim &amp; Analyze YouTube Clip</button>
+        </div>
       </div>
 
       <div class="card">
@@ -255,6 +282,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <h2 style="margin:0;" id="stageTitle">Annotated Output Stream</h2>
           <div class="actions-row" style="margin:0;">
+            <a class="btn-secondary hidden" id="dlHighlights" download>✂ Highlights</a>
             <a class="btn-secondary hidden" id="dlVideo" download>⬇ MP4</a>
             <a class="btn-secondary hidden" id="dlJson" download>⬇ JSON</a>
             <a class="btn-secondary hidden" id="dlCsv" download>⬇ CSV</a>
@@ -310,7 +338,46 @@
     </div>
   </div>
 
-  <!-- TAB 2: BENCHMARKS & ABLATIONS -->
+  <!-- TAB 2: SIDE-BY-SIDE MODEL COMPARISON -->
+  <div id="tab-compare" class="hidden">
+    <div class="card">
+      <h2>Side-by-Side Model Comparison Mode</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; align-items:end;">
+        <div class="field-group">
+          <label>Upload Video Clip to Compare</label>
+          <input type="file" id="cmpFile" accept=".mp4,.mov,.avi,.mkv,.webm" style="color:var(--text); font-size:12px;" />
+        </div>
+        <div style="background:var(--panel-2); padding:10px; border-radius:8px; border:1px solid var(--border);">
+          <div style="font-size:11.5px; font-weight:700; color:#38bdf8; margin-bottom:6px;">CONFIG A (Baseline)</div>
+          <div class="field-group"><label>Detector A</label><select id="cmpDetA"></select></div>
+          <div class="field-group"><label>Activity A</label><select id="cmpActA"></select></div>
+        </div>
+        <div style="background:var(--panel-2); padding:10px; border-radius:8px; border:1px solid var(--border);">
+          <div style="font-size:11.5px; font-weight:700; color:#5eead4; margin-bottom:6px;">CONFIG B (Challenger)</div>
+          <div class="field-group"><label>Detector B</label><select id="cmpDetB"></select></div>
+          <div class="field-group"><label>Activity B</label><select id="cmpActB"></select></div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px; margin-top:12px;">
+        <button class="btn-primary" id="cmpBtn" style="width:260px; margin:0;" onclick="startCompareJob()">Run Side-by-Side Comparison</button>
+        <span id="cmpStatus" style="font-size:13px; color:#5eead4;"></span>
+      </div>
+    </div>
+    <div id="cmpResults" class="metrics-grid hidden">
+      <div class="card">
+        <h2 id="cmpTitleA">Config A Output</h2>
+        <video id="cmpVidA" controls playsinline style="width:100%; border-radius:8px;"></video>
+        <div id="cmpMetaA" style="margin-top:8px; font-size:12.5px; color:#cbd5e1;"></div>
+      </div>
+      <div class="card">
+        <h2 id="cmpTitleB">Config B Output</h2>
+        <video id="cmpVidB" controls playsinline style="width:100%; border-radius:8px;"></video>
+        <div id="cmpMetaB" style="margin-top:8px; font-size:12.5px; color:#cbd5e1;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: BENCHMARKS & ABLATIONS -->
   <div id="tab-metrics" class="hidden">
     <div class="card">
       <h2>Model Benchmarks &amp; Ablation Results (Held-Out Test Splits)</h2>
@@ -347,6 +414,12 @@ async function loadModelCatalog() {
     fill('selImgsz', modelCatalog.det_resolutions);
     fill('selActivity', modelCatalog.activity_models);
     fill('selTracker', modelCatalog.trackers);
+    fill('cmpDetA', modelCatalog.player_detectors);
+    fill('cmpDetB', modelCatalog.player_detectors);
+    fill('cmpActA', modelCatalog.activity_models);
+    fill('cmpActB', modelCatalog.activity_models);
+    if (modelCatalog.player_detectors.length > 1) document.getElementById('cmpDetB').selectedIndex = 1;
+    if (modelCatalog.activity_models.length > 1) document.getElementById('cmpActA').selectedIndex = 1;
     onDetectorChange();
   } catch (e) { console.warn('Model catalog load error:', e); }
 }
@@ -355,8 +428,16 @@ function switchTab(tab, btn) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
   document.getElementById('tab-analyzer').classList.toggle('hidden', tab !== 'analyzer');
+  document.getElementById('tab-compare').classList.toggle('hidden', tab !== 'compare');
   document.getElementById('tab-metrics').classList.toggle('hidden', tab !== 'metrics');
   if (tab === 'metrics') loadMetricsTab();
+}
+
+function setInputMode(mode) {
+  document.getElementById('inputFileBox').classList.toggle('hidden', mode !== 'file');
+  document.getElementById('inputUrlBox').classList.toggle('hidden', mode !== 'url');
+  document.getElementById('modeFileBtn').style.borderColor = mode === 'file' ? 'var(--accent)' : 'var(--border)';
+  document.getElementById('modeUrlBtn').style.borderColor = mode === 'url' ? 'var(--accent)' : 'var(--border)';
 }
 
 function badgeClass(label) {
@@ -410,9 +491,11 @@ function renderResultPayload(payload, title) {
   const dlV = document.getElementById('dlVideo');
   const dlJ = document.getElementById('dlJson');
   const dlC = document.getElementById('dlCsv');
+  const dlH = document.getElementById('dlHighlights');
   dlV.href = payload.video_url; dlV.classList.remove('hidden');
   dlJ.href = payload.json_url; dlJ.classList.remove('hidden');
   dlC.href = payload.csv_url; dlC.classList.remove('hidden');
+  if (payload.highlights_url) { dlH.href = payload.highlights_url; dlH.classList.remove('hidden'); }
 
   const vs = payload.video_summary || {};
   document.getElementById('statOutcome').innerHTML = `<span class="${badgeClass(vs.predicted_outcome)}">${vs.predicted_outcome || 'Normal'}</span>`;
@@ -586,7 +669,8 @@ async function startUploadJob() {
         payload.video_url = st.video_url;
         payload.json_url = st.json_url;
         payload.csv_url = st.csv_url;
-        renderResultPayload(payload, selectedUploadFile.name);
+        payload.highlights_url = st.highlights_url;
+        renderResultPayload(payload, selectedUploadFile ? selectedUploadFile.name : st.filename);
       } else if (st.status === 'failed') {
         clearInterval(poll);
         overlay.style.display = 'none';
@@ -601,6 +685,93 @@ async function startUploadJob() {
   }
 }
 
+async function startUrlJob() {
+  const url = document.getElementById('ytUrl').value.trim();
+  if (!url) return alert('Please paste a valid YouTube URL.');
+  const btn = document.getElementById('analyzeUrlBtn');
+  btn.disabled = true;
+  const overlay = document.getElementById('progressOverlay');
+  overlay.style.display = 'flex';
+  document.getElementById('progressBar').style.width = '8%';
+  document.getElementById('progressText').textContent = 'Downloading & trimming YouTube clip...';
+
+  const fd = new FormData();
+  fd.append('url', url);
+  fd.append('start_sec', document.getElementById('ytStart').value);
+  fd.append('duration_sec', document.getElementById('ytDur').value);
+  fd.append('player_detector', document.getElementById('selDetector').value);
+  fd.append('det_imgsz', document.getElementById('selImgsz').value);
+  fd.append('tracker_type', document.getElementById('selTracker').value);
+  fd.append('activity_model', document.getElementById('selActivity').value);
+  fd.append('conf_threshold', document.getElementById('confSlider').value);
+  fd.append('pose_fusion_weight', document.getElementById('poseSlider').value);
+  fd.append('enable_spatial_refiner', document.getElementById('chkSpatial').checked);
+  fd.append('enable_reid', document.getElementById('chkReid').checked);
+  fd.append('enable_pose', document.getElementById('chkPose').checked);
+  fd.append('enable_audio', document.getElementById('chkAudio').checked);
+  fd.append('enable_ball_trail', document.getElementById('chkBall').checked);
+
+  try {
+    const res = await (await fetch('/api/analyze-url', { method: 'POST', body: fd })).json();
+    const jobId = res.job_id;
+    const poll = setInterval(async () => {
+      const st = await (await fetch('/api/jobs/' + jobId)).json();
+      document.getElementById('progressBar').style.width = (st.progress_pct || 10) + '%';
+      document.getElementById('progressText').textContent =
+        st.status === 'processing'
+          ? `Processing frame ${st.current_frame} / ${st.total_frames || '?'} (${st.progress_pct}%)`
+          : `Status: ${st.status}`;
+      if (st.status === 'completed') {
+        clearInterval(poll); overlay.style.display = 'none'; btn.disabled = false;
+        const payload = st.result;
+        payload.video_url = st.video_url; payload.json_url = st.json_url;
+        payload.csv_url = st.csv_url; payload.highlights_url = st.highlights_url;
+        renderResultPayload(payload, st.filename);
+      } else if (st.status === 'failed') {
+        clearInterval(poll); overlay.style.display = 'none'; btn.disabled = false;
+        alert('URL analysis failed: ' + st.error);
+      }
+    }, 800);
+  } catch (err) { overlay.style.display = 'none'; btn.disabled = false; alert(err); }
+}
+
+async function startCompareJob() {
+  const f = document.getElementById('cmpFile').files[0];
+  if (!f) return alert('Select a video file to compare.');
+  const btn = document.getElementById('cmpBtn');
+  btn.disabled = true;
+  document.getElementById('cmpStatus').textContent = 'Uploading & running Config A vs Config B...';
+  const fd = new FormData();
+  fd.append('file', f);
+  fd.append('detector_a', document.getElementById('cmpDetA').value);
+  fd.append('imgsz_a', document.getElementById('cmpDetA').value.includes('11m') ? '768' : '640');
+  fd.append('activity_a', document.getElementById('cmpActA').value);
+  fd.append('detector_b', document.getElementById('cmpDetB').value);
+  fd.append('imgsz_b', document.getElementById('cmpDetB').value.includes('11m') ? '768' : '640');
+  fd.append('activity_b', document.getElementById('cmpActB').value);
+
+  const res = await (await fetch('/api/compare', { method: 'POST', body: fd })).json();
+  const poll = setInterval(async () => {
+    const st = await (await fetch('/api/compare/' + res.cmp_id)).json();
+    document.getElementById('cmpStatus').textContent = `${st.stage} (${st.progress_pct}%)`;
+    if (st.status === 'completed') {
+      clearInterval(poll); btn.disabled = false;
+      document.getElementById('cmpResults').classList.remove('hidden');
+      document.getElementById('cmpVidA').src = st.result_a.video_url + '?t=' + Date.now();
+      document.getElementById('cmpVidB').src = st.result_b.video_url + '?t=' + Date.now();
+      document.getElementById('cmpMetaA').innerHTML =
+        `Outcome: <span class="${badgeClass(st.result_a.video_summary.predicted_outcome)}">${st.result_a.video_summary.predicted_outcome}</span> ` +
+        `(${(st.result_a.video_summary.peak_confidence*100).toFixed(1)}%) · <strong>${st.result_a.processing_fps} FPS</strong> · ReID: ${st.result_a.reid_relinks}`;
+      document.getElementById('cmpMetaB').innerHTML =
+        `Outcome: <span class="${badgeClass(st.result_b.video_summary.predicted_outcome)}">${st.result_b.video_summary.predicted_outcome}</span> ` +
+        `(${(st.result_b.video_summary.peak_confidence*100).toFixed(1)}%) · <strong>${st.result_b.processing_fps} FPS</strong> · ReID: ${st.result_b.reid_relinks}`;
+    } else if (st.status === 'failed') {
+      clearInterval(poll); btn.disabled = false;
+      document.getElementById('cmpStatus').textContent = 'Failed: ' + st.error;
+    }
+  }, 800);
+}
+
 async function loadMetricsTab() {
   const m = await (await fetch('/api/metrics')).json();
   const rows = [];
@@ -611,7 +782,15 @@ async function loadMetricsTab() {
   if (m.activity_ensemble) rows.push(['Activity Video Ensemble (R2+1D + ConvNeXt)', `Acc: ${(m.activity_ensemble.ensemble_test_accuracy*100).toFixed(1)}%`, `Macro-F1: ${m.activity_ensemble.ensemble_test_macro_f1.toFixed(3)}`]);
   if (m.activity_pose) rows.push(['Activity Branch 2 (UmpirePoseMLP)', `Acc: ${(m.activity_pose.test_accuracy*100).toFixed(1)}%`, `Macro-F1: ${m.activity_pose.test_macro_f1.toFixed(3)}`]);
   if (m.activity_audio) rows.push(['Activity Branch 3 (Audio Log-Mel CNN)', `Acc: ${(m.activity_audio.test_accuracy*100).toFixed(1)}%`, `Macro-F1: ${m.activity_audio.test_macro_f1.toFixed(3)}`]);
-  if (m.tracking_ablation) rows.push(['Tracking Stability (Spatial + ReID)', `Role-Flip Cut: -${m.tracking_ablation.flip_reduction_pct}%`, `ReID Relinks: ${m.tracking_ablation.reid_relinks || 0}`]);
+  if (m.pose_fusion_benchmark && m.pose_fusion_benchmark.modes && m.pose_fusion_benchmark.modes.video_audio_pose) {
+    const pf = m.pose_fusion_benchmark.modes;
+    rows.push(['3-Modality Fusion Benchmark (Video+Audio+Pose)', `Acc: ${(pf.video_audio_pose.accuracy*100).toFixed(1)}% (${pf.video_audio_pose.correct}/${pf.video_audio_pose.total})`, `Video-Only: ${(pf.video_only.accuracy*100).toFixed(1)}%`]);
+  }
+  if (m.edge_benchmark && m.edge_benchmark.benchmarks) {
+    const yoloE = m.edge_benchmark.benchmarks.find(b => b.model.includes('YOLO'));
+    if (yoloE) rows.push(['ONNX Edge Benchmark (YOLO11s)', `ORT-CPU: ${yoloE.onnx_cpu_ms}ms (${yoloE.cpu_speedup_x}x vs PT-CPU)`, `CUDA FP16: ${yoloE.pytorch_cuda_fp16_ms}ms`]);
+  }
+  if (m.tracking_ablation) rows.push(['Tracking Stability (Spatial + Deep ReID)', `Role-Flip Cut: -${m.tracking_ablation.flip_reduction_pct}%`, `ReID Relinks: ${m.tracking_ablation.reid_relinks || 0}`]);
 
   document.getElementById('metricsTables').innerHTML = `
     <table class="players-table">
