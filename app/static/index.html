@@ -259,6 +259,10 @@
           <label for="selTracker">Multi-Object Tracker</label>
           <select id="selTracker"></select>
         </div>
+        <div class="field-group">
+          <label for="selBackend">Inference Engine</label>
+          <select id="selBackend"></select>
+        </div>
         <div class="control-row">
           <span>Detection Conf (<strong id="confVal">0.30</strong>)</span>
           <input type="range" id="confSlider" min="0.15" max="0.75" step="0.05" value="0.30"
@@ -282,6 +286,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <h2 style="margin:0;" id="stageTitle">Annotated Output Stream</h2>
           <div class="actions-row" style="margin:0;">
+            <a class="btn-secondary hidden" id="dlReportPdf" download>📄 PDF Report</a>
             <a class="btn-secondary hidden" id="dlHighlights" download>✂ Highlights</a>
             <a class="btn-secondary hidden" id="dlVideo" download>⬇ MP4</a>
             <a class="btn-secondary hidden" id="dlJson" download>⬇ JSON</a>
@@ -291,6 +296,7 @@
         <div class="video-stage">
           <video id="videoPlayer" controls playsinline></video>
           <div class="progress-overlay" id="progressOverlay">
+            <img id="livePreviewImg" class="hidden" style="max-height:220px; max-width:88%; border-radius:8px; border:1px solid var(--accent); margin-bottom:6px;" alt="Live processing preview" />
             <div style="font-size:15px; font-weight:700;" id="progressText">Initializing GPU pipeline...</div>
             <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
             <div style="font-size:12px; color:var(--muted);" id="progressSub">Detecting players, tracking IDs, and classifying delivery sequence</div>
@@ -318,6 +324,29 @@
           <span><i class="dot" style="background:var(--boundary)"></i>Boundary</span>
           <span><i class="dot" style="background:var(--normal)"></i>Normal</span>
           <span style="margin-left:auto;" id="timelineReadout">Playhead: 0.00s</span>
+        </div>
+      </div>
+
+      <div class="metrics-grid" style="margin-bottom:16px;">
+        <div class="card" style="margin-bottom:0;">
+          <h2>Clickable Delivery Event Log</h2>
+          <table class="players-table">
+            <thead><tr><th>Event</th><th>Time Window</th><th>Peak Conf</th><th>Action</th></tr></thead>
+            <tbody id="eventLogTbody">
+              <tr><td colspan="4" style="color:var(--muted);">Load a video to view detected event intervals.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h2>2D Field Presence Heatmap &amp; Ball Path</h2>
+          <canvas id="heatmapCanvas" width="460" height="210" style="width:100%; height:210px; border-radius:8px; border:1px solid var(--border); background:#0b2b18; display:block;"></canvas>
+          <div class="legend-inline" style="margin-top:6px;">
+            <span><i class="dot" style="background:#22c55e"></i>Striker</span>
+            <span><i class="dot" style="background:#06b6d4"></i>Non-Striker</span>
+            <span><i class="dot" style="background:#f59e0b"></i>WK</span>
+            <span><i class="dot" style="background:#ef4444"></i>Umpire</span>
+            <span><i class="dot" style="background:#fde047"></i>Ball Path</span>
+          </div>
         </div>
       </div>
 
@@ -351,11 +380,13 @@
           <div style="font-size:11.5px; font-weight:700; color:#38bdf8; margin-bottom:6px;">CONFIG A (Baseline)</div>
           <div class="field-group"><label>Detector A</label><select id="cmpDetA"></select></div>
           <div class="field-group"><label>Activity A</label><select id="cmpActA"></select></div>
+          <div class="field-group"><label>Engine A</label><select id="cmpBackA"></select></div>
         </div>
         <div style="background:var(--panel-2); padding:10px; border-radius:8px; border:1px solid var(--border);">
           <div style="font-size:11.5px; font-weight:700; color:#5eead4; margin-bottom:6px;">CONFIG B (Challenger)</div>
           <div class="field-group"><label>Detector B</label><select id="cmpDetB"></select></div>
           <div class="field-group"><label>Activity B</label><select id="cmpActB"></select></div>
+          <div class="field-group"><label>Engine B</label><select id="cmpBackB"></select></div>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:14px; margin-top:12px;">
@@ -414,10 +445,13 @@ async function loadModelCatalog() {
     fill('selImgsz', modelCatalog.det_resolutions);
     fill('selActivity', modelCatalog.activity_models);
     fill('selTracker', modelCatalog.trackers);
+    fill('selBackend', modelCatalog.inference_backends);
     fill('cmpDetA', modelCatalog.player_detectors);
     fill('cmpDetB', modelCatalog.player_detectors);
     fill('cmpActA', modelCatalog.activity_models);
     fill('cmpActB', modelCatalog.activity_models);
+    fill('cmpBackA', modelCatalog.inference_backends);
+    fill('cmpBackB', modelCatalog.inference_backends);
     if (modelCatalog.player_detectors.length > 1) document.getElementById('cmpDetB').selectedIndex = 1;
     if (modelCatalog.activity_models.length > 1) document.getElementById('cmpActA').selectedIndex = 1;
     onDetectorChange();
@@ -492,10 +526,12 @@ function renderResultPayload(payload, title) {
   const dlJ = document.getElementById('dlJson');
   const dlC = document.getElementById('dlCsv');
   const dlH = document.getElementById('dlHighlights');
+  const dlP = document.getElementById('dlReportPdf');
   dlV.href = payload.video_url; dlV.classList.remove('hidden');
   dlJ.href = payload.json_url; dlJ.classList.remove('hidden');
   dlC.href = payload.csv_url; dlC.classList.remove('hidden');
   if (payload.highlights_url) { dlH.href = payload.highlights_url; dlH.classList.remove('hidden'); }
+  if (payload.report_pdf_url) { dlP.href = payload.report_pdf_url; dlP.classList.remove('hidden'); }
 
   const vs = payload.video_summary || {};
   document.getElementById('statOutcome').innerHTML = `<span class="${badgeClass(vs.predicted_outcome)}">${vs.predicted_outcome || 'Normal'}</span>`;
@@ -512,6 +548,7 @@ function renderResultPayload(payload, title) {
       `Detector: <strong>${mu.player_detector}</strong> (${mu.det_imgsz}px)`,
       `Activity: <strong>${mu.activity_model}</strong>`,
       `Tracker: <strong>${mu.tracker}</strong>`,
+      `Engine: <strong>${(mu.inference_backend || 'pytorch').toUpperCase()}</strong>`,
       `Pose: <strong>${mu.pose_enabled ? 'ON' : 'OFF'}</strong>`,
       `Audio: <strong>${mu.audio_enabled ? 'ON' : 'OFF/Silent'}</strong>`,
     ].map(t => `<span class="mpill">${t}</span>`).join('');
@@ -520,6 +557,8 @@ function renderResultPayload(payload, title) {
   }
 
   drawTimeline(0);
+  renderEventLog(payload);
+  drawHeatmap(0);
   updateFrameTable(0);
 }
 
@@ -529,8 +568,92 @@ videoEl.addEventListener('timeupdate', () => {
   const t = videoEl.currentTime;
   const idx = Math.min(currentPayload.frames.length - 1, Math.max(0, Math.round(t * (currentPayload.fps || 25))));
   drawTimeline(idx);
+  drawHeatmap(idx);
   updateFrameTable(idx);
 });
+
+function renderEventLog(payload) {
+  const tbody = document.getElementById('eventLogTbody');
+  const frames = (payload && payload.frames) || [];
+  const spans = [];
+  let cur = null;
+  for (const f of frames) {
+    const lbl = f.activity && f.activity.label;
+    const conf = (f.activity && f.activity.confidence) || 0;
+    if (lbl && lbl !== 'Normal') {
+      if (cur && cur.label === lbl && (f.timestamp_sec - cur.end) <= 0.8) {
+        cur.end = f.timestamp_sec;
+        cur.peak = Math.max(cur.peak, conf);
+      } else {
+        if (cur) spans.push(cur);
+        cur = { label: lbl, start: f.timestamp_sec, end: f.timestamp_sec, peak: conf };
+      }
+    } else if (cur) {
+      spans.push(cur); cur = null;
+    }
+  }
+  if (cur) spans.push(cur);
+  if (!spans.length) {
+    tbody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">No non-Normal delivery events triggered.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = spans.map(s => `<tr>
+    <td><span class="${badgeClass(s.label)}">${s.label}</span></td>
+    <td>${s.start.toFixed(2)}s – ${s.end.toFixed(2)}s</td>
+    <td><strong>${(s.peak * 100).toFixed(1)}%</strong></td>
+    <td><button class="btn-secondary" style="padding:3px 9px; font-size:11px;" onclick="document.getElementById('videoPlayer').currentTime=${s.start.toFixed(2)}">Jump ↗</button></td>
+  </tr>`).join('');
+}
+
+function drawHeatmap(activeIdx) {
+  const hc = document.getElementById('heatmapCanvas');
+  if (!hc || !currentPayload || !currentPayload.frames) return;
+  const ctx = hc.getContext('2d');
+  const W = hc.width, H = hc.height;
+  ctx.clearRect(0, 0, W, H);
+  // Grass pitch background + central 22-yard strip reference
+  ctx.fillStyle = '#0f3820'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.ellipse(W/2, H/2, W*0.44, H*0.44, 0, 0, Math.PI*2); ctx.stroke();
+  ctx.fillStyle = 'rgba(214,197,159,0.28)';
+  ctx.fillRect(W*0.42, H*0.18, W*0.16, H*0.64);
+  ctx.strokeStyle = 'rgba(250,204,21,0.55)'; ctx.strokeRect(W*0.42, H*0.18, W*0.16, H*0.64);
+
+  const res = currentPayload.resolution || [1280, 720];
+  const fw = Math.max(1, res[0]), fh = Math.max(1, res[1]);
+  const rCols = { 'Striker': '#22c55e', 'Non-Striker': '#06b6d4', 'Wicketkeeper': '#f59e0b', 'Umpire': '#ef4444', 'Other Person': '#94a3b8' };
+  const frames = currentPayload.frames;
+
+  // Occupancy cloud across entire clip
+  const ballPts = [];
+  for (let i = 0; i < frames.length; i += 2) {
+    const fr = frames[i];
+    for (const p of (fr.players || [])) {
+      const cx = (0.5 * (p.bbox_xyxy[0] + p.bbox_xyxy[2]) / fw) * W;
+      const cy = (p.bbox_xyxy[3] / fh) * H;
+      ctx.fillStyle = (rCols[p.role] || '#94a3b8') + '33';
+      ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2); ctx.fill();
+    }
+    if (fr.ball_pos) ballPts.push([(fr.ball_pos[0] / fw) * W, (fr.ball_pos[1] / fh) * H]);
+  }
+  // Ball trajectory path
+  if (ballPts.length >= 2) {
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2; ctx.beginPath();
+    ballPts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]));
+    ctx.stroke();
+  }
+  // Active frame live markers
+  const curF = frames[activeIdx];
+  if (curF) {
+    for (const p of (curF.players || [])) {
+      const cx = (0.5 * (p.bbox_xyxy[0] + p.bbox_xyxy[2]) / fw) * W;
+      const cy = (p.bbox_xyxy[3] / fh) * H;
+      ctx.fillStyle = rCols[p.role] || '#fff';
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(cx, cy, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+  }
+}
 
 function updateFrameTable(idx) {
   if (!currentPayload || !currentPayload.frames || !currentPayload.frames[idx]) return;
@@ -643,6 +766,7 @@ async function startUploadJob() {
   fd.append('det_imgsz', document.getElementById('selImgsz').value);
   fd.append('tracker_type', document.getElementById('selTracker').value);
   fd.append('activity_model', document.getElementById('selActivity').value);
+  fd.append('inference_backend', document.getElementById('selBackend').value);
   fd.append('conf_threshold', document.getElementById('confSlider').value);
   fd.append('pose_fusion_weight', document.getElementById('poseSlider').value);
   fd.append('enable_spatial_refiner', document.getElementById('chkSpatial').checked);
@@ -654,6 +778,9 @@ async function startUploadJob() {
   try {
     const res = await (await fetch('/api/analyze', { method: 'POST', body: fd })).json();
     const jobId = res.job_id;
+    const prevImg = document.getElementById('livePreviewImg');
+    prevImg.src = '/api/jobs/' + jobId + '/stream';
+    prevImg.classList.remove('hidden');
     const poll = setInterval(async () => {
       const st = await (await fetch('/api/jobs/' + jobId)).json();
       document.getElementById('progressBar').style.width = (st.progress_pct || 5) + '%';
@@ -663,6 +790,7 @@ async function startUploadJob() {
           : `Status: ${st.status}`;
       if (st.status === 'completed') {
         clearInterval(poll);
+        prevImg.src = ''; prevImg.classList.add('hidden');
         overlay.style.display = 'none';
         btn.disabled = false;
         const payload = st.result;
@@ -670,15 +798,18 @@ async function startUploadJob() {
         payload.json_url = st.json_url;
         payload.csv_url = st.csv_url;
         payload.highlights_url = st.highlights_url;
+        payload.report_pdf_url = st.report_pdf_url;
         renderResultPayload(payload, selectedUploadFile ? selectedUploadFile.name : st.filename);
       } else if (st.status === 'failed') {
         clearInterval(poll);
+        prevImg.src = ''; prevImg.classList.add('hidden');
         overlay.style.display = 'none';
         btn.disabled = false;
         alert('Analysis failed: ' + st.error);
       }
     }, 600);
   } catch (err) {
+    document.getElementById('livePreviewImg').classList.add('hidden');
     overlay.style.display = 'none';
     btn.disabled = false;
     alert('Upload error: ' + err);
@@ -703,6 +834,7 @@ async function startUrlJob() {
   fd.append('det_imgsz', document.getElementById('selImgsz').value);
   fd.append('tracker_type', document.getElementById('selTracker').value);
   fd.append('activity_model', document.getElementById('selActivity').value);
+  fd.append('inference_backend', document.getElementById('selBackend').value);
   fd.append('conf_threshold', document.getElementById('confSlider').value);
   fd.append('pose_fusion_weight', document.getElementById('poseSlider').value);
   fd.append('enable_spatial_refiner', document.getElementById('chkSpatial').checked);
@@ -714,6 +846,9 @@ async function startUrlJob() {
   try {
     const res = await (await fetch('/api/analyze-url', { method: 'POST', body: fd })).json();
     const jobId = res.job_id;
+    const prevImg = document.getElementById('livePreviewImg');
+    prevImg.src = '/api/jobs/' + jobId + '/stream';
+    prevImg.classList.remove('hidden');
     const poll = setInterval(async () => {
       const st = await (await fetch('/api/jobs/' + jobId)).json();
       document.getElementById('progressBar').style.width = (st.progress_pct || 10) + '%';
@@ -722,17 +857,20 @@ async function startUrlJob() {
           ? `Processing frame ${st.current_frame} / ${st.total_frames || '?'} (${st.progress_pct}%)`
           : `Status: ${st.status}`;
       if (st.status === 'completed') {
-        clearInterval(poll); overlay.style.display = 'none'; btn.disabled = false;
+        clearInterval(poll); prevImg.src = ''; prevImg.classList.add('hidden');
+        overlay.style.display = 'none'; btn.disabled = false;
         const payload = st.result;
         payload.video_url = st.video_url; payload.json_url = st.json_url;
         payload.csv_url = st.csv_url; payload.highlights_url = st.highlights_url;
+        payload.report_pdf_url = st.report_pdf_url;
         renderResultPayload(payload, st.filename);
       } else if (st.status === 'failed') {
-        clearInterval(poll); overlay.style.display = 'none'; btn.disabled = false;
+        clearInterval(poll); prevImg.src = ''; prevImg.classList.add('hidden');
+        overlay.style.display = 'none'; btn.disabled = false;
         alert('URL analysis failed: ' + st.error);
       }
     }, 800);
-  } catch (err) { overlay.style.display = 'none'; btn.disabled = false; alert(err); }
+  } catch (err) { document.getElementById('livePreviewImg').classList.add('hidden'); overlay.style.display = 'none'; btn.disabled = false; alert(err); }
 }
 
 async function startCompareJob() {
@@ -746,9 +884,11 @@ async function startCompareJob() {
   fd.append('detector_a', document.getElementById('cmpDetA').value);
   fd.append('imgsz_a', document.getElementById('cmpDetA').value.includes('11m') ? '768' : '640');
   fd.append('activity_a', document.getElementById('cmpActA').value);
+  fd.append('backend_a', document.getElementById('cmpBackA').value);
   fd.append('detector_b', document.getElementById('cmpDetB').value);
   fd.append('imgsz_b', document.getElementById('cmpDetB').value.includes('11m') ? '768' : '640');
   fd.append('activity_b', document.getElementById('cmpActB').value);
+  fd.append('backend_b', document.getElementById('cmpBackB').value);
 
   const res = await (await fetch('/api/compare', { method: 'POST', body: fd })).json();
   const poll = setInterval(async () => {

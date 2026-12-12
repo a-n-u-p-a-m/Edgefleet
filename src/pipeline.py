@@ -151,15 +151,31 @@ class CricketAnalyticsPipeline:
             self.audio_classifier.load_state_dict(a_ckpt["model_state_dict"])
             self.audio_classifier.eval()
 
-        # 4. Renderer
+        # 4. Lazy ONNX Runtime Edge backend cache
+        self._onnx_backend = None
+
+        # 5. Renderer
         vis_cfg = self.cfg.get("visualization", {})
         self.renderer = CricketOverlayRenderer(
             role_colors=vis_cfg.get("role_colors"),
             event_colors=vis_cfg.get("event_colors"),
         )
 
-    def get_detector(self, detector_spec: Optional[str] = None) -> Tuple[YOLO, str]:
+    def get_onnx_backend(self):
+        if self._onnx_backend is None:
+            from src.inference.onnx_backend import OnnxEdgeBackend
+            self._onnx_backend = OnnxEdgeBackend(auto_export=True)
+        return self._onnx_backend
+
+    def get_detector(self, detector_spec: Optional[str] = None, backend: str = "pytorch") -> Tuple[YOLO, str]:
         """Resolve and cache a YOLO player detector by filename inside weights/ or explicit path."""
+        if backend == "onnx":
+            ob = self.get_onnx_backend()
+            if ob.yolo_onnx_path.exists():
+                key = ob.yolo_onnx_path.name
+                if key not in self._detector_cache:
+                    self._detector_cache[key] = YOLO(str(ob.yolo_onnx_path), task="detect")
+                return self._detector_cache[key], key
         if not detector_spec:
             return self.player_detector, self.player_detector_name
         spec_path = Path(detector_spec)
@@ -187,12 +203,14 @@ class CricketAnalyticsPipeline:
         }
 
     @torch.inference_mode()
-    def _infer_audio_clip(self, video_path: Path) -> Optional[np.ndarray]:
-        if self.audio_classifier is None:
+    def _infer_audio_clip(self, video_path: Path, backend: str = "pytorch") -> Optional[np.ndarray]:
+        if self.audio_classifier is None and backend != "onnx":
             return None
         mel = extract_log_mel_from_video(video_path)
         if mel is None:
             return None
+        if backend == "onnx":
+            return self.get_onnx_backend().infer_audio(mel)
         if mel.shape[2] >= self.audio_t_len:
             mel = mel[:, :, : self.audio_t_len]
         else:
@@ -203,9 +221,9 @@ class CricketAnalyticsPipeline:
 
     @torch.inference_mode()
     def _infer_umpire_pose(
-        self, frame_bgr: np.ndarray, players: List[TrackedPlayer]
+        self, frame_bgr: np.ndarray, players: List[TrackedPlayer], backend: str = "pytorch"
     ) -> Tuple[Optional[np.ndarray], Optional[np.ndarray]]:
-        if self.pose_classifier is None:
+        if self.pose_classifier is None and backend != "onnx":
             return None, None
         conf_thresh = float(self.act_cfg["fusion"]["umpire_det_conf_threshold"])
         umpires = [p for p in players if p.role_id == UMPIRE_ID and p.confidence >= conf_thresh]
@@ -228,8 +246,11 @@ class CricketAnalyticsPipeline:
 
         kps_local = pose_res[0].keypoints.data.cpu().numpy()[0]
         feats = extract_umpire_pose_features(kps_local)
-        logits = self.pose_classifier(torch.from_numpy(feats).unsqueeze(0).to(self.device))
-        probs = torch.softmax(logits, dim=-1).squeeze(0).cpu().numpy()
+        if backend == "onnx":
+            probs = self.get_onnx_backend().infer_pose(feats)
+        else:
+            logits = self.pose_classifier(torch.from_numpy(feats).unsqueeze(0).to(self.device))
+            probs = torch.softmax(logits, dim=-1).squeeze(0).cpu().numpy()
 
         kps_global = kps_local.copy()
         kps_global[:, 0] += cx1
@@ -238,13 +259,18 @@ class CricketAnalyticsPipeline:
 
     @torch.inference_mode()
     def _infer_video_window(
-        self, frame_buffer: List[np.ndarray], activity_mode: str = "ensemble"
+        self, frame_buffer: List[np.ndarray], activity_mode: str = "ensemble", backend: str = "pytorch"
     ) -> Tuple[Optional[np.ndarray], str]:
         if len(frame_buffer) == 0:
             return None, "none"
         n = len(frame_buffer)
         idxs = np.linspace(0, n - 1, self.video_num_frames).round().astype(int)
         sampled = [frame_buffer[i] for i in idxs]
+
+        if backend == "onnx":
+            tensor = preprocess_video_clip(sampled, frame_size=self.video_frame_size)
+            p1 = self.get_onnx_backend().infer_video(tensor.numpy())
+            return p1, "r2plus1d_onnx"
 
         if activity_mode == "convnext_bigru" and self.ensemble_classifier is not None:
             t2 = preprocess_video_clip(sampled, frame_size=self.ensemble_frame_size).to(self.device)
@@ -263,7 +289,7 @@ class CricketAnalyticsPipeline:
             t2 = tensor if self.ensemble_frame_size == self.video_frame_size else preprocess_video_clip(sampled, frame_size=self.ensemble_frame_size).to(self.device)
             with torch.amp.autocast("cuda", enabled=(self.device.type == "cuda")):
                 p2 = torch.softmax(self.ensemble_classifier(t2).float(), dim=-1).squeeze(0).cpu().numpy()
-            return 0.60 * p1 + 0.40 * p2, "ensemble"
+            return 0.80 * p1 + 0.20 * p2, "ensemble"
         return p1, "r2plus1d_18"
 
     def process_video(
@@ -275,6 +301,7 @@ class CricketAnalyticsPipeline:
         max_frames: Optional[int] = None,
         overrides: Optional[Dict[str, Any]] = None,
         progress_cb: Optional[Callable[[int, int], None]] = None,
+        frame_cb: Optional[Callable[[np.ndarray], None]] = None,
     ) -> Dict[str, Any]:
         """Run full detection, tracking, multi-cue activity classification, visualization & export."""
         overrides = overrides or {}
@@ -309,7 +336,10 @@ class CricketAnalyticsPipeline:
         else:
             activity_mode = "ensemble" if bool(overrides.get("enable_ensemble", True)) else "r2plus1d_18"
 
-        active_detector, active_detector_name = self.get_detector(overrides.get("player_detector"))
+        inference_backend = str(overrides.get("inference_backend", "pytorch")).lower()
+        if inference_backend not in ("pytorch", "onnx"):
+            inference_backend = "pytorch"
+        active_detector, active_detector_name = self.get_detector(overrides.get("player_detector"), backend=inference_backend)
 
         refiner = SpatialTemporalRoleRefiner(
             ema_alpha=float(trk_cfg["ema_role_alpha"]),
@@ -332,7 +362,7 @@ class CricketAnalyticsPipeline:
         )
 
         # Optional clip-level audio spectral cue (Branch 3)
-        audio_probs = self._infer_audio_clip(input_video) if enable_audio else None
+        audio_probs = self._infer_audio_clip(input_video, backend=inference_backend) if enable_audio else None
 
         buf_len = max(self.video_num_frames, int(round(fps * 3.0)))
         frame_buffer: deque = deque(maxlen=buf_len)
@@ -406,18 +436,21 @@ class CricketAnalyticsPipeline:
             bp_state = ball_tracker.update(frame_bgr, players) if enable_ball_trail else None
             ball_trail = bp_state.ball_trail if bp_state is not None else []
             pitch_poly = bp_state.pitch_polygon if bp_state is not None else None
+            stump_boxes = bp_state.stump_boxes if bp_state is not None else []
             ball_wide_flag = bp_state.ball_outside_wide_corridor if bp_state is not None else False
+            ball_pitch_m = bp_state.ball_pitch_meters if bp_state is not None else None
+            homography_ok = bp_state.homography_valid if bp_state is not None else False
             timings["detect_track"] += time.perf_counter() - t0
 
             # 2. Umpire Pose Branch
             t1 = time.perf_counter()
-            pose_probs, umpire_kps = self._infer_umpire_pose(frame_bgr, players) if enable_pose else (None, None)
+            pose_probs, umpire_kps = self._infer_umpire_pose(frame_bgr, players, backend=inference_backend) if enable_pose else (None, None)
             timings["pose"] += time.perf_counter() - t1
 
             # 3. Video Sequence Model / Ensemble (+ optional Audio cue) + Late Pose Fusion
             t2 = time.perf_counter()
             if frame_idx % stride == 0 and len(frame_buffer) >= min(8, self.video_num_frames):
-                v_probs, used_tag = self._infer_video_window(list(frame_buffer), activity_mode=activity_mode)
+                v_probs, used_tag = self._infer_video_window(list(frame_buffer), activity_mode=activity_mode, backend=inference_backend)
                 if v_probs is not None and audio_probs is not None:
                     v_probs = 0.85 * v_probs + 0.15 * audio_probs
                 last_video_probs = v_probs
@@ -444,8 +477,12 @@ class CricketAnalyticsPipeline:
                 ball_trail=ball_trail,
                 pitch_polygon=pitch_poly,
                 ball_outside_wide=ball_wide_flag,
+                stump_boxes=stump_boxes,
+                ball_pitch_meters=ball_pitch_m,
             )
             writer.write(vis_frame)
+            if frame_cb is not None and (frame_idx % 5 == 0 or frame_idx == total_frames - 1):
+                frame_cb(vis_frame)
             timings["render"] += time.perf_counter() - t3
 
             # 5. Structured per-frame records
@@ -466,6 +503,9 @@ class CricketAnalyticsPipeline:
                 "activity": dict(last_activity),
                 "players": players_json,
                 "ball_pos": list(ball_trail[-1]) if ball_trail else None,
+                "ball_pitch_meters": list(ball_pitch_m) if ball_pitch_m is not None else None,
+                "ball_outside_wide": ball_wide_flag,
+                "homography_valid": homography_ok,
             })
 
             if players:
@@ -540,7 +580,8 @@ class CricketAnalyticsPipeline:
                 "det_imgsz": det_imgsz,
                 "tracker": tracker_name,
                 "activity_model": activity_mode,
-                "pose_enabled": enable_pose and self.pose_classifier is not None,
+                "inference_backend": inference_backend,
+                "pose_enabled": enable_pose and (self.pose_classifier is not None or inference_backend == "onnx"),
                 "audio_enabled": audio_probs is not None,
                 "spatial_refiner": enable_spatial,
                 "reid_enabled": enable_reid,

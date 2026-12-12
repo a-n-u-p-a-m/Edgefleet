@@ -17,8 +17,10 @@ Edgefleet_CV/
 │   └── pipeline.yaml                    # Inference model paths, tracker settings, HUD colors
 ├── src/                                 # Reusable core Python library
 │   ├── pipeline.py                      # Unified CricketAnalyticsPipeline orchestrator
+│   ├── inference/
+│   │   └── onnx_backend.py              # Live ONNX Runtime Edge inference backend (all 4 exported graphs)
 │   ├── detection/
-│   │   └── ball_pitch_tracker.py        # Ball motion trail + HSV pitch-corridor / wide-line estimator
+│   │   └── ball_pitch_tracker.py        # YOLO11n stumps/ball + ICC 2D pitch homography & wide-line verifier
 │   ├── tracking/
 │   │   └── spatial_role_refiner.py      # Shot-cut detector, Deep+HSV ReID, pitch-geometry & EMA smoother
 │   ├── activity/
@@ -26,8 +28,12 @@ Edgefleet_CV/
 │   │   ├── umpire_pose.py               # 61-dim biomechanical pose extractor + UmpirePoseMLP
 │   │   └── audio_branch.py              # PyAV + Torchaudio Log-Mel Spectrogram extractor + CricketAudioCNN
 │   └── visualization/
-│       ├── renderer.py                  # Responsive Supervision/OpenCV HUD + FFmpeg H.264 transcoding
-│       └── highlights.py                # Event interval extractor & FFmpeg highlight reel stitcher
+│       ├── renderer.py                  # Responsive Supervision/OpenCV HUD, stump/metric overlays & H.264
+│       ├── highlights.py                # Event interval extractor & FFmpeg highlight reel stitcher
+│       └── match_report.py              # One-click 1-page Match Analytics PDF report generator
+├── tests/
+│   └── test_core_pipeline.py            # Fast CPU-safe pytest unit & FastAPI schema regression suite
+├── .github/workflows/ci.yml             # GitHub Actions CI (compileall + pytest)
 ├── scripts/                             # Reproducible data, training, evaluation, export & test CLIs
 │   ├── download_kaggle_datasets.py      # Anonymous public Kaggle dataset downloader (kagglehub)
 │   ├── fetch_legbye_and_umpire_clips.py # Public YouTube clip discovery & attribution manifest logger
@@ -99,10 +105,10 @@ Addresses the three hardest real-world cricket tracking failures:
 
 ---
 
-### 2.3 `src/detection/ball_pitch_tracker.py` — Ball Trail & Pitch Corridor Estimator
-- **`_estimate_pitch_polygon()`**: Segments the sandy/tan cricket pitch strip in HSV (`H: 10–32, S: 18–135, V: 95–240`), applies morphological close/open, selects the largest central contour (`2.5%–38%` of frame area), fits top/bottom 10th–90th percentile horizontal edges into a perspective trapezoid, and smooths the 4 vertices with EMA (`0.20`).
-- **`_is_ball_wide_of_pitch()`**: Linearly interpolates the left/right pitch edge at the ball's vertical coordinate $y$ and flags `ball_outside_wide_corridor=True` if the ball travels more than 12% outside the pitch edge.
-- **`update()`**: Uses inter-frame grayscale differencing masked outside player bounding boxes, intersected with white/red cricket ball HSV masks, circularity filtering (`>= 0.42`), and proximity continuity to maintain a 14-point trajectory deque.
+### 2.3 `src/detection/ball_pitch_tracker.py` & `src/inference/onnx_backend.py`
+- **`PitchHomographyEstimator`**: Solves a 4-point perspective transform (`cv2.getPerspectiveTransform`) from the detected broadcast pitch quad (refined by learned `weights/stumps_ball_yolo11n.pt` stump anchors) into canonical ICC metric pitch coordinates (`width = 3.05 m`, `length = 20.12 m`), mapping both player foot-points and ball coordinates into meters and enforcing exact ICC `|x_m| > 0.89 m` wide-line rules.
+- **`BallTrailTracker`**: Combines optional `YOLO11n` stump/ball detections with inter-frame grayscale differencing masked outside player boxes, white/red ball HSV masks, circularity filtering (`>= 0.42`), and proximity tracking.
+- **`OnnxEdgeBackend` (`src/inference/onnx_backend.py`)**: Wraps `onnxruntime.InferenceSession` across all 4 exported ONNX models (`player_role_yolo11s.onnx`, `activity_video_r2plus1d.onnx`, `umpire_pose_mlp.onnx`, `activity_audio_cnn.onnx`), auto-exporting if missing and selectable live via `inference_backend="onnx"` in the UI, Compare Mode, and CLI (`--backend onnx`).
 
 ---
 
@@ -136,7 +142,8 @@ Addresses the three hardest real-world cricket tracking failures:
 ### 2.7 `src/visualization/renderer.py` & `highlights.py`
 - **`CricketOverlayRenderer`**: Combines `supervision.RoundBoxAnnotator` & `LabelAnnotator` with custom responsive OpenCV overlays scaled by `ui_scale = clip(min(w/1280, h/720), 0.58, 1.05)`: perspective pitch corridor + wide guidelines, glowing ball trail, umpire skeleton, semi-transparent Activity HUD with live probability bars, Role Legend, and non-overlapping Event Alert Banner.
 - **`transcode_to_h264()`**: Invokes bundled `imageio-ffmpeg` static binary with `-c:v libx264 -pix_fmt yuv420p -movflags +faststart` so every MP4 plays natively in Chrome, Edge, Safari, and GitHub.
-- **`build_highlight_reel()`**: Scans per-frame JSON for contiguous non-Normal event spans, pads ±0.6s, merges gaps ≤1.2s, slices each segment, and concatenates them via FFmpeg into a single H.264 highlight reel.
+- **`build_highlight_reel()` (`highlights.py`)**: Scans per-frame JSON for contiguous non-Normal event spans, pads ±0.6s, merges gaps ≤1.2s, slices each segment, and concatenates them via FFmpeg into a single H.264 highlight reel.
+- **`build_match_report_pdf()` (`match_report.py`)**: Extracts 3 keyframe snapshots (Opening, Peak Event, Closing), plots an inline probability timeline + 2D role occupancy & ball-path map, and renders a 1-page executive Match Analytics PDF report served via `/api/{jobs|demos}/{id}/report.pdf`.
 
 ---
 
@@ -161,13 +168,13 @@ Addresses the three hardest real-world cricket tracking failures:
 
 - **Concurrency & GPU Safety (`app/main.py`)**:
   - Uses a thread-safe lazy singleton `get_pipeline()` guarded by `threading.Lock()` and a `ThreadPoolExecutor(max_workers=1)` job queue so concurrent uploads serialize safely on a single 6 GB GPU without CUDA OOM.
-  - All long-running operations (`/api/analyze`, `/api/analyze-url`, `/api/compare`) return a `job_id` / `cmp_id` immediately and stream live frame progress (`progress_pct`, `current_frame`, `total_frames`) via polling endpoints.
+  - All long-running operations (`/api/analyze`, `/api/analyze-url`, `/api/compare`) return a `job_id` / `cmp_id` immediately, stream live annotated frames via MJPEG (`GET /api/jobs/{id}/stream` & `/preview.jpg`), and report live frame progress via polling endpoints.
   - Static directory mounts expose `/figures/*` and `/static/*`; `FileResponse` automatically serves HTTP `206 Partial Content` byte ranges for instant video seeking.
   - Security hygiene: `player_detector` inputs are sanitized via `Path(name).name` and validated strictly inside `weights/` to prevent path traversal.
 - **Zero-Build Frontend (`app/static/index.html`)**:
   - Single-file responsive dark-mode studio (zero Node/webpack build step!) with 3 tabs:
-    1. **Live Analyzer:** File upload & YouTube URL trimmer toggle, dynamic `/api/models` dropdowns (auto-syncing recommended `imgsz`), 4 instant presets, HTML5 `<video>` synced to a clickable `<canvas>` multi-class probability timeline, live per-frame tracked player table, Active Model pills, and `✂ Highlights / MP4 / JSON / CSV` downloads.
-    2. **Compare Models:** Side-by-side Config A vs Config B dual video player and outcome/FPS/ReID comparison.
+    1. **Live Analyzer:** File upload & YouTube URL trimmer toggle, dynamic `/api/models` dropdowns (including live `PyTorch` vs. `ONNX Runtime` engine selection), live MJPEG preview while processing, 4 instant presets, HTML5 `<video>` synced to a clickable `<canvas>` probability timeline, **Clickable Delivery Event Log**, **2D Field Presence Heatmap & Ball Path Canvas**, live per-frame tracked player table, Active Model pills, and `📄 PDF Report / ✂ Highlights / MP4 / JSON / CSV` downloads.
+    2. **Compare Models:** Side-by-side Config A vs Config B dual video player (supporting detector, activity backbone, and PyTorch vs. ONNX Runtime engine comparisons).
     3. **Benchmarks & Ablations:** Dynamically fetches `/api/metrics` and renders all test tables + high-DPI evaluation figures.
 
 ---

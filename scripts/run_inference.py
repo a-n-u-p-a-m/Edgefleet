@@ -25,6 +25,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--imgsz", type=int, default=None, help="Detection resolution (640 or 768)")
     parser.add_argument("--tracker", choices=["botsort", "bytetrack"], default=None, help="Multi-object tracker")
     parser.add_argument("--activity-model", choices=["ensemble", "r2plus1d_18", "convnext_bigru"], default=None, help="Activity classification backbone")
+    parser.add_argument("--backend", choices=["pytorch", "onnx"], default="pytorch", help="Inference engine (pytorch or onnx edge runtime)")
     parser.add_argument("--no-pose", action="store_true", help="Disable Umpire Pose branch")
     parser.add_argument("--no-audio", action="store_true", help="Disable Audio-Visual CNN branch")
     parser.add_argument("--max-frames", type=int, default=None, help="Optional cap on processed frames")
@@ -55,6 +56,8 @@ def main() -> None:
         overrides["tracker_type"] = args.tracker
     if args.activity_model:
         overrides["activity_model"] = args.activity_model
+    if args.backend:
+        overrides["inference_backend"] = args.backend
     if args.no_pose:
         overrides["enable_pose"] = False
     if args.no_audio:

@@ -17,21 +17,21 @@ An end-to-end computer vision system and interactive **FastAPI Web Application**
 1. **5-Class Player Detection, Role Classification & Hybrid Deep ReID Tracking**
    - Fine-tuned **`YOLO11s @ 640`** (`weights/player_role_yolo11s.pt`, **59.1% mAP@0.5 / 53.2% mAP@0.5:0.95** on 3 unseen test matches, `8.3 ms/f`) and optional **`YOLO11m @ 768`** (`weights/player_role_yolo11m.pt`, **67.8% val mAP / +4.4% test recall**), hot-selectable in both CLI and Web UI.
    - **BoT-SORT / ByteTrack** + **`SpatialTemporalRoleRefiner`** (`src/tracking/spatial_role_refiner.py`): combines **`ShotBoundaryDetector`** (HSV correlation camera-cut gating — 3 cuts cleanly isolated), **Hybrid Deep `MobileNetV3-Small` (576-dim) + HSV (128-dim) Appearance ReID**, pitch-geometry disambiguation (`Wicketkeeper` / `Umpire` anchors), and track-level EMA smoothing (**-67.2% role-flip reduction**, `7.45% → 2.44%`).
-   - **Pitch-Strip Corridor & Ball Trajectory Trail** (`src/detection/ball_pitch_tracker.py`): renders the central pitch trapezoid, wide-guideline edges, and a glowing motion-filtered ball trajectory trail.
-2. **4-Branch Multi-Cue Activity Classification (Focal Loss + Balanced Oversampling + 3-Crop TTA)**
+   - **Stumps Detector + ICC 2D Pitch Homography & Ball Trail** (`src/detection/ball_pitch_tracker.py`, `weights/stumps_ball_yolo11n.pt`): computes a true 4-point `cv2.getPerspectiveTransform` mapping pixels to canonical ICC pitch meters (`3.05 m × 20.12 m`), verifies ICC `|x| > 0.89 m` wide guidelines, and renders stump anchors + glowing ball trajectory trails.
+2. **4-Branch Multi-Cue Activity Classification (Focal Loss + Mixup + Balanced Oversampling + 3-Crop TTA)**
    - **Branch 1a (`R(2+1)D-18`):** Kinetics-400 fine-tuned 3D CNN trained with **Focal Cross-Entropy Loss**, **Balanced `WeightedRandomSampler`**, and **3-Crop Temporal TTA** — reaches **78.8% test accuracy / 0.761 Macro-F1** on 52 unseen clips, raising unseen `Leg Bye` recall from **`0% → 50.0%`** (`0.571` F1).
-   - **Branch 1b (`ConvNeXt-Tiny + BiGRU + Temporal Attention`):** Diverse 2D+RNN backbone (`weights/activity_video_convnext_bigru.pt`, 100% `Wide` recall).
+   - **Branch 1b (`ConvNeXt-Tiny + BiGRU + Temporal Attention`):** Regularized with Clip Mixup, `dropout=0.50`, and `weight_decay=5e-2` — reaches **69.2% test accuracy / 0.667 Macro-F1** (`+0.089` Macro-F1 jump), lifting the `80/20` Audio-Visual Ensemble to **78.8% Acc / 0.742 Macro-F1**.
    - **Branch 2 (`YOLO11n-pose` + `UmpirePoseMLP`):** 61-dim biomechanical umpire gesture classifier (**84.9% test acc / 0.790 Macro-F1**, 100% `Leg Bye` signal precision).
    - **Branch 3 (`CricketAudioCNN`):** Compact 0.87 MB Log-Mel spectrogram CNN (**68.8% test acc / 0.472 Macro-F1**, 100% `Leg Bye` precision, 100% `Boundary` recall).
    - **End-to-End 3-Modality Streaming Benchmark (9 real match clips):** Lifts streaming clip accuracy from **`88.9%` (`8/9`, Video-Only)** → **`100.0%` (`9/9`, Video + Audio + Pose)**.
-3. **Interactive FastAPI Web Studio v3, ONNX Edge Export & Docker Packaging**
+3. **Interactive FastAPI Web Studio v4, Live ONNX Runtime Engine, CI & Docker**
    - Full-stack **FastAPI backend** (`app/main.py`) + **HTML5/Canvas Studio UI** (`app/static/index.html`) offering:
-     - **Dynamic Model Selector** (hot-swap YOLO detector, resolution, tracker, activity backbone, and branch toggles).
-     - **Local Upload & YouTube URL Direct Analyzer + Clip Trimmer** (`POST /api/analyze-url`).
-     - **Side-by-Side Model Comparison Mode** (`POST /api/compare`) with dual video players and FPS/confidence telemetry.
-     - **Match Highlights Auto-Cutter** (`GET /api/jobs/{id}/highlights`, `GET /api/demos/{id}/highlights`) via FFmpeg.
-   - **ONNX Edge Export (`scripts/export_edge.py`):** All 4 models export with $\le 2.86 \times 10^{-6}$ parity — up to **19.0×** CPU speedup (`UmpirePoseMLP`), **4.16×** (`CricketAudioCNN`), and **2.42×** (`YOLO11s` at `48.5 ms/f`, >20 FPS on CPU-only edge hardware).
-   - **One-Command Docker Deployment:** `Dockerfile` & `docker-compose.yml` ready out of the box.
+     - **Dynamic Model & Engine Selector** (hot-swap YOLO detector, resolution, tracker, activity backbone, and **`PyTorch` vs. Live `ONNX Runtime Edge`** backend).
+     - **Local Upload & YouTube URL Trimmer** (`POST /api/analyze-url`) with **Real-Time Live MJPEG Frame Preview** (`GET /api/jobs/{id}/stream`) during processing.
+     - **Clickable Delivery Event Log** + **2D Field Spatial Heatmap & Ball Path Canvas** synced to the video playhead.
+     - **Side-by-Side Model Comparison Mode** (`POST /api/compare` — including live PyTorch vs. ONNX Runtime comparisons).
+     - **Match Highlights Auto-Cutter** (`GET /api/{jobs|demos}/{id}/highlights`) & **One-Click Per-Video Match Analytics PDF Reports** (`GET /api/{jobs|demos}/{id}/report.pdf`).
+   - **Automated QA & CI:** `pytest` unit test suite (`tests/test_core_pipeline.py`, 8/8 passing), end-to-end FastAPI integration suite (`scripts/test_fastapi_app.py`), GitHub Actions CI (`.github/workflows/ci.yml`), and one-command Docker (`Dockerfile` & `docker-compose.yml`).
 
 ---
 
@@ -39,10 +39,10 @@ An end-to-end computer vision system and interactive **FastAPI Web Application**
 
 | Scenario | Processed Video (H.264 MP4) | Per-Frame Annotations | Predicted Outcome |
 | :--- | :--- | :--- | :--- |
-| **Wide** | [`outputs/videos/wide_demo.mp4`](outputs/videos/wide_demo.mp4) | [`wide_demo.json`](outputs/annotations/wide_demo.json) / [`.csv`](outputs/annotations/wide_demo.csv) | **Wide** (98.6% peak) |
-| **Leg Bye** | [`outputs/videos/leg_bye_demo.mp4`](outputs/videos/leg_bye_demo.mp4) | [`leg_bye_demo.json`](outputs/annotations/leg_bye_demo.json) / [`.csv`](outputs/annotations/leg_bye_demo.csv) | **Leg Bye** (55.9% peak) |
-| **Boundary (Four)** | [`outputs/videos/boundary_four_demo.mp4`](outputs/videos/boundary_four_demo.mp4) | [`boundary_four_demo.json`](outputs/annotations/boundary_four_demo.json) / [`.csv`](outputs/annotations/boundary_four_demo.csv) | **Boundary** (81.9% peak) |
-| **Boundary (Six)** | [`outputs/videos/boundary_six_demo.mp4`](outputs/videos/boundary_six_demo.mp4) | [`boundary_six_demo.json`](outputs/annotations/boundary_six_demo.json) / [`.csv`](outputs/annotations/boundary_six_demo.csv) | **Boundary** (92.7% peak) |
+| **Wide** | [`outputs/videos/wide_demo.mp4`](outputs/videos/wide_demo.mp4) | [`wide_demo.json`](outputs/annotations/wide_demo.json) / [`.csv`](outputs/annotations/wide_demo.csv) | **Wide** (97.6% peak) |
+| **Leg Bye** | [`outputs/videos/leg_bye_demo.mp4`](outputs/videos/leg_bye_demo.mp4) | [`leg_bye_demo.json`](outputs/annotations/leg_bye_demo.json) / [`.csv`](outputs/annotations/leg_bye_demo.csv) | **Leg Bye** (64.0% peak) |
+| **Boundary (Four)** | [`outputs/videos/boundary_four_demo.mp4`](outputs/videos/boundary_four_demo.mp4) | [`boundary_four_demo.json`](outputs/annotations/boundary_four_demo.json) / [`.csv`](outputs/annotations/boundary_four_demo.csv) | **Boundary** (71.3% peak) |
+| **Boundary (Six)** | [`outputs/videos/boundary_six_demo.mp4`](outputs/videos/boundary_six_demo.mp4) | [`boundary_six_demo.json`](outputs/annotations/boundary_six_demo.json) / [`.csv`](outputs/annotations/boundary_six_demo.csv) | **Boundary** (92.1% peak) |
 
 ---
 
@@ -79,6 +79,7 @@ docker compose up --build
 ```
 - **Web UI Studio:** `http://localhost:8000`
 - **Swagger / OpenAPI Docs:** `http://localhost:8000/docs`
+- **Run Unit Tests (CI):** `pytest -v tests/`
 - **Run Automated API Integration Tests:** `python scripts/test_fastapi_app.py`
 
 ### 2. Run Single-Command CLI Inference (With Custom Model Selection)
@@ -131,8 +132,9 @@ python scripts/export_report_pdf.py
 | **Player Detector (`YOLO11m @ 768`)** | 56.3% mAP@0.5 (Val: 67.8%, Recall **+4.4%**) | Selectable high-recall option (38.6 MB) |
 | **Tracking (Deep ReID + Shot-Cut + Spatial)** | **-67.2% role flips** (`7.45% → 2.44%`) | `130` spatial adj., `5` ReID relinks, `3` cuts |
 | **Activity — `R(2+1)D-18` (Focal + TTA)** | **78.8% Acc / 0.761 Macro-F1** (52 clips) | **50.0% unseen `Leg Bye` recall** (`0% → 50%`) |
-| **Activity — `ConvNeXt-BiGRU` (Focal + TTA)** | 67.3% Acc / 0.578 Macro-F1 (52 clips) | 100% `Wide` recall, 81.3% `Boundary` recall |
-| **Activity — Audio-Visual Ensemble** | **78.8% Acc / 0.735 Macro-F1** (52 clips) | **100% `Leg Bye` precision**, 93.8% `Boundary` recall |
+| **Activity — `ConvNeXt-BiGRU` (Focal+Mixup+TTA)** | **69.2% Acc / 0.667 Macro-F1** (52 clips) | `+0.089` Macro-F1 vs unregularized baseline |
+| **Activity — Video Ensemble (80/20)** | **75.0% Acc / 0.712 Macro-F1** (52 clips) | `+0.064` Macro-F1 vs 60/40 blend |
+| **Activity — Audio-Visual Ensemble** | **78.8% Acc / 0.742 Macro-F1** (52 clips) | Live selectable alongside `R(2+1)D-18` |
 | **Activity — `UmpirePoseMLP` (Branch 2)** | **84.9% Acc / 0.790 Macro-F1** (132 poses) | **100% precision** on `Leg Bye` umpire signal |
 | **Activity — `CricketAudioCNN` (Branch 3)** | **68.8% Acc / 0.472 Macro-F1** (32 audio clips) | 100% `Boundary` recall, 100% `Leg Bye` precision |
 | **3-Modality Streaming Benchmark (9 clips)** | **`88.9%` (Video) → `100.0%` (V+A+Pose)** | 9/9 real match deliveries classified correctly |

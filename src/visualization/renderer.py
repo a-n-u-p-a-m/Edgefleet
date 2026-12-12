@@ -90,6 +90,8 @@ class CricketOverlayRenderer:
         ball_trail: Optional[List[Tuple[int, int]]] = None,
         pitch_polygon: Optional[List[Tuple[int, int]]] = None,
         ball_outside_wide: bool = False,
+        stump_boxes: Optional[List[Tuple[float, float, float, float]]] = None,
+        ball_pitch_meters: Optional[Tuple[float, float]] = None,
     ) -> np.ndarray:
         canvas = frame_bgr.copy()
         h, w = canvas.shape[:2]
@@ -121,6 +123,17 @@ class CricketOverlayRenderer:
                 cv2.line(canvas, ball_trail[i - 1], ball_trail[i], color, thickness, cv2.LINE_AA)
             cv2.circle(canvas, ball_trail[-1], 5, (0, 255, 255), -1, cv2.LINE_AA)
             cv2.circle(canvas, ball_trail[-1], 7, (0, 140, 255), 1, cv2.LINE_AA)
+            if ball_pitch_meters is not None:
+                xm, ym = ball_pitch_meters
+                tag = f"{xm:+.2f}m,{ym:.1f}m" + (" [WIDE]" if ball_outside_wide else "")
+                tx, ty = min(w - 135, ball_trail[-1][0] + 9), max(20, ball_trail[-1][1] - 8)
+                cv2.putText(canvas, tag, (tx, ty), cv2.FONT_HERSHEY_SIMPLEX, 0.38, (0, 255, 255), 1, cv2.LINE_AA)
+
+        # 0c. Draw detected Stumps boxes when learned YOLO11n stumps detector is active
+        if stump_boxes:
+            for sx1, sy1, sx2, sy2 in stump_boxes:
+                cv2.rectangle(canvas, (int(sx1), int(sy1)), (int(sx2), int(sy2)), (0, 215, 255), 1, cv2.LINE_AA)
+                cv2.putText(canvas, "STUMPS", (int(sx1), max(12, int(sy1) - 3)), cv2.FONT_HERSHEY_SIMPLEX, 0.32, (0, 215, 255), 1, cv2.LINE_AA)
 
         # 1. Draw player bounding boxes & labels via Supervision
         if players:

@@ -1,0 +1,8 @@
+{
+  "weights": "weights\\stumps_ball_yolo11n.pt",
+  "size_mb": 18.25,
+  "test_map50": 0.128,
+  "test_map50_95": 0.0679,
+  "test_precision": 0.3057,
+  "test_recall": 0.1948
+}

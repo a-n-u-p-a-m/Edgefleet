@@ -6,7 +6,7 @@
     540
   ],
   "total_frames_processed": 213,
-  "processing_fps": 21.86,
+  "processing_fps": 18.59,
   "reid_relinks": 2,
   "shot_cuts_detected": 1,
   "models_used": {
@@ -14,6 +14,7 @@
     "det_imgsz": 640,
     "tracker": "botsort",
     "activity_model": "ensemble",
+    "inference_backend": "pytorch",
     "pose_enabled": true,
     "audio_enabled": true,
     "spatial_refiner": true,
@@ -33,14 +34,14 @@
     "audio_cnn": true
   },
   "stage_ms_per_frame": {
-    "detect_track": 19.84,
-    "pose": 2.83,
-    "video_act": 12.82,
-    "render": 5.83
+    "detect_track": 27.03,
+    "pose": 2.87,
+    "video_act": 13.33,
+    "render": 5.9
   },
   "video_summary": {
     "predicted_outcome": "Boundary",
-    "peak_confidence": 0.9268,
+    "peak_confidence": 0.9212,
     "event_interval_sec": [
       0.32,
       8.48
@@ -143,7 +144,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 1,
@@ -241,7 +245,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 2,
@@ -339,7 +346,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 3,
@@ -424,7 +434,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 4,
@@ -509,7 +522,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 5,
@@ -594,7 +610,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 6,
@@ -705,7 +724,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 7,
@@ -816,7 +838,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 8,
@@ -824,12 +849,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9092,
+        "confidence": 0.8953,
         "probabilities": {
-          "Normal": 0.0126,
-          "Wide": 0.0059,
-          "Leg Bye": 0.0722,
-          "Boundary": 0.9092
+          "Normal": 0.0131,
+          "Wide": 0.0077,
+          "Leg Bye": 0.0839,
+          "Boundary": 0.8953
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -927,7 +952,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 9,
@@ -935,12 +963,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9092,
+        "confidence": 0.8953,
         "probabilities": {
-          "Normal": 0.0126,
-          "Wide": 0.0059,
-          "Leg Bye": 0.0722,
-          "Boundary": 0.9092
+          "Normal": 0.0131,
+          "Wide": 0.0077,
+          "Leg Bye": 0.0839,
+          "Boundary": 0.8953
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -1038,7 +1066,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 10,
@@ -1046,12 +1077,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9092,
+        "confidence": 0.8953,
         "probabilities": {
-          "Normal": 0.0126,
-          "Wide": 0.0059,
-          "Leg Bye": 0.0722,
-          "Boundary": 0.9092
+          "Normal": 0.0131,
+          "Wide": 0.0077,
+          "Leg Bye": 0.0839,
+          "Boundary": 0.8953
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -1136,7 +1167,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 11,
@@ -1144,12 +1178,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9092,
+        "confidence": 0.8953,
         "probabilities": {
-          "Normal": 0.0126,
-          "Wide": 0.0059,
-          "Leg Bye": 0.0722,
-          "Boundary": 0.9092
+          "Normal": 0.0131,
+          "Wide": 0.0077,
+          "Leg Bye": 0.0839,
+          "Boundary": 0.8953
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -1247,7 +1281,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 12,
@@ -1255,12 +1292,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9104,
+        "confidence": 0.8971,
         "probabilities": {
-          "Normal": 0.0126,
-          "Wide": 0.0056,
-          "Leg Bye": 0.0714,
-          "Boundary": 0.9104
+          "Normal": 0.0131,
+          "Wide": 0.0073,
+          "Leg Bye": 0.0826,
+          "Boundary": 0.8971
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -1371,7 +1408,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 13,
@@ -1379,12 +1419,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9104,
+        "confidence": 0.8971,
         "probabilities": {
-          "Normal": 0.0126,
-          "Wide": 0.0056,
-          "Leg Bye": 0.0714,
-          "Boundary": 0.9104
+          "Normal": 0.0131,
+          "Wide": 0.0073,
+          "Leg Bye": 0.0826,
+          "Boundary": 0.8971
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -1495,7 +1535,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 14,
@@ -1503,12 +1546,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9104,
+        "confidence": 0.8971,
         "probabilities": {
-          "Normal": 0.0126,
-          "Wide": 0.0056,
-          "Leg Bye": 0.0714,
-          "Boundary": 0.9104
+          "Normal": 0.0131,
+          "Wide": 0.0073,
+          "Leg Bye": 0.0826,
+          "Boundary": 0.8971
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -1619,7 +1662,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 15,
@@ -1627,12 +1673,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9104,
+        "confidence": 0.8971,
         "probabilities": {
-          "Normal": 0.0126,
-          "Wide": 0.0056,
-          "Leg Bye": 0.0714,
-          "Boundary": 0.9104
+          "Normal": 0.0131,
+          "Wide": 0.0073,
+          "Leg Bye": 0.0826,
+          "Boundary": 0.8971
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -1730,7 +1776,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 16,
@@ -1738,12 +1787,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9116,
+        "confidence": 0.899,
         "probabilities": {
-          "Normal": 0.0125,
-          "Wide": 0.0052,
-          "Leg Bye": 0.0706,
-          "Boundary": 0.9116
+          "Normal": 0.013,
+          "Wide": 0.0068,
+          "Leg Bye": 0.0812,
+          "Boundary": 0.899
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -1841,7 +1890,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 17,
@@ -1849,12 +1901,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9116,
+        "confidence": 0.899,
         "probabilities": {
-          "Normal": 0.0125,
-          "Wide": 0.0052,
-          "Leg Bye": 0.0706,
-          "Boundary": 0.9116
+          "Normal": 0.013,
+          "Wide": 0.0068,
+          "Leg Bye": 0.0812,
+          "Boundary": 0.899
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -1952,7 +2004,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 18,
@@ -1960,12 +2015,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9116,
+        "confidence": 0.899,
         "probabilities": {
-          "Normal": 0.0125,
-          "Wide": 0.0052,
-          "Leg Bye": 0.0706,
-          "Boundary": 0.9116
+          "Normal": 0.013,
+          "Wide": 0.0068,
+          "Leg Bye": 0.0812,
+          "Boundary": 0.899
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -2063,7 +2118,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 19,
@@ -2071,12 +2129,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9116,
+        "confidence": 0.899,
         "probabilities": {
-          "Normal": 0.0125,
-          "Wide": 0.0052,
-          "Leg Bye": 0.0706,
-          "Boundary": 0.9116
+          "Normal": 0.013,
+          "Wide": 0.0068,
+          "Leg Bye": 0.0812,
+          "Boundary": 0.899
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -2174,7 +2232,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 20,
@@ -2182,12 +2243,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9129,
+        "confidence": 0.901,
         "probabilities": {
-          "Normal": 0.0124,
-          "Wide": 0.0049,
-          "Leg Bye": 0.0698,
-          "Boundary": 0.9129
+          "Normal": 0.0129,
+          "Wide": 0.0063,
+          "Leg Bye": 0.0798,
+          "Boundary": 0.901
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -2285,7 +2346,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 21,
@@ -2293,12 +2357,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9129,
+        "confidence": 0.901,
         "probabilities": {
-          "Normal": 0.0124,
-          "Wide": 0.0049,
-          "Leg Bye": 0.0698,
-          "Boundary": 0.9129
+          "Normal": 0.0129,
+          "Wide": 0.0063,
+          "Leg Bye": 0.0798,
+          "Boundary": 0.901
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -2396,7 +2460,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 22,
@@ -2404,12 +2471,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9129,
+        "confidence": 0.901,
         "probabilities": {
-          "Normal": 0.0124,
-          "Wide": 0.0049,
-          "Leg Bye": 0.0698,
-          "Boundary": 0.9129
+          "Normal": 0.0129,
+          "Wide": 0.0063,
+          "Leg Bye": 0.0798,
+          "Boundary": 0.901
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -2507,7 +2574,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 23,
@@ -2515,12 +2585,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9129,
+        "confidence": 0.901,
         "probabilities": {
-          "Normal": 0.0124,
-          "Wide": 0.0049,
-          "Leg Bye": 0.0698,
-          "Boundary": 0.9129
+          "Normal": 0.0129,
+          "Wide": 0.0063,
+          "Leg Bye": 0.0798,
+          "Boundary": 0.901
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -2605,7 +2675,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 24,
@@ -2613,12 +2686,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9139,
+        "confidence": 0.9027,
         "probabilities": {
-          "Normal": 0.0124,
-          "Wide": 0.0045,
-          "Leg Bye": 0.0692,
-          "Boundary": 0.9139
+          "Normal": 0.0128,
+          "Wide": 0.0059,
+          "Leg Bye": 0.0786,
+          "Boundary": 0.9027
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -2703,7 +2776,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 25,
@@ -2711,12 +2787,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9139,
+        "confidence": 0.9027,
         "probabilities": {
-          "Normal": 0.0124,
-          "Wide": 0.0045,
-          "Leg Bye": 0.0692,
-          "Boundary": 0.9139
+          "Normal": 0.0128,
+          "Wide": 0.0059,
+          "Leg Bye": 0.0786,
+          "Boundary": 0.9027
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -2801,7 +2877,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 26,
@@ -2809,12 +2888,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9139,
+        "confidence": 0.9027,
         "probabilities": {
-          "Normal": 0.0124,
-          "Wide": 0.0045,
-          "Leg Bye": 0.0692,
-          "Boundary": 0.9139
+          "Normal": 0.0128,
+          "Wide": 0.0059,
+          "Leg Bye": 0.0786,
+          "Boundary": 0.9027
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -2899,7 +2978,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 27,
@@ -2907,12 +2989,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9139,
+        "confidence": 0.9027,
         "probabilities": {
-          "Normal": 0.0124,
-          "Wide": 0.0045,
-          "Leg Bye": 0.0692,
-          "Boundary": 0.9139
+          "Normal": 0.0128,
+          "Wide": 0.0059,
+          "Leg Bye": 0.0786,
+          "Boundary": 0.9027
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -2997,7 +3079,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 28,
@@ -3005,12 +3090,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9147,
+        "confidence": 0.9039,
         "probabilities": {
-          "Normal": 0.0124,
-          "Wide": 0.0042,
-          "Leg Bye": 0.0687,
-          "Boundary": 0.9147
+          "Normal": 0.0128,
+          "Wide": 0.0055,
+          "Leg Bye": 0.0778,
+          "Boundary": 0.9039
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -3082,7 +3167,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 29,
@@ -3090,12 +3178,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9147,
+        "confidence": 0.9039,
         "probabilities": {
-          "Normal": 0.0124,
-          "Wide": 0.0042,
-          "Leg Bye": 0.0687,
-          "Boundary": 0.9147
+          "Normal": 0.0128,
+          "Wide": 0.0055,
+          "Leg Bye": 0.0778,
+          "Boundary": 0.9039
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -3167,7 +3255,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 30,
@@ -3175,12 +3266,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9147,
+        "confidence": 0.9039,
         "probabilities": {
-          "Normal": 0.0124,
-          "Wide": 0.0042,
-          "Leg Bye": 0.0687,
-          "Boundary": 0.9147
+          "Normal": 0.0128,
+          "Wide": 0.0055,
+          "Leg Bye": 0.0778,
+          "Boundary": 0.9039
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -3265,7 +3356,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 31,
@@ -3273,12 +3367,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9147,
+        "confidence": 0.9039,
         "probabilities": {
-          "Normal": 0.0124,
-          "Wide": 0.0042,
-          "Leg Bye": 0.0687,
-          "Boundary": 0.9147
+          "Normal": 0.0128,
+          "Wide": 0.0055,
+          "Leg Bye": 0.0778,
+          "Boundary": 0.9039
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -3363,7 +3457,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 32,
@@ -3371,12 +3468,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9152,
+        "confidence": 0.9048,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.004,
-          "Leg Bye": 0.0684,
-          "Boundary": 0.9152
+          "Normal": 0.0127,
+          "Wide": 0.0051,
+          "Leg Bye": 0.0773,
+          "Boundary": 0.9048
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -3461,7 +3558,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 33,
@@ -3469,12 +3569,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9152,
+        "confidence": 0.9048,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.004,
-          "Leg Bye": 0.0684,
-          "Boundary": 0.9152
+          "Normal": 0.0127,
+          "Wide": 0.0051,
+          "Leg Bye": 0.0773,
+          "Boundary": 0.9048
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -3572,7 +3672,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 34,
@@ -3580,12 +3683,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9152,
+        "confidence": 0.9048,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.004,
-          "Leg Bye": 0.0684,
-          "Boundary": 0.9152
+          "Normal": 0.0127,
+          "Wide": 0.0051,
+          "Leg Bye": 0.0773,
+          "Boundary": 0.9048
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -3683,7 +3786,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 35,
@@ -3691,12 +3797,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9152,
+        "confidence": 0.9048,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.004,
-          "Leg Bye": 0.0684,
-          "Boundary": 0.9152
+          "Normal": 0.0127,
+          "Wide": 0.0051,
+          "Leg Bye": 0.0773,
+          "Boundary": 0.9048
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -3794,7 +3900,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 36,
@@ -3802,12 +3911,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9156,
+        "confidence": 0.9054,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0038,
-          "Leg Bye": 0.0682,
-          "Boundary": 0.9156
+          "Normal": 0.0127,
+          "Wide": 0.0049,
+          "Leg Bye": 0.077,
+          "Boundary": 0.9054
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -3905,7 +4014,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 37,
@@ -3913,12 +4025,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9156,
+        "confidence": 0.9054,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0038,
-          "Leg Bye": 0.0682,
-          "Boundary": 0.9156
+          "Normal": 0.0127,
+          "Wide": 0.0049,
+          "Leg Bye": 0.077,
+          "Boundary": 0.9054
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -4016,7 +4128,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 38,
@@ -4024,12 +4139,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9156,
+        "confidence": 0.9054,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0038,
-          "Leg Bye": 0.0682,
-          "Boundary": 0.9156
+          "Normal": 0.0127,
+          "Wide": 0.0049,
+          "Leg Bye": 0.077,
+          "Boundary": 0.9054
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -4127,7 +4242,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 39,
@@ -4135,12 +4253,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9156,
+        "confidence": 0.9054,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0038,
-          "Leg Bye": 0.0682,
-          "Boundary": 0.9156
+          "Normal": 0.0127,
+          "Wide": 0.0049,
+          "Leg Bye": 0.077,
+          "Boundary": 0.9054
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -4251,7 +4369,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 40,
@@ -4259,12 +4380,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9161,
+        "confidence": 0.906,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0037,
-          "Leg Bye": 0.068,
-          "Boundary": 0.9161
+          "Normal": 0.0127,
+          "Wide": 0.0047,
+          "Leg Bye": 0.0766,
+          "Boundary": 0.906
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -4375,7 +4496,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 41,
@@ -4383,12 +4507,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9161,
+        "confidence": 0.906,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0037,
-          "Leg Bye": 0.068,
-          "Boundary": 0.9161
+          "Normal": 0.0127,
+          "Wide": 0.0047,
+          "Leg Bye": 0.0766,
+          "Boundary": 0.906
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -4486,7 +4610,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 42,
@@ -4494,12 +4621,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9161,
+        "confidence": 0.906,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0037,
-          "Leg Bye": 0.068,
-          "Boundary": 0.9161
+          "Normal": 0.0127,
+          "Wide": 0.0047,
+          "Leg Bye": 0.0766,
+          "Boundary": 0.906
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -4597,7 +4724,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 43,
@@ -4605,12 +4735,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9161,
+        "confidence": 0.906,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0037,
-          "Leg Bye": 0.068,
-          "Boundary": 0.9161
+          "Normal": 0.0127,
+          "Wide": 0.0047,
+          "Leg Bye": 0.0766,
+          "Boundary": 0.906
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -4695,7 +4825,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 44,
@@ -4703,12 +4836,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9166,
+        "confidence": 0.9066,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0036,
-          "Leg Bye": 0.0676,
-          "Boundary": 0.9166
+          "Normal": 0.0127,
+          "Wide": 0.0046,
+          "Leg Bye": 0.0761,
+          "Boundary": 0.9066
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -4780,7 +4913,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 45,
@@ -4788,12 +4924,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9166,
+        "confidence": 0.9066,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0036,
-          "Leg Bye": 0.0676,
-          "Boundary": 0.9166
+          "Normal": 0.0127,
+          "Wide": 0.0046,
+          "Leg Bye": 0.0761,
+          "Boundary": 0.9066
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -4891,7 +5027,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 46,
@@ -4899,12 +5038,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9166,
+        "confidence": 0.9066,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0036,
-          "Leg Bye": 0.0676,
-          "Boundary": 0.9166
+          "Normal": 0.0127,
+          "Wide": 0.0046,
+          "Leg Bye": 0.0761,
+          "Boundary": 0.9066
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -5002,7 +5141,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 47,
@@ -5010,12 +5152,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9166,
+        "confidence": 0.9066,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0036,
-          "Leg Bye": 0.0676,
-          "Boundary": 0.9166
+          "Normal": 0.0127,
+          "Wide": 0.0046,
+          "Leg Bye": 0.0761,
+          "Boundary": 0.9066
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -5113,7 +5255,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 48,
@@ -5121,12 +5266,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9168,
+        "confidence": 0.907,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0035,
-          "Leg Bye": 0.0674,
-          "Boundary": 0.9168
+          "Normal": 0.0126,
+          "Wide": 0.0045,
+          "Leg Bye": 0.0759,
+          "Boundary": 0.907
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -5224,7 +5369,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 49,
@@ -5232,12 +5380,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9168,
+        "confidence": 0.907,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0035,
-          "Leg Bye": 0.0674,
-          "Boundary": 0.9168
+          "Normal": 0.0126,
+          "Wide": 0.0045,
+          "Leg Bye": 0.0759,
+          "Boundary": 0.907
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -5335,7 +5483,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 50,
@@ -5343,12 +5494,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9168,
+        "confidence": 0.907,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0035,
-          "Leg Bye": 0.0674,
-          "Boundary": 0.9168
+          "Normal": 0.0126,
+          "Wide": 0.0045,
+          "Leg Bye": 0.0759,
+          "Boundary": 0.907
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -5446,7 +5597,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 51,
@@ -5454,12 +5608,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9168,
+        "confidence": 0.907,
         "probabilities": {
-          "Normal": 0.0123,
-          "Wide": 0.0035,
-          "Leg Bye": 0.0674,
-          "Boundary": 0.9168
+          "Normal": 0.0126,
+          "Wide": 0.0045,
+          "Leg Bye": 0.0759,
+          "Boundary": 0.907
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -5570,7 +5724,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 52,
@@ -5578,12 +5735,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9172,
+        "confidence": 0.9074,
         "probabilities": {
-          "Normal": 0.0122,
-          "Wide": 0.0034,
-          "Leg Bye": 0.0671,
-          "Boundary": 0.9172
+          "Normal": 0.0126,
+          "Wide": 0.0044,
+          "Leg Bye": 0.0756,
+          "Boundary": 0.9074
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -5697,7 +5854,10 @@
       "ball_pos": [
         60,
         274
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 53,
@@ -5705,12 +5865,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9172,
+        "confidence": 0.9074,
         "probabilities": {
-          "Normal": 0.0122,
-          "Wide": 0.0034,
-          "Leg Bye": 0.0671,
-          "Boundary": 0.9172
+          "Normal": 0.0126,
+          "Wide": 0.0044,
+          "Leg Bye": 0.0756,
+          "Boundary": 0.9074
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -5837,7 +5997,10 @@
       "ball_pos": [
         60,
         274
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 54,
@@ -5845,18 +6008,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9172,
+        "confidence": 0.9074,
         "probabilities": {
-          "Normal": 0.0122,
-          "Wide": 0.0034,
-          "Leg Bye": 0.0671,
-          "Boundary": 0.9172
+          "Normal": 0.0126,
+          "Wide": 0.0044,
+          "Leg Bye": 0.0756,
+          "Boundary": 0.9074
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 55,
@@ -5864,12 +6030,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8854,
+        "confidence": 0.876,
         "probabilities": {
-          "Normal": 0.0433,
-          "Wide": 0.0045,
-          "Leg Bye": 0.0668,
-          "Boundary": 0.8854
+          "Normal": 0.0436,
+          "Wide": 0.0055,
+          "Leg Bye": 0.0749,
+          "Boundary": 0.876
         },
         "cue_source": "video",
         "event_triggered": true
@@ -5967,7 +6133,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 56,
@@ -5975,12 +6144,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8648,
+        "confidence": 0.8557,
         "probabilities": {
-          "Normal": 0.0604,
-          "Wide": 0.0094,
-          "Leg Bye": 0.0654,
-          "Boundary": 0.8648
+          "Normal": 0.0608,
+          "Wide": 0.0104,
+          "Leg Bye": 0.0731,
+          "Boundary": 0.8557
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -6078,7 +6247,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 57,
@@ -6086,12 +6258,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.7397,
+        "confidence": 0.7319,
         "probabilities": {
-          "Normal": 0.0753,
-          "Wide": 0.1233,
-          "Leg Bye": 0.0617,
-          "Boundary": 0.7397
+          "Normal": 0.0756,
+          "Wide": 0.1242,
+          "Leg Bye": 0.0683,
+          "Boundary": 0.7319
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -6176,7 +6348,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 58,
@@ -6184,12 +6359,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.6581,
+        "confidence": 0.6512,
         "probabilities": {
-          "Normal": 0.0831,
-          "Wide": 0.2004,
-          "Leg Bye": 0.0584,
-          "Boundary": 0.6581
+          "Normal": 0.0834,
+          "Wide": 0.2012,
+          "Leg Bye": 0.0642,
+          "Boundary": 0.6512
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -6274,7 +6449,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 59,
@@ -6282,12 +6460,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.6051,
+        "confidence": 0.5988,
         "probabilities": {
-          "Normal": 0.0937,
-          "Wide": 0.2445,
-          "Leg Bye": 0.0567,
-          "Boundary": 0.6051
+          "Normal": 0.094,
+          "Wide": 0.2452,
+          "Leg Bye": 0.062,
+          "Boundary": 0.5988
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -6385,7 +6563,10 @@
           "reid_relinked": true
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 60,
@@ -6393,12 +6574,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.5708,
+        "confidence": 0.5649,
         "probabilities": {
-          "Normal": 0.0996,
-          "Wide": 0.2742,
-          "Leg Bye": 0.0553,
-          "Boundary": 0.5708
+          "Normal": 0.0998,
+          "Wide": 0.275,
+          "Leg Bye": 0.0603,
+          "Boundary": 0.5649
         },
         "cue_source": "ensemble+umpire_pose+audio",
         "event_triggered": true
@@ -6457,7 +6638,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 61,
@@ -6465,12 +6649,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.5485,
+        "confidence": 0.5428,
         "probabilities": {
-          "Normal": 0.0994,
-          "Wide": 0.2981,
-          "Leg Bye": 0.054,
-          "Boundary": 0.5485
+          "Normal": 0.0997,
+          "Wide": 0.2988,
+          "Leg Bye": 0.0587,
+          "Boundary": 0.5428
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -6542,7 +6726,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 62,
@@ -6550,12 +6737,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.6461,
+        "confidence": 0.6394,
         "probabilities": {
-          "Normal": 0.0975,
-          "Wide": 0.1991,
-          "Leg Bye": 0.0574,
-          "Boundary": 0.6461
+          "Normal": 0.0978,
+          "Wide": 0.2,
+          "Leg Bye": 0.0629,
+          "Boundary": 0.6394
         },
         "cue_source": "video",
         "event_triggered": true
@@ -6627,7 +6814,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 63,
@@ -6635,12 +6825,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.5975,
+        "confidence": 0.5913,
         "probabilities": {
-          "Normal": 0.1047,
-          "Wide": 0.2418,
-          "Leg Bye": 0.056,
-          "Boundary": 0.5975
+          "Normal": 0.1049,
+          "Wide": 0.2427,
+          "Leg Bye": 0.0611,
+          "Boundary": 0.5913
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -6712,7 +6902,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 64,
@@ -6720,12 +6913,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.6782,
+        "confidence": 0.671,
         "probabilities": {
-          "Normal": 0.0928,
-          "Wide": 0.1708,
-          "Leg Bye": 0.0582,
-          "Boundary": 0.6782
+          "Normal": 0.0931,
+          "Wide": 0.1718,
+          "Leg Bye": 0.064,
+          "Boundary": 0.671
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -6797,7 +6990,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 65,
@@ -6805,12 +7001,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.7305,
+        "confidence": 0.7227,
         "probabilities": {
-          "Normal": 0.0961,
-          "Wide": 0.1137,
-          "Leg Bye": 0.0597,
-          "Boundary": 0.7305
+          "Normal": 0.0965,
+          "Wide": 0.1147,
+          "Leg Bye": 0.066,
+          "Boundary": 0.7227
         },
         "cue_source": "video",
         "event_triggered": true
@@ -6895,7 +7091,10 @@
           "reid_relinked": true
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 66,
@@ -6903,12 +7102,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.7646,
+        "confidence": 0.7564,
         "probabilities": {
-          "Normal": 0.0949,
-          "Wide": 0.0802,
-          "Leg Bye": 0.0603,
-          "Boundary": 0.7646
+          "Normal": 0.0953,
+          "Wide": 0.0813,
+          "Leg Bye": 0.067,
+          "Boundary": 0.7564
         },
         "cue_source": "video",
         "event_triggered": true
@@ -6980,7 +7179,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 67,
@@ -6988,12 +7190,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.7867,
+        "confidence": 0.7782,
         "probabilities": {
-          "Normal": 0.094,
-          "Wide": 0.0586,
-          "Leg Bye": 0.0606,
-          "Boundary": 0.7867
+          "Normal": 0.0945,
+          "Wide": 0.0598,
+          "Leg Bye": 0.0675,
+          "Boundary": 0.7782
         },
         "cue_source": "video",
         "event_triggered": true
@@ -7078,7 +7280,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 68,
@@ -7086,12 +7291,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8014,
+        "confidence": 0.7928,
         "probabilities": {
-          "Normal": 0.0965,
-          "Wide": 0.0404,
-          "Leg Bye": 0.0617,
-          "Boundary": 0.8014
+          "Normal": 0.097,
+          "Wide": 0.0416,
+          "Leg Bye": 0.0686,
+          "Boundary": 0.7928
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -7176,7 +7381,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 69,
@@ -7184,12 +7392,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.699,
+        "confidence": 0.6915,
         "probabilities": {
-          "Normal": 0.1045,
-          "Wide": 0.1371,
-          "Leg Bye": 0.0595,
-          "Boundary": 0.699
+          "Normal": 0.1049,
+          "Wide": 0.1381,
+          "Leg Bye": 0.0655,
+          "Boundary": 0.6915
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -7261,7 +7469,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 70,
@@ -7269,12 +7480,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.6324,
+        "confidence": 0.6256,
         "probabilities": {
-          "Normal": 0.1002,
-          "Wide": 0.2108,
-          "Leg Bye": 0.0567,
-          "Boundary": 0.6324
+          "Normal": 0.1006,
+          "Wide": 0.2117,
+          "Leg Bye": 0.0621,
+          "Boundary": 0.6256
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -7359,7 +7570,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 71,
@@ -7367,12 +7581,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.7011,
+        "confidence": 0.6936,
         "probabilities": {
-          "Normal": 0.0969,
-          "Wide": 0.1442,
-          "Leg Bye": 0.0579,
-          "Boundary": 0.7011
+          "Normal": 0.0974,
+          "Wide": 0.1453,
+          "Leg Bye": 0.0638,
+          "Boundary": 0.6936
         },
         "cue_source": "video",
         "event_triggered": true
@@ -7431,7 +7645,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 72,
@@ -7439,12 +7656,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.7458,
+        "confidence": 0.738,
         "probabilities": {
-          "Normal": 0.0962,
-          "Wide": 0.0996,
-          "Leg Bye": 0.0584,
-          "Boundary": 0.7458
+          "Normal": 0.0967,
+          "Wide": 0.1007,
+          "Leg Bye": 0.0645,
+          "Boundary": 0.738
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -7516,7 +7733,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 73,
@@ -7524,12 +7744,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.6627,
+        "confidence": 0.6558,
         "probabilities": {
-          "Normal": 0.0955,
-          "Wide": 0.1871,
-          "Leg Bye": 0.0547,
-          "Boundary": 0.6627
+          "Normal": 0.096,
+          "Wide": 0.1881,
+          "Leg Bye": 0.06,
+          "Boundary": 0.6558
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -7601,7 +7821,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 74,
@@ -7609,12 +7832,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.6088,
+        "confidence": 0.6025,
         "probabilities": {
-          "Normal": 0.0964,
-          "Wide": 0.2423,
-          "Leg Bye": 0.0525,
-          "Boundary": 0.6088
+          "Normal": 0.0968,
+          "Wide": 0.2433,
+          "Leg Bye": 0.0574,
+          "Boundary": 0.6025
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -7686,7 +7909,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 75,
@@ -7694,12 +7920,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.6859,
+        "confidence": 0.6789,
         "probabilities": {
-          "Normal": 0.0889,
-          "Wide": 0.1699,
-          "Leg Bye": 0.0554,
-          "Boundary": 0.6859
+          "Normal": 0.0894,
+          "Wide": 0.1709,
+          "Leg Bye": 0.0608,
+          "Boundary": 0.6789
         },
         "cue_source": "video",
         "event_triggered": true
@@ -7771,7 +7997,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 76,
@@ -7779,12 +8008,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.6236,
+        "confidence": 0.6173,
         "probabilities": {
-          "Normal": 0.0979,
-          "Wide": 0.2253,
-          "Leg Bye": 0.0532,
-          "Boundary": 0.6236
+          "Normal": 0.0984,
+          "Wide": 0.2263,
+          "Leg Bye": 0.0581,
+          "Boundary": 0.6173
         },
         "cue_source": "ensemble+umpire_pose+audio",
         "event_triggered": true
@@ -7856,7 +8085,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 77,
@@ -7864,12 +8096,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.5835,
+        "confidence": 0.5776,
         "probabilities": {
-          "Normal": 0.1104,
-          "Wide": 0.2522,
-          "Leg Bye": 0.0539,
-          "Boundary": 0.5835
+          "Normal": 0.1109,
+          "Wide": 0.2532,
+          "Leg Bye": 0.0584,
+          "Boundary": 0.5776
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -7941,7 +8173,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 78,
@@ -7949,12 +8184,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.678,
+        "confidence": 0.6723,
         "probabilities": {
-          "Normal": 0.0742,
-          "Wide": 0.2002,
-          "Leg Bye": 0.0475,
-          "Boundary": 0.678
+          "Normal": 0.0747,
+          "Wide": 0.2011,
+          "Leg Bye": 0.0518,
+          "Boundary": 0.6723
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -8026,7 +8261,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 79,
@@ -8034,12 +8272,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.7232,
+        "confidence": 0.7177,
         "probabilities": {
-          "Normal": 0.0507,
-          "Wide": 0.1825,
-          "Leg Bye": 0.0436,
-          "Boundary": 0.7232
+          "Normal": 0.0512,
+          "Wide": 0.1834,
+          "Leg Bye": 0.0477,
+          "Boundary": 0.7177
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -8111,7 +8349,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 80,
@@ -8119,12 +8360,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.7983,
+        "confidence": 0.7927,
         "probabilities": {
-          "Normal": 0.0355,
-          "Wide": 0.1238,
-          "Leg Bye": 0.0424,
-          "Boundary": 0.7983
+          "Normal": 0.0361,
+          "Wide": 0.1248,
+          "Leg Bye": 0.0465,
+          "Boundary": 0.7927
         },
         "cue_source": "ensemble+umpire_pose+audio",
         "event_triggered": true
@@ -8209,7 +8450,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 81,
@@ -8217,12 +8461,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8087,
+        "confidence": 0.8017,
         "probabilities": {
-          "Normal": 0.0476,
-          "Wide": 0.0952,
-          "Leg Bye": 0.0485,
-          "Boundary": 0.8087
+          "Normal": 0.0483,
+          "Wide": 0.0965,
+          "Leg Bye": 0.0536,
+          "Boundary": 0.8017
         },
         "cue_source": "video",
         "event_triggered": true
@@ -8281,7 +8525,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 82,
@@ -8289,12 +8536,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8154,
+        "confidence": 0.8075,
         "probabilities": {
-          "Normal": 0.058,
-          "Wide": 0.0737,
-          "Leg Bye": 0.0528,
-          "Boundary": 0.8154
+          "Normal": 0.0589,
+          "Wide": 0.0752,
+          "Leg Bye": 0.0584,
+          "Boundary": 0.8075
         },
         "cue_source": "video",
         "event_triggered": true
@@ -8366,7 +8613,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 83,
@@ -8374,12 +8624,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.7076,
+        "confidence": 0.7004,
         "probabilities": {
-          "Normal": 0.0845,
-          "Wide": 0.1555,
-          "Leg Bye": 0.0524,
-          "Boundary": 0.7076
+          "Normal": 0.0853,
+          "Wide": 0.1568,
+          "Leg Bye": 0.0575,
+          "Boundary": 0.7004
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -8464,7 +8714,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 84,
@@ -8472,12 +8725,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.7498,
+        "confidence": 0.7414,
         "probabilities": {
-          "Normal": 0.0828,
-          "Wide": 0.1123,
-          "Leg Bye": 0.0551,
-          "Boundary": 0.7498
+          "Normal": 0.084,
+          "Wide": 0.1138,
+          "Leg Bye": 0.0608,
+          "Boundary": 0.7414
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -8575,7 +8828,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 85,
@@ -8583,12 +8839,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.7772,
+        "confidence": 0.768,
         "probabilities": {
-          "Normal": 0.0806,
-          "Wide": 0.0854,
-          "Leg Bye": 0.0568,
-          "Boundary": 0.7772
+          "Normal": 0.0819,
+          "Wide": 0.0871,
+          "Leg Bye": 0.0629,
+          "Boundary": 0.768
         },
         "cue_source": "video",
         "event_triggered": true
@@ -8663,7 +8919,13 @@
       "ball_pos": [
         433,
         381
-      ]
+      ],
+      "ball_pitch_meters": [
+        0.38,
+        18.11
+      ],
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 86,
@@ -8671,12 +8933,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.6832,
+        "confidence": 0.6749,
         "probabilities": {
-          "Normal": 0.1016,
-          "Wide": 0.1591,
-          "Leg Bye": 0.0561,
-          "Boundary": 0.6832
+          "Normal": 0.1029,
+          "Wide": 0.1606,
+          "Leg Bye": 0.0616,
+          "Boundary": 0.6749
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -8764,7 +9026,13 @@
       "ball_pos": [
         433,
         381
-      ]
+      ],
+      "ball_pitch_meters": [
+        0.38,
+        18.11
+      ],
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 87,
@@ -8772,12 +9040,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.7338,
+        "confidence": 0.7247,
         "probabilities": {
-          "Normal": 0.0997,
-          "Wide": 0.1094,
-          "Leg Bye": 0.0571,
-          "Boundary": 0.7338
+          "Normal": 0.1011,
+          "Wide": 0.1111,
+          "Leg Bye": 0.0631,
+          "Boundary": 0.7247
         },
         "cue_source": "video",
         "event_triggered": true
@@ -8852,7 +9120,13 @@
       "ball_pos": [
         433,
         381
-      ]
+      ],
+      "ball_pitch_meters": [
+        0.35,
+        17.67
+      ],
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 88,
@@ -8860,12 +9134,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.6547,
+        "confidence": 0.6466,
         "probabilities": {
-          "Normal": 0.1092,
-          "Wide": 0.181,
-          "Leg Bye": 0.0551,
-          "Boundary": 0.6547
+          "Normal": 0.1105,
+          "Wide": 0.1825,
+          "Leg Bye": 0.0603,
+          "Boundary": 0.6466
         },
         "cue_source": "ensemble+umpire_pose+audio",
         "event_triggered": true
@@ -8940,7 +9214,13 @@
       "ball_pos": [
         433,
         381
-      ]
+      ],
+      "ball_pitch_meters": [
+        0.35,
+        17.67
+      ],
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 89,
@@ -8948,12 +9228,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.6032,
+        "confidence": 0.5958,
         "probabilities": {
-          "Normal": 0.1143,
-          "Wide": 0.2287,
-          "Leg Bye": 0.0537,
-          "Boundary": 0.6032
+          "Normal": 0.1155,
+          "Wide": 0.2302,
+          "Leg Bye": 0.0584,
+          "Boundary": 0.5958
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -9028,7 +9308,13 @@
       "ball_pos": [
         433,
         381
-      ]
+      ],
+      "ball_pitch_meters": [
+        0.35,
+        17.67
+      ],
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 90,
@@ -9036,12 +9322,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.5698,
+        "confidence": 0.5628,
         "probabilities": {
-          "Normal": 0.1211,
-          "Wide": 0.2559,
-          "Leg Bye": 0.0532,
-          "Boundary": 0.5698
+          "Normal": 0.1223,
+          "Wide": 0.2574,
+          "Leg Bye": 0.0575,
+          "Boundary": 0.5628
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -9113,7 +9399,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 91,
@@ -9121,12 +9410,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.6603,
+        "confidence": 0.6523,
         "probabilities": {
-          "Normal": 0.1071,
-          "Wide": 0.1771,
-          "Leg Bye": 0.0555,
-          "Boundary": 0.6603
+          "Normal": 0.1085,
+          "Wide": 0.1788,
+          "Leg Bye": 0.0604,
+          "Boundary": 0.6523
         },
         "cue_source": "video",
         "event_triggered": true
@@ -9198,7 +9487,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 92,
@@ -9206,12 +9498,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.6069,
+        "confidence": 0.5994,
         "probabilities": {
-          "Normal": 0.1142,
-          "Wide": 0.2247,
-          "Leg Bye": 0.0542,
-          "Boundary": 0.6069
+          "Normal": 0.1157,
+          "Wide": 0.2263,
+          "Leg Bye": 0.0587,
+          "Boundary": 0.5994
         },
         "cue_source": "ensemble+umpire_pose+audio",
         "event_triggered": true
@@ -9283,7 +9575,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 93,
@@ -9291,12 +9586,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.5722,
+        "confidence": 0.565,
         "probabilities": {
-          "Normal": 0.1173,
-          "Wide": 0.2572,
-          "Leg Bye": 0.0533,
-          "Boundary": 0.5722
+          "Normal": 0.1188,
+          "Wide": 0.2587,
+          "Leg Bye": 0.0574,
+          "Boundary": 0.565
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -9368,7 +9663,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 94,
@@ -9376,12 +9674,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.5496,
+        "confidence": 0.5426,
         "probabilities": {
-          "Normal": 0.1155,
-          "Wide": 0.2825,
-          "Leg Bye": 0.0524,
-          "Boundary": 0.5496
+          "Normal": 0.117,
+          "Wide": 0.284,
+          "Leg Bye": 0.0563,
+          "Boundary": 0.5426
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -9453,7 +9751,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 95,
@@ -9461,12 +9762,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.5349,
+        "confidence": 0.528,
         "probabilities": {
-          "Normal": 0.1063,
-          "Wide": 0.3077,
-          "Leg Bye": 0.0511,
-          "Boundary": 0.5349
+          "Normal": 0.1078,
+          "Wide": 0.3092,
+          "Leg Bye": 0.0549,
+          "Boundary": 0.528
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -9541,7 +9842,13 @@
       "ball_pos": [
         439,
         214
-      ]
+      ],
+      "ball_pitch_meters": [
+        0.29,
+        4.86
+      ],
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 96,
@@ -9549,12 +9856,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.5253,
+        "confidence": 0.5182,
         "probabilities": {
-          "Normal": 0.097,
-          "Wide": 0.3278,
-          "Leg Bye": 0.0499,
-          "Boundary": 0.5253
+          "Normal": 0.0988,
+          "Wide": 0.3294,
+          "Leg Bye": 0.0536,
+          "Boundary": 0.5182
         },
         "cue_source": "ensemble+umpire_pose+audio",
         "event_triggered": true
@@ -9629,7 +9936,13 @@
       "ball_pos": [
         441,
         237
-      ]
+      ],
+      "ball_pitch_meters": [
+        0.23,
+        6.78
+      ],
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 97,
@@ -9637,12 +9950,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.519,
+        "confidence": 0.5118,
         "probabilities": {
-          "Normal": 0.0946,
-          "Wide": 0.3371,
-          "Leg Bye": 0.0493,
-          "Boundary": 0.519
+          "Normal": 0.0965,
+          "Wide": 0.3388,
+          "Leg Bye": 0.0529,
+          "Boundary": 0.5118
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -9717,7 +10030,13 @@
       "ball_pos": [
         441,
         237
-      ]
+      ],
+      "ball_pitch_meters": [
+        0.23,
+        6.78
+      ],
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 98,
@@ -9725,12 +10044,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.519,
+        "confidence": 0.5118,
         "probabilities": {
-          "Normal": 0.0946,
-          "Wide": 0.3371,
-          "Leg Bye": 0.0493,
-          "Boundary": 0.519
+          "Normal": 0.0965,
+          "Wide": 0.3388,
+          "Leg Bye": 0.0529,
+          "Boundary": 0.5118
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -9805,7 +10124,13 @@
       "ball_pos": [
         441,
         237
-      ]
+      ],
+      "ball_pitch_meters": [
+        0.23,
+        6.78
+      ],
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 99,
@@ -9813,12 +10138,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.519,
+        "confidence": 0.5118,
         "probabilities": {
-          "Normal": 0.0946,
-          "Wide": 0.3371,
-          "Leg Bye": 0.0493,
-          "Boundary": 0.519
+          "Normal": 0.0965,
+          "Wide": 0.3388,
+          "Leg Bye": 0.0529,
+          "Boundary": 0.5118
         },
         "cue_source": "video+umpire_pose",
         "event_triggered": true
@@ -9906,7 +10231,13 @@
       "ball_pos": [
         479,
         338
-      ]
+      ],
+      "ball_pitch_meters": [
+        0.4,
+        13.3
+      ],
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 100,
@@ -9914,12 +10245,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.6591,
+        "confidence": 0.6485,
         "probabilities": {
-          "Normal": 0.0665,
-          "Wide": 0.2209,
-          "Leg Bye": 0.0535,
-          "Boundary": 0.6591
+          "Normal": 0.0701,
+          "Wide": 0.2236,
+          "Leg Bye": 0.0577,
+          "Boundary": 0.6485
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -9994,7 +10325,13 @@
       "ball_pos": [
         479,
         338
-      ]
+      ],
+      "ball_pitch_meters": [
+        0.4,
+        13.3
+      ],
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 101,
@@ -10002,12 +10339,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.7182,
+        "confidence": 0.7059,
         "probabilities": {
-          "Normal": 0.0718,
-          "Wide": 0.1547,
-          "Leg Bye": 0.0554,
-          "Boundary": 0.7182
+          "Normal": 0.0763,
+          "Wide": 0.158,
+          "Leg Bye": 0.0598,
+          "Boundary": 0.7059
         },
         "cue_source": "video",
         "event_triggered": true
@@ -10069,7 +10406,13 @@
       "ball_pos": [
         443,
         288
-      ]
+      ],
+      "ball_pitch_meters": [
+        0.14,
+        9.74
+      ],
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 102,
@@ -10077,12 +10420,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.7566,
+        "confidence": 0.7433,
         "probabilities": {
-          "Normal": 0.0676,
-          "Wide": 0.1172,
-          "Leg Bye": 0.0586,
-          "Boundary": 0.7566
+          "Normal": 0.0726,
+          "Wide": 0.1208,
+          "Leg Bye": 0.0632,
+          "Boundary": 0.7433
         },
         "cue_source": "video",
         "event_triggered": true
@@ -10144,7 +10487,13 @@
       "ball_pos": [
         443,
         259
-      ]
+      ],
+      "ball_pitch_meters": [
+        0.1,
+        6.84
+      ],
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 103,
@@ -10152,12 +10501,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.7566,
+        "confidence": 0.7433,
         "probabilities": {
-          "Normal": 0.0676,
-          "Wide": 0.1172,
-          "Leg Bye": 0.0586,
-          "Boundary": 0.7566
+          "Normal": 0.0726,
+          "Wide": 0.1208,
+          "Leg Bye": 0.0632,
+          "Boundary": 0.7433
         },
         "cue_source": "video",
         "event_triggered": true
@@ -10206,7 +10555,13 @@
       "ball_pos": [
         443,
         259
-      ]
+      ],
+      "ball_pitch_meters": [
+        0.1,
+        6.84
+      ],
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 104,
@@ -10214,12 +10569,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8132,
+        "confidence": 0.7939,
         "probabilities": {
-          "Normal": 0.0492,
-          "Wide": 0.078,
-          "Leg Bye": 0.0596,
-          "Boundary": 0.8132
+          "Normal": 0.0582,
+          "Wide": 0.0829,
+          "Leg Bye": 0.065,
+          "Boundary": 0.7939
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -10268,7 +10623,13 @@
       "ball_pos": [
         443,
         259
-      ]
+      ],
+      "ball_pitch_meters": [
+        0.1,
+        6.84
+      ],
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 105,
@@ -10276,12 +10637,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8132,
+        "confidence": 0.7939,
         "probabilities": {
-          "Normal": 0.0492,
-          "Wide": 0.078,
-          "Leg Bye": 0.0596,
-          "Boundary": 0.8132
+          "Normal": 0.0582,
+          "Wide": 0.0829,
+          "Leg Bye": 0.065,
+          "Boundary": 0.7939
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -10330,7 +10691,13 @@
       "ball_pos": [
         443,
         259
-      ]
+      ],
+      "ball_pitch_meters": [
+        0.18,
+        5.36
+      ],
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 106,
@@ -10338,12 +10705,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8132,
+        "confidence": 0.7939,
         "probabilities": {
-          "Normal": 0.0492,
-          "Wide": 0.078,
-          "Leg Bye": 0.0596,
-          "Boundary": 0.8132
+          "Normal": 0.0582,
+          "Wide": 0.0829,
+          "Leg Bye": 0.065,
+          "Boundary": 0.7939
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -10392,7 +10759,13 @@
       "ball_pos": [
         443,
         259
-      ]
+      ],
+      "ball_pitch_meters": [
+        0.18,
+        5.36
+      ],
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 107,
@@ -10400,12 +10773,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8132,
+        "confidence": 0.7939,
         "probabilities": {
-          "Normal": 0.0492,
-          "Wide": 0.078,
-          "Leg Bye": 0.0596,
-          "Boundary": 0.8132
+          "Normal": 0.0582,
+          "Wide": 0.0829,
+          "Leg Bye": 0.065,
+          "Boundary": 0.7939
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -10451,7 +10824,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 108,
@@ -10459,12 +10835,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8496,
+        "confidence": 0.8212,
         "probabilities": {
-          "Normal": 0.0377,
-          "Wide": 0.0523,
-          "Leg Bye": 0.0603,
-          "Boundary": 0.8496
+          "Normal": 0.0539,
+          "Wide": 0.0591,
+          "Leg Bye": 0.0658,
+          "Boundary": 0.8212
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -10497,7 +10873,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 109,
@@ -10505,12 +10884,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8496,
+        "confidence": 0.8212,
         "probabilities": {
-          "Normal": 0.0377,
-          "Wide": 0.0523,
-          "Leg Bye": 0.0603,
-          "Boundary": 0.8496
+          "Normal": 0.0539,
+          "Wide": 0.0591,
+          "Leg Bye": 0.0658,
+          "Boundary": 0.8212
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -10543,7 +10922,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 110,
@@ -10551,12 +10933,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8496,
+        "confidence": 0.8212,
         "probabilities": {
-          "Normal": 0.0377,
-          "Wide": 0.0523,
-          "Leg Bye": 0.0603,
-          "Boundary": 0.8496
+          "Normal": 0.0539,
+          "Wide": 0.0591,
+          "Leg Bye": 0.0658,
+          "Boundary": 0.8212
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -10589,7 +10971,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 111,
@@ -10597,12 +10982,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8496,
+        "confidence": 0.8212,
         "probabilities": {
-          "Normal": 0.0377,
-          "Wide": 0.0523,
-          "Leg Bye": 0.0603,
-          "Boundary": 0.8496
+          "Normal": 0.0539,
+          "Wide": 0.0591,
+          "Leg Bye": 0.0658,
+          "Boundary": 0.8212
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -10635,7 +11020,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": true
     },
     {
       "frame_idx": 112,
@@ -10643,12 +11031,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8737,
+        "confidence": 0.8404,
         "probabilities": {
-          "Normal": 0.03,
-          "Wide": 0.0357,
-          "Leg Bye": 0.0605,
-          "Boundary": 0.8737
+          "Normal": 0.0499,
+          "Wide": 0.0439,
+          "Leg Bye": 0.0659,
+          "Boundary": 0.8404
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -10684,7 +11072,13 @@
       "ball_pos": [
         13,
         455
-      ]
+      ],
+      "ball_pitch_meters": [
+        -4.7,
+        20.99
+      ],
+      "ball_outside_wide": true,
+      "homography_valid": true
     },
     {
       "frame_idx": 113,
@@ -10692,12 +11086,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8737,
+        "confidence": 0.8404,
         "probabilities": {
-          "Normal": 0.03,
-          "Wide": 0.0357,
-          "Leg Bye": 0.0605,
-          "Boundary": 0.8737
+          "Normal": 0.0499,
+          "Wide": 0.0439,
+          "Leg Bye": 0.0659,
+          "Boundary": 0.8404
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -10733,7 +11127,13 @@
       "ball_pos": [
         13,
         455
-      ]
+      ],
+      "ball_pitch_meters": [
+        -4.7,
+        20.99
+      ],
+      "ball_outside_wide": true,
+      "homography_valid": true
     },
     {
       "frame_idx": 114,
@@ -10741,18 +11141,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8737,
+        "confidence": 0.8404,
         "probabilities": {
-          "Normal": 0.03,
-          "Wide": 0.0357,
-          "Leg Bye": 0.0605,
-          "Boundary": 0.8737
+          "Normal": 0.0499,
+          "Wide": 0.0439,
+          "Leg Bye": 0.0659,
+          "Boundary": 0.8404
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 115,
@@ -10760,12 +11163,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8737,
+        "confidence": 0.8404,
         "probabilities": {
-          "Normal": 0.03,
-          "Wide": 0.0357,
-          "Leg Bye": 0.0605,
-          "Boundary": 0.8737
+          "Normal": 0.0499,
+          "Wide": 0.0439,
+          "Leg Bye": 0.0659,
+          "Boundary": 0.8404
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -10837,7 +11240,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 116,
@@ -10845,12 +11251,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.888,
+        "confidence": 0.8412,
         "probabilities": {
-          "Normal": 0.0267,
-          "Wide": 0.0246,
-          "Leg Bye": 0.0607,
-          "Boundary": 0.888
+          "Normal": 0.0583,
+          "Wide": 0.0348,
+          "Leg Bye": 0.0657,
+          "Boundary": 0.8412
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -10922,7 +11328,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 117,
@@ -10930,18 +11339,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.888,
+        "confidence": 0.8412,
         "probabilities": {
-          "Normal": 0.0267,
-          "Wide": 0.0246,
-          "Leg Bye": 0.0607,
-          "Boundary": 0.888
+          "Normal": 0.0583,
+          "Wide": 0.0348,
+          "Leg Bye": 0.0657,
+          "Boundary": 0.8412
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 118,
@@ -10949,12 +11361,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.888,
+        "confidence": 0.8412,
         "probabilities": {
-          "Normal": 0.0267,
-          "Wide": 0.0246,
-          "Leg Bye": 0.0607,
-          "Boundary": 0.888
+          "Normal": 0.0583,
+          "Wide": 0.0348,
+          "Leg Bye": 0.0657,
+          "Boundary": 0.8412
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -10974,7 +11386,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 119,
@@ -10982,18 +11397,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.888,
+        "confidence": 0.8412,
         "probabilities": {
-          "Normal": 0.0267,
-          "Wide": 0.0246,
-          "Leg Bye": 0.0607,
-          "Boundary": 0.888
+          "Normal": 0.0583,
+          "Wide": 0.0348,
+          "Leg Bye": 0.0657,
+          "Boundary": 0.8412
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 120,
@@ -11001,18 +11419,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8929,
+        "confidence": 0.8357,
         "probabilities": {
-          "Normal": 0.0281,
-          "Wide": 0.018,
-          "Leg Bye": 0.0611,
-          "Boundary": 0.8929
+          "Normal": 0.0678,
+          "Wide": 0.0313,
+          "Leg Bye": 0.0652,
+          "Boundary": 0.8357
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 121,
@@ -11020,18 +11441,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8929,
+        "confidence": 0.8357,
         "probabilities": {
-          "Normal": 0.0281,
-          "Wide": 0.018,
-          "Leg Bye": 0.0611,
-          "Boundary": 0.8929
+          "Normal": 0.0678,
+          "Wide": 0.0313,
+          "Leg Bye": 0.0652,
+          "Boundary": 0.8357
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 122,
@@ -11039,18 +11463,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8929,
+        "confidence": 0.8357,
         "probabilities": {
-          "Normal": 0.0281,
-          "Wide": 0.018,
-          "Leg Bye": 0.0611,
-          "Boundary": 0.8929
+          "Normal": 0.0678,
+          "Wide": 0.0313,
+          "Leg Bye": 0.0652,
+          "Boundary": 0.8357
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 123,
@@ -11058,18 +11485,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8929,
+        "confidence": 0.8357,
         "probabilities": {
-          "Normal": 0.0281,
-          "Wide": 0.018,
-          "Leg Bye": 0.0611,
-          "Boundary": 0.8929
+          "Normal": 0.0678,
+          "Wide": 0.0313,
+          "Leg Bye": 0.0652,
+          "Boundary": 0.8357
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 124,
@@ -11077,12 +11507,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8523,
+        "confidence": 0.8185,
         "probabilities": {
-          "Normal": 0.0687,
-          "Wide": 0.0174,
-          "Leg Bye": 0.0616,
-          "Boundary": 0.8523
+          "Normal": 0.0852,
+          "Wide": 0.032,
+          "Leg Bye": 0.0644,
+          "Boundary": 0.8185
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11102,7 +11532,10 @@
           "reid_relinked": false
         }
       ],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 125,
@@ -11110,18 +11543,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8523,
+        "confidence": 0.8185,
         "probabilities": {
-          "Normal": 0.0687,
-          "Wide": 0.0174,
-          "Leg Bye": 0.0616,
-          "Boundary": 0.8523
+          "Normal": 0.0852,
+          "Wide": 0.032,
+          "Leg Bye": 0.0644,
+          "Boundary": 0.8185
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 126,
@@ -11129,18 +11565,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8523,
+        "confidence": 0.8185,
         "probabilities": {
-          "Normal": 0.0687,
-          "Wide": 0.0174,
-          "Leg Bye": 0.0616,
-          "Boundary": 0.8523
+          "Normal": 0.0852,
+          "Wide": 0.032,
+          "Leg Bye": 0.0644,
+          "Boundary": 0.8185
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 127,
@@ -11148,18 +11587,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8523,
+        "confidence": 0.8185,
         "probabilities": {
-          "Normal": 0.0687,
-          "Wide": 0.0174,
-          "Leg Bye": 0.0616,
-          "Boundary": 0.8523
+          "Normal": 0.0852,
+          "Wide": 0.032,
+          "Leg Bye": 0.0644,
+          "Boundary": 0.8185
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 128,
@@ -11167,18 +11609,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.7944,
+        "confidence": 0.7537,
         "probabilities": {
-          "Normal": 0.1128,
-          "Wide": 0.0313,
-          "Leg Bye": 0.0615,
-          "Boundary": 0.7944
+          "Normal": 0.1335,
+          "Wide": 0.0491,
+          "Leg Bye": 0.0636,
+          "Boundary": 0.7537
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 129,
@@ -11186,18 +11631,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.7944,
+        "confidence": 0.7537,
         "probabilities": {
-          "Normal": 0.1128,
-          "Wide": 0.0313,
-          "Leg Bye": 0.0615,
-          "Boundary": 0.7944
+          "Normal": 0.1335,
+          "Wide": 0.0491,
+          "Leg Bye": 0.0636,
+          "Boundary": 0.7537
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 130,
@@ -11205,18 +11653,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.7944,
+        "confidence": 0.7537,
         "probabilities": {
-          "Normal": 0.1128,
-          "Wide": 0.0313,
-          "Leg Bye": 0.0615,
-          "Boundary": 0.7944
+          "Normal": 0.1335,
+          "Wide": 0.0491,
+          "Leg Bye": 0.0636,
+          "Boundary": 0.7537
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 131,
@@ -11224,12 +11675,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.7944,
+        "confidence": 0.7537,
         "probabilities": {
-          "Normal": 0.1128,
-          "Wide": 0.0313,
-          "Leg Bye": 0.0615,
-          "Boundary": 0.7944
+          "Normal": 0.1335,
+          "Wide": 0.0491,
+          "Leg Bye": 0.0636,
+          "Boundary": 0.7537
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11238,7 +11689,10 @@
       "ball_pos": [
         931,
         383
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 132,
@@ -11246,12 +11700,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8081,
+        "confidence": 0.7296,
         "probabilities": {
-          "Normal": 0.0998,
-          "Wide": 0.0314,
-          "Leg Bye": 0.0607,
-          "Boundary": 0.8081
+          "Normal": 0.1533,
+          "Wide": 0.054,
+          "Leg Bye": 0.0631,
+          "Boundary": 0.7296
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11260,7 +11714,10 @@
       "ball_pos": [
         917,
         403
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 133,
@@ -11268,12 +11725,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8081,
+        "confidence": 0.7296,
         "probabilities": {
-          "Normal": 0.0998,
-          "Wide": 0.0314,
-          "Leg Bye": 0.0607,
-          "Boundary": 0.8081
+          "Normal": 0.1533,
+          "Wide": 0.054,
+          "Leg Bye": 0.0631,
+          "Boundary": 0.7296
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11282,7 +11739,10 @@
       "ball_pos": [
         904,
         421
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 134,
@@ -11290,12 +11750,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8081,
+        "confidence": 0.7296,
         "probabilities": {
-          "Normal": 0.0998,
-          "Wide": 0.0314,
-          "Leg Bye": 0.0607,
-          "Boundary": 0.8081
+          "Normal": 0.1533,
+          "Wide": 0.054,
+          "Leg Bye": 0.0631,
+          "Boundary": 0.7296
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11304,7 +11764,10 @@
       "ball_pos": [
         894,
         439
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 135,
@@ -11312,12 +11775,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8081,
+        "confidence": 0.7296,
         "probabilities": {
-          "Normal": 0.0998,
-          "Wide": 0.0314,
-          "Leg Bye": 0.0607,
-          "Boundary": 0.8081
+          "Normal": 0.1533,
+          "Wide": 0.054,
+          "Leg Bye": 0.0631,
+          "Boundary": 0.7296
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11326,7 +11789,10 @@
       "ball_pos": [
         888,
         457
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 136,
@@ -11334,12 +11800,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8256,
+        "confidence": 0.7265,
         "probabilities": {
-          "Normal": 0.0889,
-          "Wide": 0.0259,
-          "Leg Bye": 0.0596,
-          "Boundary": 0.8256
+          "Normal": 0.162,
+          "Wide": 0.0491,
+          "Leg Bye": 0.0624,
+          "Boundary": 0.7265
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11348,7 +11814,10 @@
       "ball_pos": [
         888,
         457
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 137,
@@ -11356,12 +11825,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8256,
+        "confidence": 0.7265,
         "probabilities": {
-          "Normal": 0.0889,
-          "Wide": 0.0259,
-          "Leg Bye": 0.0596,
-          "Boundary": 0.8256
+          "Normal": 0.162,
+          "Wide": 0.0491,
+          "Leg Bye": 0.0624,
+          "Boundary": 0.7265
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11370,7 +11839,10 @@
       "ball_pos": [
         888,
         457
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 138,
@@ -11378,12 +11850,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8256,
+        "confidence": 0.7265,
         "probabilities": {
-          "Normal": 0.0889,
-          "Wide": 0.0259,
-          "Leg Bye": 0.0596,
-          "Boundary": 0.8256
+          "Normal": 0.162,
+          "Wide": 0.0491,
+          "Leg Bye": 0.0624,
+          "Boundary": 0.7265
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11392,7 +11864,10 @@
       "ball_pos": [
         888,
         457
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 139,
@@ -11400,12 +11875,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8256,
+        "confidence": 0.7265,
         "probabilities": {
-          "Normal": 0.0889,
-          "Wide": 0.0259,
-          "Leg Bye": 0.0596,
-          "Boundary": 0.8256
+          "Normal": 0.162,
+          "Wide": 0.0491,
+          "Leg Bye": 0.0624,
+          "Boundary": 0.7265
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11414,7 +11889,10 @@
       "ball_pos": [
         888,
         457
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 140,
@@ -11422,18 +11900,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8346,
+        "confidence": 0.7348,
         "probabilities": {
-          "Normal": 0.0825,
-          "Wide": 0.0242,
-          "Leg Bye": 0.0587,
-          "Boundary": 0.8346
+          "Normal": 0.1559,
+          "Wide": 0.0471,
+          "Leg Bye": 0.0622,
+          "Boundary": 0.7348
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 141,
@@ -11441,12 +11922,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8346,
+        "confidence": 0.7348,
         "probabilities": {
-          "Normal": 0.0825,
-          "Wide": 0.0242,
-          "Leg Bye": 0.0587,
-          "Boundary": 0.8346
+          "Normal": 0.1559,
+          "Wide": 0.0471,
+          "Leg Bye": 0.0622,
+          "Boundary": 0.7348
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11455,7 +11936,10 @@
       "ball_pos": [
         22,
         268
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 142,
@@ -11463,12 +11947,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8346,
+        "confidence": 0.7348,
         "probabilities": {
-          "Normal": 0.0825,
-          "Wide": 0.0242,
-          "Leg Bye": 0.0587,
-          "Boundary": 0.8346
+          "Normal": 0.1559,
+          "Wide": 0.0471,
+          "Leg Bye": 0.0622,
+          "Boundary": 0.7348
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11477,7 +11961,10 @@
       "ball_pos": [
         22,
         268
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 143,
@@ -11485,12 +11972,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8346,
+        "confidence": 0.7348,
         "probabilities": {
-          "Normal": 0.0825,
-          "Wide": 0.0242,
-          "Leg Bye": 0.0587,
-          "Boundary": 0.8346
+          "Normal": 0.1559,
+          "Wide": 0.0471,
+          "Leg Bye": 0.0622,
+          "Boundary": 0.7348
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11499,7 +11986,10 @@
       "ball_pos": [
         22,
         295
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 144,
@@ -11507,12 +11997,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.831,
+        "confidence": 0.7326,
         "probabilities": {
-          "Normal": 0.0834,
-          "Wide": 0.0273,
-          "Leg Bye": 0.0583,
-          "Boundary": 0.831
+          "Normal": 0.1535,
+          "Wide": 0.0515,
+          "Leg Bye": 0.0624,
+          "Boundary": 0.7326
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11521,7 +12011,10 @@
       "ball_pos": [
         22,
         295
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 145,
@@ -11529,12 +12022,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.831,
+        "confidence": 0.7326,
         "probabilities": {
-          "Normal": 0.0834,
-          "Wide": 0.0273,
-          "Leg Bye": 0.0583,
-          "Boundary": 0.831
+          "Normal": 0.1535,
+          "Wide": 0.0515,
+          "Leg Bye": 0.0624,
+          "Boundary": 0.7326
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11543,7 +12036,10 @@
       "ball_pos": [
         22,
         295
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 146,
@@ -11551,12 +12047,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.831,
+        "confidence": 0.7326,
         "probabilities": {
-          "Normal": 0.0834,
-          "Wide": 0.0273,
-          "Leg Bye": 0.0583,
-          "Boundary": 0.831
+          "Normal": 0.1535,
+          "Wide": 0.0515,
+          "Leg Bye": 0.0624,
+          "Boundary": 0.7326
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11565,7 +12061,10 @@
       "ball_pos": [
         22,
         295
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 147,
@@ -11573,12 +12072,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.831,
+        "confidence": 0.7326,
         "probabilities": {
-          "Normal": 0.0834,
-          "Wide": 0.0273,
-          "Leg Bye": 0.0583,
-          "Boundary": 0.831
+          "Normal": 0.1535,
+          "Wide": 0.0515,
+          "Leg Bye": 0.0624,
+          "Boundary": 0.7326
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11587,7 +12086,10 @@
       "ball_pos": [
         22,
         295
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 148,
@@ -11595,18 +12097,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8457,
+        "confidence": 0.7574,
         "probabilities": {
-          "Normal": 0.0736,
-          "Wide": 0.023,
-          "Leg Bye": 0.0577,
-          "Boundary": 0.8457
+          "Normal": 0.1355,
+          "Wide": 0.045,
+          "Leg Bye": 0.0621,
+          "Boundary": 0.7574
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 149,
@@ -11614,18 +12119,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8457,
+        "confidence": 0.7574,
         "probabilities": {
-          "Normal": 0.0736,
-          "Wide": 0.023,
-          "Leg Bye": 0.0577,
-          "Boundary": 0.8457
+          "Normal": 0.1355,
+          "Wide": 0.045,
+          "Leg Bye": 0.0621,
+          "Boundary": 0.7574
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 150,
@@ -11633,18 +12141,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8457,
+        "confidence": 0.7574,
         "probabilities": {
-          "Normal": 0.0736,
-          "Wide": 0.023,
-          "Leg Bye": 0.0577,
-          "Boundary": 0.8457
+          "Normal": 0.1355,
+          "Wide": 0.045,
+          "Leg Bye": 0.0621,
+          "Boundary": 0.7574
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 151,
@@ -11652,18 +12163,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8457,
+        "confidence": 0.7574,
         "probabilities": {
-          "Normal": 0.0736,
-          "Wide": 0.023,
-          "Leg Bye": 0.0577,
-          "Boundary": 0.8457
+          "Normal": 0.1355,
+          "Wide": 0.045,
+          "Leg Bye": 0.0621,
+          "Boundary": 0.7574
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 152,
@@ -11671,18 +12185,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8599,
+        "confidence": 0.7898,
         "probabilities": {
-          "Normal": 0.0621,
-          "Wide": 0.0203,
-          "Leg Bye": 0.0576,
-          "Boundary": 0.8599
+          "Normal": 0.1096,
+          "Wide": 0.0387,
+          "Leg Bye": 0.062,
+          "Boundary": 0.7898
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 153,
@@ -11690,12 +12207,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8599,
+        "confidence": 0.7898,
         "probabilities": {
-          "Normal": 0.0621,
-          "Wide": 0.0203,
-          "Leg Bye": 0.0576,
-          "Boundary": 0.8599
+          "Normal": 0.1096,
+          "Wide": 0.0387,
+          "Leg Bye": 0.062,
+          "Boundary": 0.7898
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11704,7 +12221,10 @@
       "ball_pos": [
         24,
         445
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 154,
@@ -11712,12 +12232,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8599,
+        "confidence": 0.7898,
         "probabilities": {
-          "Normal": 0.0621,
-          "Wide": 0.0203,
-          "Leg Bye": 0.0576,
-          "Boundary": 0.8599
+          "Normal": 0.1096,
+          "Wide": 0.0387,
+          "Leg Bye": 0.062,
+          "Boundary": 0.7898
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11726,7 +12246,10 @@
       "ball_pos": [
         24,
         445
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 155,
@@ -11734,12 +12257,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8599,
+        "confidence": 0.7898,
         "probabilities": {
-          "Normal": 0.0621,
-          "Wide": 0.0203,
-          "Leg Bye": 0.0576,
-          "Boundary": 0.8599
+          "Normal": 0.1096,
+          "Wide": 0.0387,
+          "Leg Bye": 0.062,
+          "Boundary": 0.7898
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11748,7 +12271,10 @@
       "ball_pos": [
         24,
         445
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 156,
@@ -11756,12 +12282,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8699,
+        "confidence": 0.8138,
         "probabilities": {
-          "Normal": 0.0558,
-          "Wide": 0.0167,
-          "Leg Bye": 0.0576,
-          "Boundary": 0.8699
+          "Normal": 0.093,
+          "Wide": 0.0315,
+          "Leg Bye": 0.0617,
+          "Boundary": 0.8138
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11770,7 +12296,10 @@
       "ball_pos": [
         24,
         445
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 157,
@@ -11778,12 +12307,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8699,
+        "confidence": 0.8138,
         "probabilities": {
-          "Normal": 0.0558,
-          "Wide": 0.0167,
-          "Leg Bye": 0.0576,
-          "Boundary": 0.8699
+          "Normal": 0.093,
+          "Wide": 0.0315,
+          "Leg Bye": 0.0617,
+          "Boundary": 0.8138
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -11792,7 +12321,10 @@
       "ball_pos": [
         24,
         445
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 158,
@@ -11800,18 +12332,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8699,
+        "confidence": 0.8138,
         "probabilities": {
-          "Normal": 0.0558,
-          "Wide": 0.0167,
-          "Leg Bye": 0.0576,
-          "Boundary": 0.8699
+          "Normal": 0.093,
+          "Wide": 0.0315,
+          "Leg Bye": 0.0617,
+          "Boundary": 0.8138
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 159,
@@ -11819,18 +12354,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8699,
+        "confidence": 0.8138,
         "probabilities": {
-          "Normal": 0.0558,
-          "Wide": 0.0167,
-          "Leg Bye": 0.0576,
-          "Boundary": 0.8699
+          "Normal": 0.093,
+          "Wide": 0.0315,
+          "Leg Bye": 0.0617,
+          "Boundary": 0.8138
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 160,
@@ -11838,18 +12376,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8812,
+        "confidence": 0.838,
         "probabilities": {
-          "Normal": 0.047,
-          "Wide": 0.0145,
-          "Leg Bye": 0.0572,
-          "Boundary": 0.8812
+          "Normal": 0.0749,
+          "Wide": 0.0261,
+          "Leg Bye": 0.061,
+          "Boundary": 0.838
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 161,
@@ -11857,18 +12398,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8812,
+        "confidence": 0.838,
         "probabilities": {
-          "Normal": 0.047,
-          "Wide": 0.0145,
-          "Leg Bye": 0.0572,
-          "Boundary": 0.8812
+          "Normal": 0.0749,
+          "Wide": 0.0261,
+          "Leg Bye": 0.061,
+          "Boundary": 0.838
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 162,
@@ -11876,18 +12420,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8812,
+        "confidence": 0.838,
         "probabilities": {
-          "Normal": 0.047,
-          "Wide": 0.0145,
-          "Leg Bye": 0.0572,
-          "Boundary": 0.8812
+          "Normal": 0.0749,
+          "Wide": 0.0261,
+          "Leg Bye": 0.061,
+          "Boundary": 0.838
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 163,
@@ -11895,18 +12442,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8812,
+        "confidence": 0.838,
         "probabilities": {
-          "Normal": 0.047,
-          "Wide": 0.0145,
-          "Leg Bye": 0.0572,
-          "Boundary": 0.8812
+          "Normal": 0.0749,
+          "Wide": 0.0261,
+          "Leg Bye": 0.061,
+          "Boundary": 0.838
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 164,
@@ -11914,18 +12464,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8901,
+        "confidence": 0.856,
         "probabilities": {
-          "Normal": 0.0401,
-          "Wide": 0.0128,
-          "Leg Bye": 0.057,
-          "Boundary": 0.8901
+          "Normal": 0.0611,
+          "Wide": 0.0221,
+          "Leg Bye": 0.0609,
+          "Boundary": 0.856
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 165,
@@ -11933,18 +12486,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8901,
+        "confidence": 0.856,
         "probabilities": {
-          "Normal": 0.0401,
-          "Wide": 0.0128,
-          "Leg Bye": 0.057,
-          "Boundary": 0.8901
+          "Normal": 0.0611,
+          "Wide": 0.0221,
+          "Leg Bye": 0.0609,
+          "Boundary": 0.856
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 166,
@@ -11952,18 +12508,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8901,
+        "confidence": 0.856,
         "probabilities": {
-          "Normal": 0.0401,
-          "Wide": 0.0128,
-          "Leg Bye": 0.057,
-          "Boundary": 0.8901
+          "Normal": 0.0611,
+          "Wide": 0.0221,
+          "Leg Bye": 0.0609,
+          "Boundary": 0.856
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 167,
@@ -11971,18 +12530,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8901,
+        "confidence": 0.856,
         "probabilities": {
-          "Normal": 0.0401,
-          "Wide": 0.0128,
-          "Leg Bye": 0.057,
-          "Boundary": 0.8901
+          "Normal": 0.0611,
+          "Wide": 0.0221,
+          "Leg Bye": 0.0609,
+          "Boundary": 0.856
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 168,
@@ -11990,18 +12552,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8977,
+        "confidence": 0.8693,
         "probabilities": {
-          "Normal": 0.0348,
-          "Wide": 0.0106,
-          "Leg Bye": 0.0569,
-          "Boundary": 0.8977
+          "Normal": 0.0511,
+          "Wide": 0.018,
+          "Leg Bye": 0.0616,
+          "Boundary": 0.8693
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 169,
@@ -12009,18 +12574,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8977,
+        "confidence": 0.8693,
         "probabilities": {
-          "Normal": 0.0348,
-          "Wide": 0.0106,
-          "Leg Bye": 0.0569,
-          "Boundary": 0.8977
+          "Normal": 0.0511,
+          "Wide": 0.018,
+          "Leg Bye": 0.0616,
+          "Boundary": 0.8693
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 170,
@@ -12028,12 +12596,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8977,
+        "confidence": 0.8693,
         "probabilities": {
-          "Normal": 0.0348,
-          "Wide": 0.0106,
-          "Leg Bye": 0.0569,
-          "Boundary": 0.8977
+          "Normal": 0.0511,
+          "Wide": 0.018,
+          "Leg Bye": 0.0616,
+          "Boundary": 0.8693
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12042,7 +12610,10 @@
       "ball_pos": [
         942,
         152
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 171,
@@ -12050,12 +12621,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.8977,
+        "confidence": 0.8693,
         "probabilities": {
-          "Normal": 0.0348,
-          "Wide": 0.0106,
-          "Leg Bye": 0.0569,
-          "Boundary": 0.8977
+          "Normal": 0.0511,
+          "Wide": 0.018,
+          "Leg Bye": 0.0616,
+          "Boundary": 0.8693
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12064,7 +12635,10 @@
       "ball_pos": [
         923,
         136
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 172,
@@ -12072,12 +12646,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9007,
+        "confidence": 0.877,
         "probabilities": {
-          "Normal": 0.0339,
-          "Wide": 0.0087,
-          "Leg Bye": 0.0568,
-          "Boundary": 0.9007
+          "Normal": 0.0474,
+          "Wide": 0.0144,
+          "Leg Bye": 0.0612,
+          "Boundary": 0.877
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12086,7 +12660,10 @@
       "ball_pos": [
         903,
         118
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 173,
@@ -12094,12 +12671,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9007,
+        "confidence": 0.877,
         "probabilities": {
-          "Normal": 0.0339,
-          "Wide": 0.0087,
-          "Leg Bye": 0.0568,
-          "Boundary": 0.9007
+          "Normal": 0.0474,
+          "Wide": 0.0144,
+          "Leg Bye": 0.0612,
+          "Boundary": 0.877
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12108,7 +12685,10 @@
       "ball_pos": [
         883,
         99
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 174,
@@ -12116,12 +12696,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9007,
+        "confidence": 0.877,
         "probabilities": {
-          "Normal": 0.0339,
-          "Wide": 0.0087,
-          "Leg Bye": 0.0568,
-          "Boundary": 0.9007
+          "Normal": 0.0474,
+          "Wide": 0.0144,
+          "Leg Bye": 0.0612,
+          "Boundary": 0.877
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12130,7 +12710,10 @@
       "ball_pos": [
         863,
         79
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 175,
@@ -12138,12 +12721,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9007,
+        "confidence": 0.877,
         "probabilities": {
-          "Normal": 0.0339,
-          "Wide": 0.0087,
-          "Leg Bye": 0.0568,
-          "Boundary": 0.9007
+          "Normal": 0.0474,
+          "Wide": 0.0144,
+          "Leg Bye": 0.0612,
+          "Boundary": 0.877
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12152,7 +12735,10 @@
       "ball_pos": [
         863,
         79
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 176,
@@ -12160,12 +12746,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9004,
+        "confidence": 0.8789,
         "probabilities": {
-          "Normal": 0.0354,
-          "Wide": 0.0074,
-          "Leg Bye": 0.0567,
-          "Boundary": 0.9004
+          "Normal": 0.0478,
+          "Wide": 0.0121,
+          "Leg Bye": 0.0612,
+          "Boundary": 0.8789
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12174,7 +12760,10 @@
       "ball_pos": [
         863,
         79
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 177,
@@ -12182,12 +12771,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9004,
+        "confidence": 0.8789,
         "probabilities": {
-          "Normal": 0.0354,
-          "Wide": 0.0074,
-          "Leg Bye": 0.0567,
-          "Boundary": 0.9004
+          "Normal": 0.0478,
+          "Wide": 0.0121,
+          "Leg Bye": 0.0612,
+          "Boundary": 0.8789
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12196,7 +12785,10 @@
       "ball_pos": [
         863,
         79
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 178,
@@ -12204,12 +12796,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9004,
+        "confidence": 0.8789,
         "probabilities": {
-          "Normal": 0.0354,
-          "Wide": 0.0074,
-          "Leg Bye": 0.0567,
-          "Boundary": 0.9004
+          "Normal": 0.0478,
+          "Wide": 0.0121,
+          "Leg Bye": 0.0612,
+          "Boundary": 0.8789
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12218,7 +12810,10 @@
       "ball_pos": [
         863,
         79
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 179,
@@ -12226,18 +12821,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9004,
+        "confidence": 0.8789,
         "probabilities": {
-          "Normal": 0.0354,
-          "Wide": 0.0074,
-          "Leg Bye": 0.0567,
-          "Boundary": 0.9004
+          "Normal": 0.0478,
+          "Wide": 0.0121,
+          "Leg Bye": 0.0612,
+          "Boundary": 0.8789
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 180,
@@ -12245,12 +12843,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9056,
+        "confidence": 0.888,
         "probabilities": {
-          "Normal": 0.0314,
-          "Wide": 0.0064,
-          "Leg Bye": 0.0566,
-          "Boundary": 0.9056
+          "Normal": 0.0411,
+          "Wide": 0.01,
+          "Leg Bye": 0.0608,
+          "Boundary": 0.888
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12259,7 +12857,10 @@
       "ball_pos": [
         671,
         299
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 181,
@@ -12267,12 +12868,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9056,
+        "confidence": 0.888,
         "probabilities": {
-          "Normal": 0.0314,
-          "Wide": 0.0064,
-          "Leg Bye": 0.0566,
-          "Boundary": 0.9056
+          "Normal": 0.0411,
+          "Wide": 0.01,
+          "Leg Bye": 0.0608,
+          "Boundary": 0.888
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12281,7 +12882,10 @@
       "ball_pos": [
         646,
         271
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 182,
@@ -12289,12 +12893,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9056,
+        "confidence": 0.888,
         "probabilities": {
-          "Normal": 0.0314,
-          "Wide": 0.0064,
-          "Leg Bye": 0.0566,
-          "Boundary": 0.9056
+          "Normal": 0.0411,
+          "Wide": 0.01,
+          "Leg Bye": 0.0608,
+          "Boundary": 0.888
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12303,7 +12907,10 @@
       "ball_pos": [
         622,
         243
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 183,
@@ -12311,12 +12918,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9056,
+        "confidence": 0.888,
         "probabilities": {
-          "Normal": 0.0314,
-          "Wide": 0.0064,
-          "Leg Bye": 0.0566,
-          "Boundary": 0.9056
+          "Normal": 0.0411,
+          "Wide": 0.01,
+          "Leg Bye": 0.0608,
+          "Boundary": 0.888
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12325,7 +12932,10 @@
       "ball_pos": [
         598,
         215
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 184,
@@ -12333,12 +12943,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9102,
+        "confidence": 0.8954,
         "probabilities": {
-          "Normal": 0.0279,
-          "Wide": 0.0054,
-          "Leg Bye": 0.0565,
-          "Boundary": 0.9102
+          "Normal": 0.0356,
+          "Wide": 0.0083,
+          "Leg Bye": 0.0607,
+          "Boundary": 0.8954
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12347,7 +12957,10 @@
       "ball_pos": [
         576,
         188
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 185,
@@ -12355,12 +12968,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9102,
+        "confidence": 0.8954,
         "probabilities": {
-          "Normal": 0.0279,
-          "Wide": 0.0054,
-          "Leg Bye": 0.0565,
-          "Boundary": 0.9102
+          "Normal": 0.0356,
+          "Wide": 0.0083,
+          "Leg Bye": 0.0607,
+          "Boundary": 0.8954
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12369,7 +12982,10 @@
       "ball_pos": [
         556,
         161
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 186,
@@ -12377,12 +12993,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9102,
+        "confidence": 0.8954,
         "probabilities": {
-          "Normal": 0.0279,
-          "Wide": 0.0054,
-          "Leg Bye": 0.0565,
-          "Boundary": 0.9102
+          "Normal": 0.0356,
+          "Wide": 0.0083,
+          "Leg Bye": 0.0607,
+          "Boundary": 0.8954
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12391,7 +13007,10 @@
       "ball_pos": [
         530,
         138
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 187,
@@ -12399,12 +13018,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9102,
+        "confidence": 0.8954,
         "probabilities": {
-          "Normal": 0.0279,
-          "Wide": 0.0054,
-          "Leg Bye": 0.0565,
-          "Boundary": 0.9102
+          "Normal": 0.0356,
+          "Wide": 0.0083,
+          "Leg Bye": 0.0607,
+          "Boundary": 0.8954
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12413,7 +13032,10 @@
       "ball_pos": [
         521,
         111
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 188,
@@ -12421,12 +13043,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9137,
+        "confidence": 0.9006,
         "probabilities": {
-          "Normal": 0.0238,
-          "Wide": 0.0051,
-          "Leg Bye": 0.0574,
-          "Boundary": 0.9137
+          "Normal": 0.0296,
+          "Wide": 0.0075,
+          "Leg Bye": 0.0622,
+          "Boundary": 0.9006
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12435,7 +13057,10 @@
       "ball_pos": [
         505,
         87
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 189,
@@ -12443,12 +13068,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9137,
+        "confidence": 0.9006,
         "probabilities": {
-          "Normal": 0.0238,
-          "Wide": 0.0051,
-          "Leg Bye": 0.0574,
-          "Boundary": 0.9137
+          "Normal": 0.0296,
+          "Wide": 0.0075,
+          "Leg Bye": 0.0622,
+          "Boundary": 0.9006
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12457,7 +13082,10 @@
       "ball_pos": [
         505,
         87
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 190,
@@ -12465,12 +13093,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9137,
+        "confidence": 0.9006,
         "probabilities": {
-          "Normal": 0.0238,
-          "Wide": 0.0051,
-          "Leg Bye": 0.0574,
-          "Boundary": 0.9137
+          "Normal": 0.0296,
+          "Wide": 0.0075,
+          "Leg Bye": 0.0622,
+          "Boundary": 0.9006
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12479,7 +13107,10 @@
       "ball_pos": [
         505,
         87
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 191,
@@ -12487,12 +13118,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9137,
+        "confidence": 0.9006,
         "probabilities": {
-          "Normal": 0.0238,
-          "Wide": 0.0051,
-          "Leg Bye": 0.0574,
-          "Boundary": 0.9137
+          "Normal": 0.0296,
+          "Wide": 0.0075,
+          "Leg Bye": 0.0622,
+          "Boundary": 0.9006
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12501,7 +13132,10 @@
       "ball_pos": [
         505,
         87
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 192,
@@ -12509,12 +13143,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9186,
+        "confidence": 0.9079,
         "probabilities": {
-          "Normal": 0.0199,
-          "Wide": 0.0044,
-          "Leg Bye": 0.0571,
-          "Boundary": 0.9186
+          "Normal": 0.0239,
+          "Wide": 0.0064,
+          "Leg Bye": 0.0619,
+          "Boundary": 0.9079
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12523,7 +13157,10 @@
       "ball_pos": [
         505,
         87
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 193,
@@ -12531,18 +13168,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9186,
+        "confidence": 0.9079,
         "probabilities": {
-          "Normal": 0.0199,
-          "Wide": 0.0044,
-          "Leg Bye": 0.0571,
-          "Boundary": 0.9186
+          "Normal": 0.0239,
+          "Wide": 0.0064,
+          "Leg Bye": 0.0619,
+          "Boundary": 0.9079
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 194,
@@ -12550,18 +13190,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9186,
+        "confidence": 0.9079,
         "probabilities": {
-          "Normal": 0.0199,
-          "Wide": 0.0044,
-          "Leg Bye": 0.0571,
-          "Boundary": 0.9186
+          "Normal": 0.0239,
+          "Wide": 0.0064,
+          "Leg Bye": 0.0619,
+          "Boundary": 0.9079
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 195,
@@ -12569,18 +13212,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9186,
+        "confidence": 0.9079,
         "probabilities": {
-          "Normal": 0.0199,
-          "Wide": 0.0044,
-          "Leg Bye": 0.0571,
-          "Boundary": 0.9186
+          "Normal": 0.0239,
+          "Wide": 0.0064,
+          "Leg Bye": 0.0619,
+          "Boundary": 0.9079
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 196,
@@ -12588,18 +13234,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9216,
+        "confidence": 0.9127,
         "probabilities": {
-          "Normal": 0.0173,
-          "Wide": 0.0041,
-          "Leg Bye": 0.057,
-          "Boundary": 0.9216
+          "Normal": 0.0202,
+          "Wide": 0.006,
+          "Leg Bye": 0.0612,
+          "Boundary": 0.9127
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 197,
@@ -12607,18 +13256,21 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9216,
+        "confidence": 0.9127,
         "probabilities": {
-          "Normal": 0.0173,
-          "Wide": 0.0041,
-          "Leg Bye": 0.057,
-          "Boundary": 0.9216
+          "Normal": 0.0202,
+          "Wide": 0.006,
+          "Leg Bye": 0.0612,
+          "Boundary": 0.9127
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [],
-      "ball_pos": null
+      "ball_pos": null,
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 198,
@@ -12626,12 +13278,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9216,
+        "confidence": 0.9127,
         "probabilities": {
-          "Normal": 0.0173,
-          "Wide": 0.0041,
-          "Leg Bye": 0.057,
-          "Boundary": 0.9216
+          "Normal": 0.0202,
+          "Wide": 0.006,
+          "Leg Bye": 0.0612,
+          "Boundary": 0.9127
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12640,7 +13292,10 @@
       "ball_pos": [
         429,
         447
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 199,
@@ -12648,12 +13303,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9216,
+        "confidence": 0.9127,
         "probabilities": {
-          "Normal": 0.0173,
-          "Wide": 0.0041,
-          "Leg Bye": 0.057,
-          "Boundary": 0.9216
+          "Normal": 0.0202,
+          "Wide": 0.006,
+          "Leg Bye": 0.0612,
+          "Boundary": 0.9127
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12662,7 +13317,10 @@
       "ball_pos": [
         416,
         416
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 200,
@@ -12670,12 +13328,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9236,
+        "confidence": 0.9158,
         "probabilities": {
-          "Normal": 0.0155,
-          "Wide": 0.0039,
-          "Leg Bye": 0.0569,
-          "Boundary": 0.9236
+          "Normal": 0.0176,
+          "Wide": 0.0057,
+          "Leg Bye": 0.0609,
+          "Boundary": 0.9158
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12684,7 +13342,10 @@
       "ball_pos": [
         403,
         384
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 201,
@@ -12692,12 +13353,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9236,
+        "confidence": 0.9158,
         "probabilities": {
-          "Normal": 0.0155,
-          "Wide": 0.0039,
-          "Leg Bye": 0.0569,
-          "Boundary": 0.9236
+          "Normal": 0.0176,
+          "Wide": 0.0057,
+          "Leg Bye": 0.0609,
+          "Boundary": 0.9158
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12706,7 +13367,10 @@
       "ball_pos": [
         391,
         352
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 202,
@@ -12714,12 +13378,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9236,
+        "confidence": 0.9158,
         "probabilities": {
-          "Normal": 0.0155,
-          "Wide": 0.0039,
-          "Leg Bye": 0.0569,
-          "Boundary": 0.9236
+          "Normal": 0.0176,
+          "Wide": 0.0057,
+          "Leg Bye": 0.0609,
+          "Boundary": 0.9158
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12728,7 +13392,10 @@
       "ball_pos": [
         380,
         321
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 203,
@@ -12736,12 +13403,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9236,
+        "confidence": 0.9158,
         "probabilities": {
-          "Normal": 0.0155,
-          "Wide": 0.0039,
-          "Leg Bye": 0.0569,
-          "Boundary": 0.9236
+          "Normal": 0.0176,
+          "Wide": 0.0057,
+          "Leg Bye": 0.0609,
+          "Boundary": 0.9158
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12750,7 +13417,10 @@
       "ball_pos": [
         368,
         290
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 204,
@@ -12758,12 +13428,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9254,
+        "confidence": 0.9185,
         "probabilities": {
-          "Normal": 0.0144,
-          "Wide": 0.0036,
-          "Leg Bye": 0.0567,
-          "Boundary": 0.9254
+          "Normal": 0.0159,
+          "Wide": 0.0051,
+          "Leg Bye": 0.0605,
+          "Boundary": 0.9185
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12772,7 +13442,10 @@
       "ball_pos": [
         357,
         260
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 205,
@@ -12780,12 +13453,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9254,
+        "confidence": 0.9185,
         "probabilities": {
-          "Normal": 0.0144,
-          "Wide": 0.0036,
-          "Leg Bye": 0.0567,
-          "Boundary": 0.9254
+          "Normal": 0.0159,
+          "Wide": 0.0051,
+          "Leg Bye": 0.0605,
+          "Boundary": 0.9185
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12794,7 +13467,10 @@
       "ball_pos": [
         347,
         230
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 206,
@@ -12802,12 +13478,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9254,
+        "confidence": 0.9185,
         "probabilities": {
-          "Normal": 0.0144,
-          "Wide": 0.0036,
-          "Leg Bye": 0.0567,
-          "Boundary": 0.9254
+          "Normal": 0.0159,
+          "Wide": 0.0051,
+          "Leg Bye": 0.0605,
+          "Boundary": 0.9185
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12816,7 +13492,10 @@
       "ball_pos": [
         336,
         201
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 207,
@@ -12824,12 +13503,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9254,
+        "confidence": 0.9185,
         "probabilities": {
-          "Normal": 0.0144,
-          "Wide": 0.0036,
-          "Leg Bye": 0.0567,
-          "Boundary": 0.9254
+          "Normal": 0.0159,
+          "Wide": 0.0051,
+          "Leg Bye": 0.0605,
+          "Boundary": 0.9185
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12838,7 +13517,10 @@
       "ball_pos": [
         325,
         172
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 208,
@@ -12846,12 +13528,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.926,
+        "confidence": 0.9199,
         "probabilities": {
-          "Normal": 0.014,
-          "Wide": 0.0034,
-          "Leg Bye": 0.0566,
-          "Boundary": 0.926
+          "Normal": 0.0153,
+          "Wide": 0.0048,
+          "Leg Bye": 0.0601,
+          "Boundary": 0.9199
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12860,7 +13542,10 @@
       "ball_pos": [
         315,
         143
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 209,
@@ -12868,12 +13553,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.926,
+        "confidence": 0.9199,
         "probabilities": {
-          "Normal": 0.014,
-          "Wide": 0.0034,
-          "Leg Bye": 0.0566,
-          "Boundary": 0.926
+          "Normal": 0.0153,
+          "Wide": 0.0048,
+          "Leg Bye": 0.0601,
+          "Boundary": 0.9199
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12882,7 +13567,10 @@
       "ball_pos": [
         304,
         113
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 210,
@@ -12890,12 +13578,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.926,
+        "confidence": 0.9199,
         "probabilities": {
-          "Normal": 0.014,
-          "Wide": 0.0034,
-          "Leg Bye": 0.0566,
-          "Boundary": 0.926
+          "Normal": 0.0153,
+          "Wide": 0.0048,
+          "Leg Bye": 0.0601,
+          "Boundary": 0.9199
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12904,7 +13592,10 @@
       "ball_pos": [
         294,
         83
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 211,
@@ -12912,12 +13603,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.926,
+        "confidence": 0.9199,
         "probabilities": {
-          "Normal": 0.014,
-          "Wide": 0.0034,
-          "Leg Bye": 0.0566,
-          "Boundary": 0.926
+          "Normal": 0.0153,
+          "Wide": 0.0048,
+          "Leg Bye": 0.0601,
+          "Boundary": 0.9199
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12940,7 +13631,10 @@
       "ball_pos": [
         363,
         76
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     },
     {
       "frame_idx": 212,
@@ -12948,12 +13642,12 @@
       "activity": {
         "label_id": 3,
         "label": "Boundary",
-        "confidence": 0.9268,
+        "confidence": 0.9212,
         "probabilities": {
-          "Normal": 0.0136,
-          "Wide": 0.0032,
-          "Leg Bye": 0.0564,
-          "Boundary": 0.9268
+          "Normal": 0.0148,
+          "Wide": 0.0045,
+          "Leg Bye": 0.0594,
+          "Boundary": 0.9212
         },
         "cue_source": "ensemble+audio",
         "event_triggered": true
@@ -12976,7 +13670,10 @@
       "ball_pos": [
         363,
         76
-      ]
+      ],
+      "ball_pitch_meters": null,
+      "ball_outside_wide": false,
+      "homography_valid": false
     }
   ]
 }

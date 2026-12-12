@@ -22,15 +22,17 @@ import shutil
 import subprocess
 import sys
 import threading
+import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Dict, Optional
 
+import cv2
 import imageio_ffmpeg
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,6 +42,7 @@ os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / ".ultralytics"))
 
 from src.pipeline import CricketAnalyticsPipeline
 from src.visualization.highlights import build_highlight_reel
+from src.visualization.match_report import build_match_report_pdf
 
 YTDLP_BIN = str(Path(sys.executable).parent / "yt-dlp.exe")
 FFMPEG_BIN = imageio_ffmpeg.get_ffmpeg_exe()
@@ -74,6 +77,7 @@ _pipeline_lock = threading.Lock()
 _pipeline_instance: Optional[CricketAnalyticsPipeline] = None
 _executor = ThreadPoolExecutor(max_workers=1)
 _jobs: Dict[str, Dict[str, Any]] = {}
+_job_frames: Dict[str, bytes] = {}
 _comparisons: Dict[str, Dict[str, Any]] = {}
 
 
@@ -143,7 +147,7 @@ def list_available_models() -> Dict[str, Any]:
     if weights_dir.exists():
         for pt in sorted(weights_dir.glob("*.pt")):
             name = pt.name
-            if name.startswith("activity_") or name.startswith("umpire_") or "pose" in name.lower():
+            if name.startswith("activity_") or name.startswith("umpire_") or name.startswith("stumps_") or "pose" in name.lower():
                 continue
             mb = round(pt.stat().st_size / (1024 * 1024), 1)
             meta = known_meta.get(name, {
@@ -193,9 +197,15 @@ def list_available_models() -> Dict[str, Any]:
             {"id": "botsort", "label": "BoT-SORT (GMC Camera-Pan Compensation)"},
             {"id": "bytetrack", "label": "ByteTrack (Ultra-Fast Lightweight)"},
         ],
+        "inference_backends": [
+            {"id": "pytorch", "label": "PyTorch (GPU CUDA FP16 / CPU)"},
+            {"id": "onnx", "label": "ONNX Runtime (CPU Edge — 2.4×–19× CPU Speedup)"},
+        ],
         "auxiliary": {
             "umpire_pose_available": (weights_dir / "umpire_pose_mlp.pt").exists(),
             "audio_cnn_available": (weights_dir / "activity_audio_cnn.pt").exists(),
+            "stumps_detector_available": (weights_dir / "stumps_ball_yolo11n.pt").exists(),
+            "onnx_exported": (weights_dir / "edge" / "player_role_yolo11s.onnx").exists(),
         },
     }
 
@@ -233,6 +243,7 @@ def get_demo_detail(demo_id: str) -> Dict[str, Any]:
     data["json_url"] = f"/api/demos/{demo_id}/annotations/json"
     data["csv_url"] = f"/api/demos/{demo_id}/annotations/csv"
     data["highlights_url"] = f"/api/demos/{demo_id}/highlights"
+    data["report_pdf_url"] = f"/api/demos/{demo_id}/report.pdf"
     return data
 
 
@@ -268,6 +279,14 @@ def _run_job(job_id: str, input_path: Path, overrides: Dict[str, Any]) -> None:
         job["total_frames"] = tot
         job["progress_pct"] = round(min(99.0, (cur / max(tot, 1)) * 100.0), 1)
 
+    def on_frame(vis_bgr) -> None:
+        h, w = vis_bgr.shape[:2]
+        if w > 640:
+            vis_bgr = cv2.resize(vis_bgr, (640, int(h * 640 / w)), interpolation=cv2.INTER_AREA)
+        ok, buf = cv2.imencode(".jpg", vis_bgr, [int(cv2.IMWRITE_JPEG_QUALITY), 75])
+        if ok:
+            _job_frames[job_id] = buf.tobytes()
+
     try:
         pipe = get_pipeline()
         summary = pipe.process_video(
@@ -277,6 +296,7 @@ def _run_job(job_id: str, input_path: Path, overrides: Dict[str, Any]) -> None:
             output_csv=out_csv,
             overrides=overrides,
             progress_cb=on_progress,
+            frame_cb=on_frame,
         )
         job["status"] = "completed"
         job["progress_pct"] = 100.0
@@ -285,6 +305,7 @@ def _run_job(job_id: str, input_path: Path, overrides: Dict[str, Any]) -> None:
         job["json_url"] = f"/api/jobs/{job_id}/annotations/json"
         job["csv_url"] = f"/api/jobs/{job_id}/annotations/csv"
         job["highlights_url"] = f"/api/jobs/{job_id}/highlights"
+        job["report_pdf_url"] = f"/api/jobs/{job_id}/report.pdf"
     except Exception as exc:
         job["status"] = "failed"
         job["error"] = str(exc)
@@ -297,6 +318,7 @@ async def analyze_video(
     det_imgsz: int = Form(640),
     tracker_type: str = Form("botsort"),
     activity_model: str = Form("ensemble"),
+    inference_backend: str = Form("pytorch"),
     conf_threshold: float = Form(0.30),
     enable_spatial_refiner: bool = Form(True),
     enable_reid: bool = Form(True),
@@ -332,6 +354,7 @@ async def analyze_video(
         "det_imgsz": int(det_imgsz),
         "tracker_type": tracker_type,
         "activity_model": activity_model,
+        "inference_backend": inference_backend if inference_backend in ("pytorch", "onnx") else "pytorch",
         "conf_threshold": float(conf_threshold),
         "enable_spatial_refiner": bool(enable_spatial_refiner),
         "enable_reid": bool(enable_reid),
@@ -406,6 +429,60 @@ def get_job_highlights(job_id: str) -> FileResponse:
     return FileResponse(hl_path, media_type="video/mp4", filename=f"{job_id}_highlights.mp4")
 
 
+@app.get("/api/jobs/{job_id}/preview.jpg")
+def get_job_preview_jpeg(job_id: str) -> Response:
+    frame_bytes = _job_frames.get(job_id)
+    if not frame_bytes:
+        raise HTTPException(status_code=404, detail="No live preview frame yet.")
+    return Response(content=frame_bytes, media_type="image/jpeg", headers={"Cache-Control": "no-store"})
+
+
+@app.get("/api/jobs/{job_id}/stream")
+def stream_job_mjpeg(job_id: str) -> StreamingResponse:
+    if job_id not in _jobs:
+        raise HTTPException(status_code=404, detail=f"Job '{job_id}' not found.")
+
+    def gen():
+        last_sent = None
+        for _ in range(400):
+            job = _jobs.get(job_id)
+            if not job:
+                break
+            fb = _job_frames.get(job_id)
+            if fb and fb is not last_sent:
+                last_sent = fb
+                yield b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + fb + b"\r\n"
+            if job["status"] in ("completed", "failed"):
+                break
+            time.sleep(0.25)
+
+    return StreamingResponse(gen(), media_type="multipart/x-mixed-replace; boundary=frame")
+
+
+@app.get("/api/demos/{demo_id}/report.pdf")
+def get_demo_report_pdf(demo_id: str) -> FileResponse:
+    vp = DEMOS_VID_DIR / f"{demo_id}.mp4"
+    jp = DEMOS_ANN_DIR / f"{demo_id}.json"
+    if not vp.exists() or not jp.exists():
+        raise HTTPException(status_code=404, detail=f"Demo '{demo_id}' not found.")
+    pdf_path = JOBS_DIR / f"{demo_id}_report.pdf"
+    build_match_report_pdf(vp, jp, pdf_path, title=demo_id.replace("_", " ").title())
+    return FileResponse(pdf_path, media_type="application/pdf", filename=f"{demo_id}_match_report.pdf")
+
+
+@app.get("/api/jobs/{job_id}/report.pdf")
+def get_job_report_pdf(job_id: str) -> FileResponse:
+    job_dir = JOBS_DIR / job_id
+    vp = job_dir / "annotated.mp4"
+    jp = job_dir / "annotations.json"
+    if not vp.exists() or not jp.exists():
+        raise HTTPException(status_code=404, detail="Job video/annotations not ready.")
+    pdf_path = job_dir / "match_report.pdf"
+    title = _jobs.get(job_id, {}).get("filename", job_id)
+    build_match_report_pdf(vp, jp, pdf_path, title=title)
+    return FileResponse(pdf_path, media_type="application/pdf", filename=f"{job_id}_match_report.pdf")
+
+
 def _run_url_job(job_id: str, url: str, start_sec: float, duration_sec: float, overrides: Dict[str, Any]) -> None:
     job = _jobs[job_id]
     job["status"] = "downloading"
@@ -451,6 +528,7 @@ async def analyze_youtube_url(
     det_imgsz: int = Form(640),
     tracker_type: str = Form("botsort"),
     activity_model: str = Form("ensemble"),
+    inference_backend: str = Form("pytorch"),
     conf_threshold: float = Form(0.30),
     enable_spatial_refiner: bool = Form(True),
     enable_reid: bool = Form(True),
@@ -471,6 +549,7 @@ async def analyze_youtube_url(
         "det_imgsz": int(det_imgsz),
         "tracker_type": tracker_type,
         "activity_model": activity_model,
+        "inference_backend": inference_backend if inference_backend in ("pytorch", "onnx") else "pytorch",
         "conf_threshold": float(conf_threshold),
         "enable_spatial_refiner": bool(enable_spatial_refiner),
         "enable_reid": bool(enable_reid),
@@ -546,10 +625,12 @@ async def compare_models(
     imgsz_a: int = Form(640),
     activity_a: str = Form("r2plus1d_18"),
     tracker_a: str = Form("botsort"),
+    backend_a: str = Form("pytorch"),
     detector_b: str = Form("player_role_yolo11m.pt"),
     imgsz_b: int = Form(768),
     activity_b: str = Form("ensemble"),
     tracker_b: str = Form("botsort"),
+    backend_b: str = Form("pytorch"),
 ) -> Dict[str, Any]:
     if not file.filename:
         raise HTTPException(status_code=400, detail="Missing uploaded filename.")
@@ -563,8 +644,8 @@ async def compare_models(
     with open(input_path, "wb") as buf:
         shutil.copyfileobj(file.file, buf)
 
-    cfg_a = {"player_detector": Path(detector_a).name, "det_imgsz": int(imgsz_a), "activity_model": activity_a, "tracker_type": tracker_a}
-    cfg_b = {"player_detector": Path(detector_b).name, "det_imgsz": int(imgsz_b), "activity_model": activity_b, "tracker_type": tracker_b}
+    cfg_a = {"player_detector": Path(detector_a).name, "det_imgsz": int(imgsz_a), "activity_model": activity_a, "tracker_type": tracker_a, "inference_backend": backend_a}
+    cfg_b = {"player_detector": Path(detector_b).name, "det_imgsz": int(imgsz_b), "activity_model": activity_b, "tracker_type": tracker_b, "inference_backend": backend_b}
     _comparisons[cmp_id] = {"cmp_id": cmp_id, "status": "queued", "progress_pct": 0.0, "stage": "Queued"}
     _executor.submit(_run_compare_job, cmp_id, input_path, cfg_a, cfg_b)
     return {"cmp_id": cmp_id, "status": "queued"}
@@ -601,6 +682,7 @@ def get_metrics() -> Dict[str, Any]:
         "activity_audio": _read_json_if_exists(REPORTS_DIR / "activity_audio_metrics.json"),
         "pose_fusion_benchmark": _read_json_if_exists(REPORTS_DIR / "pose_fusion_benchmark.json"),
         "edge_benchmark": _read_json_if_exists(REPORTS_DIR / "edge_benchmark.json"),
+        "stumps_detector": _read_json_if_exists(REPORTS_DIR / "stumps_detector_metrics.json"),
         "tracking_ablation": _read_json_if_exists(REPORTS_DIR / "tracking_ablation.json"),
         "demo_summaries": _read_json_if_exists(REPORTS_DIR / "demo_summaries.json"),
         "figures": [

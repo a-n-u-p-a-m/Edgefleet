@@ -99,19 +99,25 @@ def main() -> None:
     r_jv = client.get(f"/api/jobs/{job_id}/video")
     r_jj = client.get(f"/api/jobs/{job_id}/annotations/json")
     r_hl = client.get(f"/api/jobs/{job_id}/highlights")
+    r_prev = client.get(f"/api/jobs/{job_id}/preview.jpg")
+    r_pdf = client.get(f"/api/jobs/{job_id}/report.pdf")
+    r_dpdf = client.get("/api/demos/wide_demo/report.pdf")
     assert r_jv.status_code == 200 and len(r_jv.content) > 50_000
     assert r_jj.status_code == 200 and len(r_jj.json()["frames"]) > 10
     assert r_hl.status_code == 200 and len(r_hl.content) > 10_000
-    print("[PASS] Job video stream, JSON download, and Highlights Auto-Cutter verified!")
+    assert r_prev.status_code == 200 and len(r_prev.content) > 5_000
+    assert r_pdf.status_code == 200 and r_pdf.content[:4] == b"%PDF"
+    assert r_dpdf.status_code == 200 and r_dpdf.content[:4] == b"%PDF"
+    print("[PASS] Job video stream, JSON, Highlights Auto-Cutter, Live Preview JPEG, and PDF Match Reports verified!")
 
-    # 6. Side-by-Side Comparison endpoint (/api/compare)
+    # 6. Side-by-Side Comparison endpoint (/api/compare): PyTorch GPU vs Live ONNX Runtime Edge
     with open(sample_vid, "rb") as f:
         r_cmp = client.post(
             "/api/compare",
             files={"file": ("w7.mp4", f, "video/mp4")},
             data={
-                "detector_a": "player_role_yolo11s.pt", "imgsz_a": "640", "activity_a": "r2plus1d_18",
-                "detector_b": "player_role_yolo11m.pt", "imgsz_b": "768", "activity_b": "ensemble",
+                "detector_a": "player_role_yolo11s.pt", "imgsz_a": "640", "activity_a": "r2plus1d_18", "backend_a": "pytorch",
+                "detector_b": "player_role_yolo11s.pt", "imgsz_b": "640", "activity_b": "r2plus1d_18", "backend_b": "onnx",
             },
         )
     assert r_cmp.status_code == 200, f"POST /api/compare failed: {r_cmp.text}"

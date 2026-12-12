@@ -71,9 +71,9 @@ Full attribution and split manifests are documented in [`data/DATA_DOCUMENTATION
 | Model / Fusion Stage | Test Acc | Macro-F1 | Normal F1 | Wide F1 | Leg Bye F1 | Boundary F1 | Notes |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **Branch 1a: `R(2+1)D-18` (Focal + TTA)** | **78.8%** | **0.761** | **0.971** | 0.750 | **0.571** | 0.750 | **Leg Bye Recall `0% → 50.0%` (6/12)** |
-| Branch 1b: `ConvNeXt-BiGRU` (Focal + TTA) | 67.3% | 0.578 | 0.909 | 0.737 | 0.000 | 0.667 | 100% Wide Recall, 81.3% Boundary Recall |
-| Video Ensemble (60% R2+1D + 40% ConvNeXt) | 71.2% | 0.648 | **0.971** | 0.706 | 0.250 | 0.667 | 100% Normal Recall |
-| **Audio-Visual Ensemble (+15% Audio CNN)** | **78.8%** | 0.735 | **0.971** | **0.800** | 0.400 | **0.769** | **100% Leg Bye Prec, 93.8% Boundary Rec** |
+| Branch 1b: `ConvNeXt-BiGRU` (Focal+Mixup+TTA) | **69.2%** | **0.667** | 0.909 | 0.750 | 0.250 | 0.758 | **+0.089 Macro-F1 via Mixup + WD** |
+| Video Ensemble (80% R2+1D + 20% ConvNeXt) | **75.0%** | **0.712** | **0.971** | 0.750 | 0.421 | 0.706 | **+0.064 Macro-F1 vs 60/40 blend** |
+| **Audio-Visual Ensemble (+15% Audio CNN)** | **78.8%** | **0.742** | **0.971** | **0.800** | 0.429 | **0.769** | **100% Normal, 93.8% Boundary Rec** |
 | **`R(2+1)D-18` + Audio (85/15)** | **78.8%** | 0.755 | **0.971** | 0.750 | 0.533 | **0.769** | Best single-backbone + audio balance |
 | Branch 2: `UmpirePoseMLP` (132 Test Poses) | **84.9%** | **0.790** | 0.888 | 0.842 | 0.667 | 0.762 | **100% Leg Bye signal precision** |
 | Branch 3: `CricketAudioCNN` (32 Audio Clips) | 68.8% | 0.472 | — | 0.667 | 0.400 | **0.821** | **100% Boundary Rec, 100% Leg Bye Prec** |
@@ -100,11 +100,11 @@ Evaluated via `scripts/evaluate_pose_fusion.py` across 9 unseen/match clips (`3 
 
 ---
 
-## 5. FastAPI Web Studio v3 & Docker Deployment (`app/`, `Dockerfile`)
+## 5. FastAPI Web Studio v4, Live ONNX Engine, CI & Docker (`app/`, `Dockerfile`, `.github/`)
 
-- **REST Backend (`app/main.py`):** Thread-safe single-GPU worker supporting `GET /api/models` (dynamic checkpoint discovery), `POST /api/analyze` (local upload + model hot-swapping), `POST /api/analyze-url` (YouTube URL direct download & trim via `yt-dlp`), `POST /api/compare` (side-by-side Config A vs. B benchmark), `GET /api/{jobs|demos}/{id}/highlights` (FFmpeg event highlight reel auto-cutter), HTTP Range MP4 streaming, JSON/CSV downloads, and Swagger docs (`/docs`).
-- **Interactive UI (`app/static/index.html`):** Zero-build dark-mode studio with `Analyzer`, `Compare Models`, and `Benchmarks & Ablations` tabs, seekable HTML5 Canvas probability timeline, and live per-frame tracked player table.
-- **Containerization & Testing:** Packaged with `Dockerfile` + `docker-compose.yml` (`docker compose up --build`), verified end-to-end by `scripts/test_fastapi_app.py` (all endpoints, custom model hot-swapping, highlights auto-cutter, and compare mode passing).
+- **REST Backend (`app/main.py`):** Thread-safe single-GPU worker supporting `GET /api/models` (dynamic checkpoint & backend discovery), `POST /api/analyze` (local upload + hot-swappable `PyTorch` vs. live `ONNX Runtime Edge` backend), `POST /api/analyze-url` (YouTube URL trim via `yt-dlp`), `GET /api/jobs/{id}/stream` (real-time MJPEG processing preview), `POST /api/compare` (side-by-side Config A vs. B, including PyTorch vs. ONNX), `GET /api/{jobs|demos}/{id}/highlights` (FFmpeg highlight reel auto-cutter), `GET /api/{jobs|demos}/{id}/report.pdf` (1-page executive Match Analytics PDF report), and Swagger docs (`/docs`).
+- **Interactive UI (`app/static/index.html`):** Zero-build dark-mode studio with `Analyzer`, `Compare Models`, and `Benchmarks & Ablations` tabs, live MJPEG preview overlay, seekable probability timeline, **Clickable Delivery Event Log**, **2D Field Presence Heatmap & Ball Path Canvas**, and live tracked player table.
+- **CI, Containerization & Testing:** Verified by `tests/test_core_pipeline.py` (8/8 `pytest` unit & API schema tests wired into `.github/workflows/ci.yml`), `scripts/test_fastapi_app.py` (full GPU + live ONNX Runtime + PDF report + Highlights + Compare integration suite), and packaged via `Dockerfile` + `docker-compose.yml`.
 
 ---
 

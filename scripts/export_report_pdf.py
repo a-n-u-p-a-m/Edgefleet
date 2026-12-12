@@ -97,10 +97,10 @@ def build_html() -> str:
 <body>
 
 <div class="hero">
-  <div class="eyebrow">EdgeFleet.AI Computer Vision Assessment — Technical Report (v3 Production Release)</div>
+  <div class="eyebrow">EdgeFleet.AI Computer Vision Assessment — Technical Report (v4 Production Release)</div>
   <h1>Cricket Match Activity Tagging &amp; Player Role Analytics</h1>
   <div class="meta">
-    5-Role Detection &amp; Hybrid Deep ReID Tracking · Focal+TTA Multi-Cue Ensemble · ONNX Edge Export · FastAPI Studio v3 &amp; Docker<br/>
+    5-Role Detection &amp; Hybrid Deep ReID · ICC 2D Homography · Focal+Mixup+TTA Ensemble · Live ONNX Edge · FastAPI Studio v4, CI &amp; Docker<br/>
     Hardware: NVIDIA GeForce RTX 4050 Laptop GPU (6 GB VRAM) &nbsp;|&nbsp; Intel Core i7-13650HX &nbsp;|&nbsp; PyTorch 2.7 &nbsp;|&nbsp; ONNX Runtime 1.32
   </div>
 </div>
@@ -260,8 +260,8 @@ def build_html() -> str:
   </thead>
   <tbody>
     <tr><td><strong>Branch 1a: <code>R(2+1)D-18</code> (Focal + TTA)</strong></td><td class="num"><strong>{r1['accuracy']*100:.1f}%</strong></td><td class="num"><strong>{r1['macro_f1']:.3f}</strong></td><td class="num"><strong>{r1['report']['Normal']['f1-score']:.3f}</strong></td><td class="num">{r1['report']['Wide']['f1-score']:.3f}</td><td class="num"><strong>{r1['report']['Leg Bye']['f1-score']:.3f}</strong></td><td class="num">{r1['report']['Boundary']['f1-score']:.3f}</td><td><strong>50.0% unseen Leg Bye recall (6/12)</strong></td></tr>
-    <tr><td>Branch 1b: <code>ConvNeXt-BiGRU</code></td><td class="num">{r2['accuracy']*100:.1f}%</td><td class="num">{r2['macro_f1']:.3f}</td><td class="num">{r2['report']['Normal']['f1-score']:.3f}</td><td class="num">{r2['report']['Wide']['f1-score']:.3f}</td><td class="num">{r2['report']['Leg Bye']['f1-score']:.3f}</td><td class="num">{r2['report']['Boundary']['f1-score']:.3f}</td><td>100% Wide recall, 81.3% Bnd recall</td></tr>
-    <tr><td>Video Ensemble (60/40)</td><td class="num">{re['accuracy']*100:.1f}%</td><td class="num">{re['macro_f1']:.3f}</td><td class="num"><strong>{re['report']['Normal']['f1-score']:.3f}</strong></td><td class="num">{re['report']['Wide']['f1-score']:.3f}</td><td class="num">{re['report']['Leg Bye']['f1-score']:.3f}</td><td class="num">{re['report']['Boundary']['f1-score']:.3f}</td><td>100% Normal recall</td></tr>
+    <tr><td>Branch 1b: <code>ConvNeXt-BiGRU</code> (Mixup)</td><td class="num">{r2['accuracy']*100:.1f}%</td><td class="num">{r2['macro_f1']:.3f}</td><td class="num">{r2['report']['Normal']['f1-score']:.3f}</td><td class="num">{r2['report']['Wide']['f1-score']:.3f}</td><td class="num">{r2['report']['Leg Bye']['f1-score']:.3f}</td><td class="num">{r2['report']['Boundary']['f1-score']:.3f}</td><td>+0.089 F1 via Mixup + WD</td></tr>
+    <tr><td>Video Ensemble (80/20)</td><td class="num">{re['accuracy']*100:.1f}%</td><td class="num">{re['macro_f1']:.3f}</td><td class="num"><strong>{re['report']['Normal']['f1-score']:.3f}</strong></td><td class="num">{re['report']['Wide']['f1-score']:.3f}</td><td class="num">{re['report']['Leg Bye']['f1-score']:.3f}</td><td class="num">{re['report']['Boundary']['f1-score']:.3f}</td><td>+0.064 F1 vs 60/40 blend</td></tr>
     <tr><td><strong>Audio-Visual Ensemble (+15% Audio)</strong></td><td class="num"><strong>{rav['accuracy']*100:.1f}%</strong></td><td class="num">{rav['macro_f1']:.3f}</td><td class="num"><strong>{rav['report']['Normal']['f1-score']:.3f}</strong></td><td class="num"><strong>{rav['report']['Wide']['f1-score']:.3f}</strong></td><td class="num">{rav['report']['Leg Bye']['f1-score']:.3f}</td><td class="num"><strong>{rav['report']['Boundary']['f1-score']:.3f}</strong></td><td><strong>100% Leg Bye prec, 93.8% Bnd rec</strong></td></tr>
     <tr><td>Branch 2: <code>UmpirePoseMLP</code> (132 Poses)</td><td class="num"><strong>{pose_m['test_accuracy']*100:.1f}%</strong></td><td class="num"><strong>{pose_m['test_macro_f1']:.3f}</strong></td><td class="num">0.888</td><td class="num">0.842</td><td class="num">0.667</td><td class="num">0.762</td><td>100% Leg Bye signal precision</td></tr>
     <tr><td>Branch 3: <code>CricketAudioCNN</code> (32 Audio)</td><td class="num">{aud_m['test_accuracy']*100:.1f}%</td><td class="num">{aud_m['test_macro_f1']:.3f}</td><td class="num">—</td><td class="num">0.667</td><td class="num">0.400</td><td class="num"><strong>0.821</strong></td><td>100% Bnd recall, 100% LB prec</td></tr>
@@ -306,21 +306,21 @@ def build_html() -> str:
 <h2>5. Qualitative Verification Across Held-Out Scenarios</h2>
 <div class="fig">
   <img src="{figs['qual']}" alt="Qualitative Demo Frames" style="max-height:265px;"/>
-  <div class="cap">Figure 6: Audio-preserving H.264 demo overlays — Wide (98.6%), Leg Bye (55.9%), Boundary Four (81.9%), and Boundary Six (92.7%) with pitch-strip corridor, glowing ball trail, persistent Deep ReID tracking, and responsive HUD.</div>
+  <div class="cap">Figure 6: Audio-preserving H.264 demo overlays — Wide (97.6%), Leg Bye (64.0%), Boundary Four (71.3%), and Boundary Six (92.1%) with ICC 2D pitch homography, stump anchors, ball trail, Deep ReID tracking, and HUD.</div>
 </div>
 
 <div class="page-break"></div>
 
-<h2>6. FastAPI Web Studio v3, Docker &amp; Edge Deployment</h2>
+<h2>6. FastAPI Web Studio v4, Live ONNX Runtime, CI &amp; Docker</h2>
 <p>
   The unified pipeline is packaged both as a local Uvicorn web app (<code>uvicorn app.main:app --port 8000</code>) and a
   one-command container (<code>docker compose up --build</code>):
 </p>
 <ul>
-  <li><strong>Dynamic Model Discovery &amp; Hot-Swapping (<code>GET /api/models</code>):</strong> Automatically detects all YOLO checkpoints in <code>weights/</code> and allows live per-job switching across detector (<code>YOLO11s</code>/<code>YOLO11m</code>), resolution (<code>640</code>/<code>768</code>), tracker (<code>BoT-SORT</code>/<code>ByteTrack</code>), activity backbone (<code>Ensemble</code>/<code>R(2+1)D-18</code>/<code>ConvNeXt-BiGRU</code>), and auxiliary branch toggles.</li>
-  <li><strong>YouTube URL Trimmer &amp; Match Highlights Auto-Cutter:</strong> <code>POST /api/analyze-url</code> downloads and trims public YouTube clips via <code>yt-dlp</code> + FFmpeg; <code>GET /api/{{jobs|demos}}/{{id}}/highlights</code> concatenates detected non-Normal event windows (&plusmn;1.5 s padding) into a standalone highlight reel.</li>
-  <li><strong>Side-by-Side Compare Mode (<code>POST /api/compare</code>):</strong> Runs Config A vs. Config B on the same footage and renders dual video players with FPS, confidence, and ReID telemetry side by side.</li>
-  <li><strong>Automated Verification:</strong> Full integration suite (<code>scripts/test_fastapi_app.py</code>) passes across all endpoints including custom-model GPU inference, Highlights Auto-Cutter, and Compare Mode.</li>
+  <li><strong>Dynamic Model &amp; Engine Hot-Swapping (<code>GET /api/models</code>):</strong> Live per-job switching across detector (<code>YOLO11s</code>/<code>YOLO11m</code>), resolution (<code>640</code>/<code>768</code>), tracker (<code>BoT-SORT</code>/<code>ByteTrack</code>), activity backbone, and <strong><code>PyTorch</code> vs. Live <code>ONNX Runtime Edge</code></strong> inference engine (<code>src/inference/onnx_backend.py</code>).</li>
+  <li><strong>Real-Time MJPEG Preview, Event Log &amp; 2D Field Heatmap:</strong> Streams live annotated frames during processing (<code>GET /api/jobs/{{id}}/stream</code>) and renders a clickable delivery event log plus a 2D spatial role-occupancy &amp; ball-path canvas synced to playback.</li>
+  <li><strong>YouTube Trimmer, Highlights Auto-Cutter &amp; Per-Video PDF Reports:</strong> <code>POST /api/analyze-url</code> trims public YouTube clips; <code>/highlights</code> stitches event reels; <code>/report.pdf</code> exports a 1-page executive Match Analytics PDF for any uploaded clip or demo.</li>
+  <li><strong>Side-by-Side Compare Mode &amp; Automated CI:</strong> <code>POST /api/compare</code> benchmarks Config A vs. B (including PyTorch vs. ONNX Runtime); verified by 8/8 <code>pytest</code> unit tests in GitHub Actions CI (<code>.github/workflows/ci.yml</code>) and <code>scripts/test_fastapi_app.py</code>.</li>
 </ul>
 
 <h2>7. Iterative Engineering Refinements, Limitations &amp; Production Roadmap</h2>

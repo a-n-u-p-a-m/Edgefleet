@@ -295,7 +295,7 @@ def plot_upgrade_ablations() -> None:
                 names.append("ConvNeXt-BiGRU\nAlone")
                 accs.append(ens["convnext_bigru"]["accuracy"] * 100)
                 f1s.append(ens["convnext_bigru"]["macro_f1"] * 100)
-            names.append("Video Ensemble\n(60/40)")
+            names.append("Video Ensemble\n(80/20)")
             accs.append(ens["video_ensemble"]["accuracy"] * 100)
             f1s.append(ens["video_ensemble"]["macro_f1"] * 100)
             names.append("Audio-Visual\nEnsemble")

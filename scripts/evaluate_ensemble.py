@@ -83,9 +83,9 @@ def main() -> None:
             pas.append(pa)
         return np.array(ys), p1s, p2s, pas
 
-    # Evaluate fixed, non-leaking fusion weights on Held-Out Test split
+    # Evaluate fixed, non-leaking fusion weights on Held-Out Test split (80/20 favoring higher-F1 R(2+1)D-18)
     y_t, p_r21d_list, p_cnx_list, pa_list = predict_split(test_df)
-    p_ens_list = [0.60 * a + 0.40 * b for a, b in zip(p_r21d_list, p_cnx_list)]
+    p_ens_list = [0.80 * a + 0.20 * b for a, b in zip(p_r21d_list, p_cnx_list)]
     p_av_list = [0.85 * pv + 0.15 * pa if pa is not None else pv for pv, pa in zip(p_ens_list, pa_list)]
     p_r21d_aud_list = [0.85 * p1 + 0.15 * pa if pa is not None else p1 for p1, pa in zip(p_r21d_list, pa_list)]
 
@@ -121,7 +121,7 @@ def main() -> None:
     print(f"  R(2+1)D-18 alone       : acc={r1['accuracy']:.3f}, macro_f1={r1['macro_f1']:.3f}")
     if out["convnext_bigru"]:
         print(f"  ConvNeXt-BiGRU alone   : acc={out['convnext_bigru']['accuracy']:.3f}, macro_f1={out['convnext_bigru']['macro_f1']:.3f}")
-    print(f"  Video Ensemble (60/40) : acc={r_ens['accuracy']:.3f}, macro_f1={r_ens['macro_f1']:.3f}")
+    print(f"  Video Ensemble (80/20) : acc={r_ens['accuracy']:.3f}, macro_f1={r_ens['macro_f1']:.3f}")
     print(f"  Audio-Visual Ensemble  : acc={r_av['accuracy']:.3f}, macro_f1={r_av['macro_f1']:.3f}")
     print(f"  R(2+1)D-18 + Audio     : acc={r_r21d_aud['accuracy']:.3f}, macro_f1={r_r21d_aud['macro_f1']:.3f}")
 

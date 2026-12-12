@@ -266,14 +266,15 @@ def train_video_branch(cfg: Dict, splits_csv: Path, arch_override: str | None = 
     val_loader = DataLoader(val_ds, batch_size=batch_size, shuffle=False, num_workers=2, pin_memory=True, persistent_workers=True)
     test_loader = DataLoader(test_ds, batch_size=batch_size, shuffle=False, num_workers=2, pin_memory=True, persistent_workers=True)
 
+    is_cnx = arch == "convnext_bigru"
     cls_weights = np.clip(counts.sum() / (4.0 * counts), 0.7, 2.2)
     criterion = FocalCrossEntropyLoss(
         weight=torch.tensor(cls_weights, device=device),
         gamma=1.5,
-        label_smoothing=float(vcfg.get("label_smoothing", 0.08)),
+        label_smoothing=0.12 if is_cnx else float(vcfg.get("label_smoothing", 0.08)),
     )
 
-    model = CricketVideoClassifier(architecture=arch, num_classes=4, pretrained=True).to(device)
+    model = CricketVideoClassifier(architecture=arch, num_classes=4, pretrained=True, dropout=0.50 if is_cnx else 0.35).to(device)
     scaler = torch.amp.GradScaler("cuda", enabled=(device.type == "cuda"))
 
     history: List[Dict] = []
@@ -290,25 +291,29 @@ def train_video_branch(cfg: Dict, splits_csv: Path, arch_override: str | None = 
     optimizer = None
     scheduler = None
 
+    lr_head = 3e-4 if is_cnx else float(vcfg["lr_head"])
+    lr_bb = 2e-5 if is_cnx else float(vcfg["lr_backbone"])
+    wd = 5e-2 if is_cnx else float(vcfg["weight_decay"])
+
     for epoch in range(1, total_epochs + 1):
         if epoch == 1:
             model.set_backbone_trainable("head_only")
             optimizer = torch.optim.AdamW(
                 [p for p in model.parameters() if p.requires_grad],
-                lr=float(vcfg["lr_head"]),
-                weight_decay=float(vcfg["weight_decay"]),
+                lr=lr_head,
+                weight_decay=wd,
             )
             scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=max(1, warmup_epochs))
-            print(f"[STAGE 1] Head-only warmup for {warmup_epochs} epochs")
+            print(f"[STAGE 1] Head-only warmup for {warmup_epochs} epochs (lr={lr_head:.1e}, wd={wd:.1e})")
         elif epoch == warmup_epochs + 1:
             model.set_backbone_trainable("partial")
             optimizer = torch.optim.AdamW(
                 [p for p in model.parameters() if p.requires_grad],
-                lr=float(vcfg["lr_backbone"]),
-                weight_decay=float(vcfg["weight_decay"]),
+                lr=lr_bb,
+                weight_decay=wd,
             )
             scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=max(1, finetune_epochs))
-            print(f"[STAGE 2] Partial backbone fine-tuning for {finetune_epochs} epochs")
+            print(f"[STAGE 2] Partial backbone fine-tuning for {finetune_epochs} epochs (lr={lr_bb:.1e}, wd={wd:.1e})")
 
         model.train()
         optimizer.zero_grad(set_to_none=True)
@@ -316,9 +321,18 @@ def train_video_branch(cfg: Dict, splits_csv: Path, arch_override: str | None = 
         for step, (x, y) in enumerate(train_loader, start=1):
             x = x.to(device, non_blocking=True)
             y = y.to(device, non_blocking=True)
+            use_mixup = is_cnx and len(y) > 1 and np.random.rand() < 0.45
+            if use_mixup:
+                lam = float(np.random.beta(0.4, 0.4))
+                perm = torch.randperm(len(y), device=device)
+                x = lam * x + (1.0 - lam) * x[perm]
+                y_b = y[perm]
             with torch.amp.autocast("cuda", enabled=(device.type == "cuda")):
                 logits = model(x)
-                loss = criterion(logits, y) / grad_accum
+                if use_mixup:
+                    loss = (lam * criterion(logits, y) + (1.0 - lam) * criterion(logits, y_b)) / grad_accum
+                else:
+                    loss = criterion(logits, y) / grad_accum
             scaler.scale(loss).backward()
             running_loss += loss.item() * grad_accum
 
