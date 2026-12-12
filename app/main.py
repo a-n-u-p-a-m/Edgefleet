@@ -116,6 +116,83 @@ def health() -> Dict[str, Any]:
     }
 
 
+@app.get("/api/models")
+def list_available_models() -> Dict[str, Any]:
+    """Dynamically discover all selectable player detectors, activity backbones, trackers & auxiliary models."""
+    weights_dir = ROOT / "weights"
+    detectors = []
+    known_meta = {
+        "player_role_yolo11s.pt": {
+            "label": "YOLO11s @ 640 (Recommended — Fast, 59.1% Test mAP)",
+            "default_imgsz": 640,
+            "is_default": True,
+        },
+        "player_role_yolo11m.pt": {
+            "label": "YOLO11m @ 768 (High Recall — 67.8% Val mAP, +4.4% Test R)",
+            "default_imgsz": 768,
+            "is_default": False,
+        },
+    }
+    if weights_dir.exists():
+        for pt in sorted(weights_dir.glob("*.pt")):
+            name = pt.name
+            if name.startswith("activity_") or name.startswith("umpire_") or "pose" in name.lower():
+                continue
+            mb = round(pt.stat().st_size / (1024 * 1024), 1)
+            meta = known_meta.get(name, {
+                "label": f"Custom Detector ({name})",
+                "default_imgsz": 640,
+                "is_default": False,
+            })
+            detectors.append({
+                "id": name,
+                "label": f"{meta['label']} [{mb} MB]",
+                "size_mb": mb,
+                "default_imgsz": meta["default_imgsz"],
+                "is_default": meta["is_default"],
+            })
+    detectors.sort(key=lambda d: (not d["is_default"], d["id"]))
+
+    has_r21d = (weights_dir / "activity_video_r2plus1d.pt").exists()
+    has_cnx = (weights_dir / "activity_video_convnext_bigru.pt").exists()
+    activity_models = []
+    if has_r21d and has_cnx:
+        activity_models.append({
+            "id": "ensemble",
+            "label": "Ensemble: R(2+1)D-18 + ConvNeXt-BiGRU (Best Accuracy)",
+            "is_default": True,
+        })
+    if has_r21d:
+        activity_models.append({
+            "id": "r2plus1d_18",
+            "label": "R(2+1)D-18 Only (3D CNN — Fast, 100% Wide Recall)",
+            "is_default": not (has_r21d and has_cnx),
+        })
+    if has_cnx:
+        activity_models.append({
+            "id": "convnext_bigru",
+            "label": "ConvNeXt-Tiny + BiGRU Only (2D+RNN — 0.704 Val Macro-F1)",
+            "is_default": False,
+        })
+
+    return {
+        "player_detectors": detectors,
+        "det_resolutions": [
+            {"id": 640, "label": "640 px (Fast — Real-Time)"},
+            {"id": 768, "label": "768 px (High-Res — Distant Players)"},
+        ],
+        "activity_models": activity_models,
+        "trackers": [
+            {"id": "botsort", "label": "BoT-SORT (GMC Camera-Pan Compensation)"},
+            {"id": "bytetrack", "label": "ByteTrack (Ultra-Fast Lightweight)"},
+        ],
+        "auxiliary": {
+            "umpire_pose_available": (weights_dir / "umpire_pose_mlp.pt").exists(),
+            "audio_cnn_available": (weights_dir / "activity_audio_cnn.pt").exists(),
+        },
+    }
+
+
 @app.get("/api/demos")
 def list_demos() -> Dict[str, Any]:
     summaries = _read_json_if_exists(REPORTS_DIR / "demo_summaries.json") or {}
@@ -207,10 +284,14 @@ def _run_job(job_id: str, input_path: Path, overrides: Dict[str, Any]) -> None:
 @app.post("/api/analyze")
 async def analyze_video(
     file: UploadFile = File(...),
+    player_detector: str = Form("player_role_yolo11s.pt"),
+    det_imgsz: int = Form(640),
+    tracker_type: str = Form("botsort"),
+    activity_model: str = Form("ensemble"),
     conf_threshold: float = Form(0.30),
     enable_spatial_refiner: bool = Form(True),
     enable_reid: bool = Form(True),
-    enable_ensemble: bool = Form(True),
+    enable_pose: bool = Form(True),
     enable_audio: bool = Form(True),
     enable_ball_trail: bool = Form(True),
     pose_fusion_weight: float = Form(0.45),
@@ -220,6 +301,14 @@ async def analyze_video(
     ext = Path(file.filename).suffix.lower()
     if ext not in (".mp4", ".mov", ".avi", ".mkv", ".webm"):
         raise HTTPException(status_code=400, detail=f"Unsupported video extension '{ext}'. Use MP4/MOV/AVI/MKV.")
+    if tracker_type not in ("botsort", "bytetrack"):
+        raise HTTPException(status_code=400, detail="tracker_type must be 'botsort' or 'bytetrack'.")
+    if activity_model not in ("ensemble", "r2plus1d_18", "convnext_bigru"):
+        raise HTTPException(status_code=400, detail="activity_model must be 'ensemble', 'r2plus1d_18', or 'convnext_bigru'.")
+    # Restrict detector filename to weights/ to prevent path traversal
+    safe_det_name = Path(player_detector).name
+    if not (ROOT / "weights" / safe_det_name).exists():
+        raise HTTPException(status_code=400, detail=f"Detector checkpoint not found in weights/: {safe_det_name}")
 
     job_id = uuid.uuid4().hex[:10]
     job_dir = JOBS_DIR / job_id
@@ -230,10 +319,14 @@ async def analyze_video(
         shutil.copyfileobj(file.file, buf)
 
     overrides = {
+        "player_detector": safe_det_name,
+        "det_imgsz": int(det_imgsz),
+        "tracker_type": tracker_type,
+        "activity_model": activity_model,
         "conf_threshold": float(conf_threshold),
         "enable_spatial_refiner": bool(enable_spatial_refiner),
         "enable_reid": bool(enable_reid),
-        "enable_ensemble": bool(enable_ensemble),
+        "enable_pose": bool(enable_pose),
         "enable_audio": bool(enable_audio),
         "enable_ball_trail": bool(enable_ball_trail),
         "pose_fusion_weight": float(pose_fusion_weight),

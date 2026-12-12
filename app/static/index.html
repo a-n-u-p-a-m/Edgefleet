@@ -121,6 +121,18 @@
   }
   .control-row input[type="range"] { width: 120px; accent-color: var(--accent); }
   .control-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+  .field-group { margin: 9px 0; }
+  .field-group label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  .field-group select {
+    width: 100%; background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 7px; padding: 7px 9px; font-size: 12.2px; outline: none;
+  }
+  .field-group select:focus { border-color: var(--accent); }
+  .model-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .mpill {
+    font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--panel-2);
+    border: 1px solid var(--border); color: #cbd5e1;
+  }
   .video-stage {
     position: relative; background: #020617; border-radius: 10px;
     overflow: hidden; border: 1px solid var(--border); min-height: 320px;
@@ -203,21 +215,37 @@
       </div>
 
       <div class="card">
-        <h2>3. Pipeline Controls</h2>
+        <h2>3. Model Selection (Custom Videos)</h2>
+        <div class="field-group">
+          <label for="selDetector">Player Role Detector</label>
+          <select id="selDetector" onchange="onDetectorChange()"></select>
+        </div>
+        <div class="field-group">
+          <label for="selImgsz">Detection Resolution</label>
+          <select id="selImgsz"></select>
+        </div>
+        <div class="field-group">
+          <label for="selActivity">Activity Classification Backbone</label>
+          <select id="selActivity"></select>
+        </div>
+        <div class="field-group">
+          <label for="selTracker">Multi-Object Tracker</label>
+          <select id="selTracker"></select>
+        </div>
         <div class="control-row">
           <span>Detection Conf (<strong id="confVal">0.30</strong>)</span>
           <input type="range" id="confSlider" min="0.15" max="0.75" step="0.05" value="0.30"
                  oninput="document.getElementById('confVal').textContent=parseFloat(this.value).toFixed(2)" />
         </div>
+        <div class="control-row"><span>Umpire Pose Branch (YOLO-Pose+MLP)</span><input type="checkbox" id="chkPose" checked /></div>
         <div class="control-row">
           <span>Pose Fusion Weight (<strong id="poseVal">0.45</strong>)</span>
           <input type="range" id="poseSlider" min="0.0" max="0.75" step="0.05" value="0.45"
                  oninput="document.getElementById('poseVal').textContent=parseFloat(this.value).toFixed(2)" />
         </div>
+        <div class="control-row"><span>Audio-Visual Spectral CNN</span><input type="checkbox" id="chkAudio" checked /></div>
         <div class="control-row"><span>Spatial Role Refiner (WK/Umpire)</span><input type="checkbox" id="chkSpatial" checked /></div>
         <div class="control-row"><span>Appearance ReID Track Linker</span><input type="checkbox" id="chkReid" checked /></div>
-        <div class="control-row"><span>Video Ensemble (R2+1D + ConvNeXt)</span><input type="checkbox" id="chkEnsemble" checked /></div>
-        <div class="control-row"><span>Audio-Visual Spectral Fusion</span><input type="checkbox" id="chkAudio" checked /></div>
         <div class="control-row"><span>Ball Trajectory Trail</span><input type="checkbox" id="chkBall" checked /></div>
       </div>
     </div>
@@ -248,6 +276,7 @@
           <div class="stat-box"><div class="slbl">Throughput</div><div class="sval" id="statFps">—</div></div>
           <div class="stat-box"><div class="slbl">Frames / ReID</div><div class="sval" id="statFrames">—</div></div>
         </div>
+        <div class="model-pills" id="activeModelPills"></div>
       </div>
 
       <div class="card">
@@ -294,6 +323,33 @@
 <script>
 let currentPayload = null;
 let selectedUploadFile = null;
+let modelCatalog = null;
+
+function onDetectorChange() {
+  if (!modelCatalog) return;
+  const detId = document.getElementById('selDetector').value;
+  const found = (modelCatalog.player_detectors || []).find(d => d.id === detId);
+  if (found && found.default_imgsz) {
+    document.getElementById('selImgsz').value = String(found.default_imgsz);
+  }
+}
+
+async function loadModelCatalog() {
+  try {
+    modelCatalog = await (await fetch('/api/models')).json();
+    const fill = (id, items) => {
+      const sel = document.getElementById(id);
+      sel.innerHTML = (items || []).map(it =>
+        `<option value="${it.id}" ${it.is_default ? 'selected' : ''}>${it.label}</option>`
+      ).join('');
+    };
+    fill('selDetector', modelCatalog.player_detectors);
+    fill('selImgsz', modelCatalog.det_resolutions);
+    fill('selActivity', modelCatalog.activity_models);
+    fill('selTracker', modelCatalog.trackers);
+    onDetectorChange();
+  } catch (e) { console.warn('Model catalog load error:', e); }
+}
 
 function switchTab(tab, btn) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -308,6 +364,7 @@ function badgeClass(label) {
 }
 
 async function initApp() {
+  await loadModelCatalog();
   try {
     const h = await (await fetch('/api/health')).json();
     document.getElementById('gpuPill').textContent = (h.cuda_available ? '⚡ ' + h.gpu_name : 'CPU Mode');
@@ -364,6 +421,20 @@ function renderResultPayload(payload, title) {
   document.getElementById('statInterval').textContent = `${iv[0].toFixed(2)}s – ${iv[1].toFixed(2)}s`;
   document.getElementById('statFps').textContent = payload.processing_fps ? payload.processing_fps + ' FPS' : '—';
   document.getElementById('statFrames').textContent = `${payload.total_frames_processed || 0}f · ${payload.reid_relinks || 0} ReID`;
+
+  const pillsEl = document.getElementById('activeModelPills');
+  const mu = payload.models_used;
+  if (mu) {
+    pillsEl.innerHTML = [
+      `Detector: <strong>${mu.player_detector}</strong> (${mu.det_imgsz}px)`,
+      `Activity: <strong>${mu.activity_model}</strong>`,
+      `Tracker: <strong>${mu.tracker}</strong>`,
+      `Pose: <strong>${mu.pose_enabled ? 'ON' : 'OFF'}</strong>`,
+      `Audio: <strong>${mu.audio_enabled ? 'ON' : 'OFF/Silent'}</strong>`,
+    ].map(t => `<span class="mpill">${t}</span>`).join('');
+  } else {
+    pillsEl.innerHTML = '<span class="mpill">Pre-rendered Held-Out Test Demo (YOLO11s + Audio-Visual Ensemble + BoT-SORT ReID)</span>';
+  }
 
   drawTimeline(0);
   updateFrameTable(0);
@@ -485,11 +556,15 @@ async function startUploadJob() {
 
   const fd = new FormData();
   fd.append('file', selectedUploadFile);
+  fd.append('player_detector', document.getElementById('selDetector').value);
+  fd.append('det_imgsz', document.getElementById('selImgsz').value);
+  fd.append('tracker_type', document.getElementById('selTracker').value);
+  fd.append('activity_model', document.getElementById('selActivity').value);
   fd.append('conf_threshold', document.getElementById('confSlider').value);
   fd.append('pose_fusion_weight', document.getElementById('poseSlider').value);
   fd.append('enable_spatial_refiner', document.getElementById('chkSpatial').checked);
   fd.append('enable_reid', document.getElementById('chkReid').checked);
-  fd.append('enable_ensemble', document.getElementById('chkEnsemble').checked);
+  fd.append('enable_pose', document.getElementById('chkPose').checked);
   fd.append('enable_audio', document.getElementById('chkAudio').checked);
   fd.append('enable_ball_trail', document.getElementById('chkBall').checked);
 

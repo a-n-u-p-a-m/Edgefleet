@@ -62,15 +62,19 @@ To stop the server, press `Ctrl + C` in the terminal.
    - Click **Run Full Analytics Pipeline**.
    - Processing runs asynchronously on a dedicated single-GPU background worker so the browser stays responsive while displaying a live **frame-by-frame progress bar** (`Processing frame X / Y`).
 
-3. **Real-Time Pipeline Controls (Experiment Live Without Editing Code)**
-   Before uploading a video, adjust any runtime parameter in the left sidebar:
+3. **Dynamic Model Selection & Pipeline Controls (For Custom Videos)**
+   Before uploading a custom video, select which exact models to load from the left sidebar (populated dynamically from `GET /api/models` — dropping any additional YOLO `.pt` checkpoint into `weights/` makes it appear automatically):
+   - **Player Role Detector:** Switch live between **`YOLO11s @ 640`** (default — fastest, 59.1% test mAP) and **`YOLO11m @ 768`** (higher recall & 67.8% val mAP), or any custom `.pt` placed in `weights/`. Switching detectors auto-selects the recommended input resolution.
+   - **Detection Resolution:** Choose **`640 px`** (real-time) or **`768 px`** (sharper distant players).
+   - **Activity Classification Backbone:** Switch between **`Ensemble (R(2+1)D-18 + ConvNeXt-BiGRU)`** (default — highest accuracy), **`R(2+1)D-18 Only`** (3D CNN), or **`ConvNeXt-Tiny + BiGRU Only`** (2D + Recurrent Attention).
+   - **Multi-Object Tracker:** Switch between **`BoT-SORT`** (GMC camera-pan compensation) and **`ByteTrack`** (lightweight ultra-fast).
    - **Detection Confidence Slider (`0.15 – 0.75`, default `0.30`):** Controls player bounding-box recall vs. precision.
-   - **Pose Fusion Weight Slider (`0.00 – 0.75`, default `0.45`):** Controls how strongly Branch 2 (`UmpirePoseMLP`) influences the activity prediction when an on-field `Umpire` performs a clear signal.
-   - **Spatial Role Refiner Toggle:** Enables/disables pitch-geometry disambiguation for `Striker` (nearest `Wicketkeeper`) vs. `Non-Striker` (near bowler-end `Umpire`) + track-level EMA smoothing.
+   - **Umpire Pose Branch Toggle + Pose Fusion Weight (`0.00 – 0.75`, default `0.45`):** Toggles `YOLO11n-pose + UmpirePoseMLP` and adjusts its fusion weight when an on-field umpire signals.
+   - **Audio-Visual Spectral CNN Toggle:** Enables/disables `CricketAudioCNN` Log-Mel spectrogram fusion (automatically bypassed on silent videos).
+   - **Spatial Role Refiner Toggle:** Enables/disables pitch-geometry disambiguation for `Striker` vs. `Non-Striker` + track-level EMA smoothing.
    - **Appearance ReID Track Linker Toggle:** Enables/disables 128-bin HSV torso histogram relinking across short occlusions and camera pans.
-   - **Video Ensemble Toggle:** Switches between single-backbone `R(2+1)D-18` and the `60/40 R(2+1)D-18 + ConvNeXt-BiGRU` ensemble.
-   - **Audio-Visual Spectral Fusion Toggle:** Enables/disables `CricketAudioCNN` Log-Mel spectrogram fusion (automatically bypassed on silent videos).
    - **Ball Trajectory Trail Toggle:** Toggles the glowing motion-filtered cricket ball trajectory overlay.
+   - An **Active Model Config** pill bar beneath the video summary confirms the exact detector, resolution, tracker, and activity branches used for the current run.
 
 4. **Annotated Video Player & Broadcast HUD**
    Every processed MP4 is transcoded to browser-friendly **H.264 (`yuv420p +faststart`)** with:
@@ -113,6 +117,7 @@ You can also integrate the pipeline programmatically via REST calls:
 | Method & Endpoint | Description |
 | :--- | :--- |
 | `GET /api/health` | Returns GPU availability, active device name, loaded models, and active job count. |
+| `GET /api/models` | Dynamically lists all selectable player detectors in `weights/`, detection resolutions, activity backbones, trackers, and auxiliary branches. |
 | `GET /api/demos` | Lists all pre-computed held-out demo scenarios with summary metadata and URLs. |
 | `GET /api/demos/{demo_id}` | Returns full per-frame JSON annotations for a preset demo (`wide_demo`, `leg_bye_demo`, `boundary_four_demo`, `boundary_six_demo`). |
 | `GET /api/demos/{demo_id}/video` | Streams the annotated H.264 MP4 (supports HTTP Range scrubbing). |
@@ -128,11 +133,14 @@ You can also integrate the pipeline programmatically via REST calls:
 # Check server & GPU health
 Invoke-RestMethod http://127.0.0.1:8000/api/health
 
-# Submit a video clip for analysis
+# Submit a video clip for analysis with custom model selection
 $res = curl.exe -s -X POST http://127.0.0.1:8000/api/analyze `
   -F "file=@outputs/videos/wide_demo.mp4" `
-  -F "conf_threshold=0.30" `
-  -F "enable_ensemble=true" | ConvertFrom-Json
+  -F "player_detector=player_role_yolo11m.pt" `
+  -F "det_imgsz=768" `
+  -F "tracker_type=botsort" `
+  -F "activity_model=ensemble" `
+  -F "conf_threshold=0.30" | ConvertFrom-Json
 
 # Poll job status until completed
 Invoke-RestMethod "http://127.0.0.1:8000/api/jobs/$($res.job_id)"
@@ -148,6 +156,10 @@ Process any local video directly without starting the web server:
 ```powershell
 .\.venv\Scripts\python.exe scripts\run_inference.py `
   --video path\to\match_clip.mp4 `
+  --player-detector player_role_yolo11m.pt `
+  --imgsz 768 `
+  --tracker botsort `
+  --activity-model ensemble `
   --output-video outputs\videos\my_result.mp4 `
   --output-json outputs\annotations\my_result.json `
   --output-csv outputs\annotations\my_result.csv

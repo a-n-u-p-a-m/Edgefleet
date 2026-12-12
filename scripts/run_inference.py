@@ -21,6 +21,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output-csv", default=None, help="Output per-frame CSV annotation path")
     parser.add_argument("--pipeline-config", default="configs/pipeline.yaml", help="Pipeline YAML config")
     parser.add_argument("--activity-config", default="configs/activity_classifier.yaml", help="Activity YAML config")
+    parser.add_argument("--player-detector", default=None, help="Detector checkpoint in weights/ (e.g., player_role_yolo11s.pt or player_role_yolo11m.pt)")
+    parser.add_argument("--imgsz", type=int, default=None, help="Detection resolution (640 or 768)")
+    parser.add_argument("--tracker", choices=["botsort", "bytetrack"], default=None, help="Multi-object tracker")
+    parser.add_argument("--activity-model", choices=["ensemble", "r2plus1d_18", "convnext_bigru"], default=None, help="Activity classification backbone")
+    parser.add_argument("--no-pose", action="store_true", help="Disable Umpire Pose branch")
+    parser.add_argument("--no-audio", action="store_true", help="Disable Audio-Visual CNN branch")
     parser.add_argument("--max-frames", type=int, default=None, help="Optional cap on processed frames")
     parser.add_argument("--device", default=None, help="cuda or cpu (auto-detected if omitted)")
     return parser.parse_args()
@@ -40,12 +46,27 @@ def main() -> None:
         activity_cfg_path=args.activity_config,
         device=args.device,
     )
+    overrides = {}
+    if args.player_detector:
+        overrides["player_detector"] = args.player_detector
+    if args.imgsz:
+        overrides["det_imgsz"] = args.imgsz
+    if args.tracker:
+        overrides["tracker_type"] = args.tracker
+    if args.activity_model:
+        overrides["activity_model"] = args.activity_model
+    if args.no_pose:
+        overrides["enable_pose"] = False
+    if args.no_audio:
+        overrides["enable_audio"] = False
+
     summary = pipe.process_video(
         input_video=in_path,
         output_video=out_video,
         output_json=out_json,
         output_csv=out_csv,
         max_frames=args.max_frames,
+        overrides=overrides,
     )
     print(f"[DONE] {in_path.name} -> {out_video}")
     print(f"  Predicted Outcome : {summary['video_summary']['predicted_outcome']} "
