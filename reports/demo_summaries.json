@@ -1,0 +1,90 @@
+{
+  "wide_demo": {
+    "source_video": "data\\raw\\cricket_delivery_videos\\Dataset\\test\\Wide Balls\\w7.mp4",
+    "output_video": "outputs\\videos\\wide_demo.mp4",
+    "output_json": "outputs\\annotations\\wide_demo.json",
+    "output_csv": "outputs\\annotations\\wide_demo.csv",
+    "video_summary": {
+      "predicted_outcome": "Wide",
+      "peak_confidence": 0.9442,
+      "event_interval_sec": [
+        0.267,
+        1.533
+      ]
+    },
+    "processing_fps": 11.35,
+    "stage_ms_per_frame": {
+      "detect_track": 30.71,
+      "pose": 3.18,
+      "video_act": 14.05,
+      "render": 19.84
+    },
+    "total_frames_processed": 47
+  },
+  "leg_bye_demo": {
+    "source_video": "data\\processed\\demo_inputs\\leg_bye_psl_full.mp4",
+    "output_video": "outputs\\videos\\leg_bye_demo.mp4",
+    "output_json": "outputs\\annotations\\leg_bye_demo.json",
+    "output_csv": "outputs\\annotations\\leg_bye_demo.csv",
+    "video_summary": {
+      "predicted_outcome": "Leg Bye",
+      "peak_confidence": 0.851,
+      "event_interval_sec": [
+        0.267,
+        8.451
+      ]
+    },
+    "processing_fps": 30.47,
+    "stage_ms_per_frame": {
+      "detect_track": 14.08,
+      "pose": 1.2,
+      "video_act": 9.38,
+      "render": 4.74
+    },
+    "total_frames_processed": 254
+  },
+  "boundary_four_demo": {
+    "source_video": "data\\processed\\demo_inputs\\boundary_four_mcg.mp4",
+    "output_video": "outputs\\videos\\boundary_four_demo.mp4",
+    "output_json": "outputs\\annotations\\boundary_four_demo.json",
+    "output_csv": "outputs\\annotations\\boundary_four_demo.csv",
+    "video_summary": {
+      "predicted_outcome": "Boundary",
+      "peak_confidence": 0.793,
+      "event_interval_sec": [
+        0.267,
+        8.475
+      ]
+    },
+    "processing_fps": 43.78,
+    "stage_ms_per_frame": {
+      "detect_track": 11.82,
+      "pose": 0.05,
+      "video_act": 7.69,
+      "render": 1.66
+    },
+    "total_frames_processed": 255
+  },
+  "boundary_six_demo": {
+    "source_video": "data\\processed\\demo_inputs\\boundary_six_ind_eng.mp4",
+    "output_video": "outputs\\videos\\boundary_six_demo.mp4",
+    "output_json": "outputs\\annotations\\boundary_six_demo.json",
+    "output_csv": "outputs\\annotations\\boundary_six_demo.csv",
+    "video_summary": {
+      "predicted_outcome": "Boundary",
+      "peak_confidence": 0.9847,
+      "event_interval_sec": [
+        0.32,
+        8.48
+      ]
+    },
+    "processing_fps": 26.52,
+    "stage_ms_per_frame": {
+      "detect_track": 14.36,
+      "pose": 2.83,
+      "video_act": 9.95,
+      "render": 5.68
+    },
+    "total_frames_processed": 213
+  }
+}

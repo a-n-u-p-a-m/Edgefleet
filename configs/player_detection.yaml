@@ -1,0 +1,29 @@
+# Player Detection & Role Classification Dataset Configuration (YOLO format)
+path: ../data/processed/player_detection
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: Striker
+  1: Non-Striker
+  2: Umpire
+  3: Wicketkeeper
+  4: Other Person
+
+# Training defaults (scoped for NVIDIA RTX 4050 6GB VRAM)
+training:
+  model: weights/pretrained/yolo11s.pt
+  imgsz: 640
+  epochs: 60
+  batch: 16
+  workers: 4
+  optimizer: AdamW
+  lr0: 0.001
+  lrf: 0.01
+  cos_lr: true
+  amp: true
+  mosaic: 1.0
+  close_mosaic: 10
+  patience: 15
+  seed: 42

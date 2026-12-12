@@ -1,0 +1,35 @@
+# End-to-End Cricket Analytics Pipeline Configuration
+models:
+  player_detector: weights/player_role_yolo11s.pt
+  umpire_pose_detector: weights/yolo11n-pose.pt
+  umpire_signal_classifier: weights/umpire_pose_mlp.pt
+  video_activity_classifier: weights/activity_video_r2plus1d.pt
+
+detection:
+  conf_threshold: 0.30
+  iou_threshold: 0.50
+  imgsz: 640
+
+tracking:
+  tracker_type: botsort       # botsort.yaml or bytetrack.yaml
+  track_history_len: 20
+  ema_role_alpha: 0.30
+  enable_spatial_role_refiner: true
+  wk_striker_boost: 0.35
+  umpire_nonstriker_boost: 0.25
+
+visualization:
+  # BGR colors for OpenCV / Hex for Supervision
+  role_colors:
+    Striker: "#22C55E"        # Bright Green
+    Non-Striker: "#06B6D4"    # Cyan / Teal
+    Wicketkeeper: "#F59E0B"   # Amber / Yellow
+    Umpire: "#EF4444"         # Red / Crimson
+    Other Person: "#64748B"   # Slate Gray-Blue
+  event_colors:
+    Normal: "#334155"         # Neutral Slate
+    Wide: "#F97316"           # Orange
+    Leg Bye: "#8B5CF6"        # Purple / Violet
+    Boundary: "#10B981"       # Emerald Green
+  output_codec: libx264
+  output_crf: 23

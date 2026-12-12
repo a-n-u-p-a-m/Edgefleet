@@ -1,0 +1,355 @@
+video_path,label,group_id,source,is_mirrored,split
+data\raw\cricket_delivery_videos\Dataset\test\LBW\lbw11_mirr.mp4,Normal,kag_deliv_lbw_lbw11,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\test\LBW\lbw1_mirr.mp4,Normal,kag_deliv_lbw_lbw1,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\test\LBW\lbw20_mirr.mp4,Normal,kag_deliv_lbw_lbw20,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\test\LBW\lbw21 _mirr.mp4,Normal,kag_deliv_lbw_lbw21,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\test\LBW\lbw22 _mirr.mp4,Normal,kag_deliv_lbw_lbw22,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\test\LBW\lbw26 t_mirr.mp4,Normal,kag_deliv_lbw_lbw26t,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\test\LBW\lbw29_mirr.mp4,Normal,kag_deliv_lbw_lbw29,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\test\LBW\lbw30_mirr.mp4,Normal,kag_deliv_lbw_lbw30,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\test\LBW\lbw9_mirr.mp4,Normal,kag_deliv_lbw_lbw9,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\test\Legal Balls\legalballs31 .mp4,Normal,kag_deliv_legalballs_legalballs31,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\test\Legal Balls\legalballs32 .mp4,Normal,kag_deliv_legalballs_legalballs32,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\test\Legal Balls\legalballs33.mp4,Normal,kag_deliv_legalballs_legalballs33,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\test\Legal Balls\legalballs34.mp4,Normal,kag_deliv_legalballs_legalballs34,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\test\Legal Balls\legalballs35.mp4,Normal,kag_deliv_legalballs_legalballs35,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\test\Legal Balls\legalballs36.mp4,Normal,kag_deliv_legalballs_legalballs36,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\test\Legal Balls\legalballs37.mp4,Normal,kag_deliv_legalballs_legalballs37,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\test\Legal Balls\legalballs38.mp4,Normal,kag_deliv_legalballs_legalballs38,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\test\Legal Balls\legalballs39 .mp4,Normal,kag_deliv_legalballs_legalballs39,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\test\Legal Balls\v10_lb.mp4,Normal,kag_deliv_legalballs_v10_lb,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\test\Legal Balls\v11_lb.mp4,Normal,kag_deliv_legalballs_v11_lb,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\test\Legal Balls\v11_lb_mirr.mp4,Normal,kag_deliv_legalballs_v11_lb,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\test\Legal Balls\v12_lb.mp4,Normal,kag_deliv_legalballs_v12_lb,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\test\Legal Balls\v13_lb.mp4,Normal,kag_deliv_legalballs_v13_lb,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\test\Legal Balls\v13_lb_mirr.mp4,Normal,kag_deliv_legalballs_v13_lb,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\test\Legal Balls\v8_lb.mp4,Normal,kag_deliv_legalballs_v8_lb,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\test\Legal Balls\v8_lb_mirr.mp4,Normal,kag_deliv_legalballs_v8_lb,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\test\Legal Balls\v9_lb.mp4,Normal,kag_deliv_legalballs_v9_lb,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\test\Legal Balls\v9_lb_mirr.mp4,Normal,kag_deliv_legalballs_v9_lb,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\test\No Balls\noballs1_mirr.mp4,Normal,kag_deliv_noballs_noballs1,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\test\No Balls\noballs8.mp4,Normal,kag_deliv_noballs_noballs8,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\test\No Balls\noballs8_mirr.mp4,Normal,kag_deliv_noballs_noballs8,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\test\No Balls\noballs9.mp4,Normal,kag_deliv_noballs_noballs9,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\test\Wide Balls\w11.mp4,Wide,kag_deliv_wideballs_w11,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\test\Wide Balls\w11_mirr.mp4,Wide,kag_deliv_wideballs_w11,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\test\Wide Balls\w12.mp4,Wide,kag_deliv_wideballs_w12,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\test\Wide Balls\w12_mirr.mp4,Wide,kag_deliv_wideballs_w12,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\test\Wide Balls\w13.mp4,Wide,kag_deliv_wideballs_w13,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\test\Wide Balls\w13_mirr.mp4,Wide,kag_deliv_wideballs_w13,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\test\Wide Balls\w15.mp4,Wide,kag_deliv_wideballs_w15,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\test\Wide Balls\w16.mp4,Wide,kag_deliv_wideballs_w16,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\test\Wide Balls\w16_mirr.mp4,Wide,kag_deliv_wideballs_w16,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\test\Wide Balls\w7.mp4,Wide,kag_deliv_wideballs_w7,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw1.mp4,Normal,kag_deliv_lbw_lbw1,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw10.mp4,Normal,kag_deliv_lbw_lbw10,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw11.mp4,Normal,kag_deliv_lbw_lbw11,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw12.mp4,Normal,kag_deliv_lbw_lbw12,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw12_mirr.mp4,Normal,kag_deliv_lbw_lbw12,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw13 .mp4,Normal,kag_deliv_lbw_lbw13,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw13 _mirr.mp4,Normal,kag_deliv_lbw_lbw13,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw14 .mp4,Normal,kag_deliv_lbw_lbw14,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw14 _mirr.mp4,Normal,kag_deliv_lbw_lbw14,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw15t.mp4,Normal,kag_deliv_lbw_lbw15t,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw15t_mirr.mp4,Normal,kag_deliv_lbw_lbw15t,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw16.mp4,Normal,kag_deliv_lbw_lbw16,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw16_mirr.mp4,Normal,kag_deliv_lbw_lbw16,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw17.mp4,Normal,kag_deliv_lbw_lbw17,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw18.mp4,Normal,kag_deliv_lbw_lbw18,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw19 .mp4,Normal,kag_deliv_lbw_lbw19,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw2.mp4,Normal,kag_deliv_lbw_lbw2,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw20.mp4,Normal,kag_deliv_lbw_lbw20,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw21 .mp4,Normal,kag_deliv_lbw_lbw21,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw22 .mp4,Normal,kag_deliv_lbw_lbw22,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw23.mp4,Normal,kag_deliv_lbw_lbw23,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw24 .mp4,Normal,kag_deliv_lbw_lbw24,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw24 _mirr.mp4,Normal,kag_deliv_lbw_lbw24,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw25.mp4,Normal,kag_deliv_lbw_lbw25,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw25_mirr.mp4,Normal,kag_deliv_lbw_lbw25,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw26 t.mp4,Normal,kag_deliv_lbw_lbw26t,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw27.mp4,Normal,kag_deliv_lbw_lbw27,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw27_mirr.mp4,Normal,kag_deliv_lbw_lbw27,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw28 .mp4,Normal,kag_deliv_lbw_lbw28,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw28 _mirr.mp4,Normal,kag_deliv_lbw_lbw28,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw29.mp4,Normal,kag_deliv_lbw_lbw29,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw2_mirr.mp4,Normal,kag_deliv_lbw_lbw2,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw3.mp4,Normal,kag_deliv_lbw_lbw3,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw30.mp4,Normal,kag_deliv_lbw_lbw30,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw3_mirr.mp4,Normal,kag_deliv_lbw_lbw3,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw4.mp4,Normal,kag_deliv_lbw_lbw4,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw4_mirr.mp4,Normal,kag_deliv_lbw_lbw4,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw5 .mp4,Normal,kag_deliv_lbw_lbw5,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw5 _mirr.mp4,Normal,kag_deliv_lbw_lbw5,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw6 .mp4,Normal,kag_deliv_lbw_lbw6,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw7 .mp4,Normal,kag_deliv_lbw_lbw7,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw7 _mirr.mp4,Normal,kag_deliv_lbw_lbw7,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw8.mp4,Normal,kag_deliv_lbw_lbw8,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw8_mirr.mp4,Normal,kag_deliv_lbw_lbw8,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\LBW\lbw9.mp4,Normal,kag_deliv_lbw_lbw9,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs14 .mp4,Normal,kag_deliv_legalballs_legalballs14,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs15.mp4,Normal,kag_deliv_legalballs_legalballs15,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs15_mirr.mp4,Normal,kag_deliv_legalballs_legalballs15,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs16.mp4,Normal,kag_deliv_legalballs_legalballs16,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs17.mp4,Normal,kag_deliv_legalballs_legalballs17,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs18 .mp4,Normal,kag_deliv_legalballs_legalballs18,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs18 _mirr.mp4,Normal,kag_deliv_legalballs_legalballs18,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs19.mp4,Normal,kag_deliv_legalballs_legalballs19,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs19_mirr.mp4,Normal,kag_deliv_legalballs_legalballs19,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs20 .mp4,Normal,kag_deliv_legalballs_legalballs20,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs20 _mirr.mp4,Normal,kag_deliv_legalballs_legalballs20,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs21 .mp4,Normal,kag_deliv_legalballs_legalballs21,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs22.mp4,Normal,kag_deliv_legalballs_legalballs22,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs22_mirr.mp4,Normal,kag_deliv_legalballs_legalballs22,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs23.mp4,Normal,kag_deliv_legalballs_legalballs23,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs23_mirr.mp4,Normal,kag_deliv_legalballs_legalballs23,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs24 .mp4,Normal,kag_deliv_legalballs_legalballs24,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs24 _mirr.mp4,Normal,kag_deliv_legalballs_legalballs24,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs25 .mp4,Normal,kag_deliv_legalballs_legalballs25,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs26.mp4,Normal,kag_deliv_legalballs_legalballs26,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs26_mirr.mp4,Normal,kag_deliv_legalballs_legalballs26,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs27 .mp4,Normal,kag_deliv_legalballs_legalballs27,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs27 _mirr.mp4,Normal,kag_deliv_legalballs_legalballs27,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs28.mp4,Normal,kag_deliv_legalballs_legalballs28,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs29.mp4,Normal,kag_deliv_legalballs_legalballs29,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs30 .mp4,Normal,kag_deliv_legalballs_legalballs30,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs30 _mirr.mp4,Normal,kag_deliv_legalballs_legalballs30,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs40.mp4,Normal,kag_deliv_legalballs_legalballs40,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs41.mp4,Normal,kag_deliv_legalballs_legalballs41,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs42.mp4,Normal,kag_deliv_legalballs_legalballs42,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs43.mp4,Normal,kag_deliv_legalballs_legalballs43,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs44.mp4,Normal,kag_deliv_legalballs_legalballs44,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs45.mp4,Normal,kag_deliv_legalballs_legalballs45,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs46.mp4,Normal,kag_deliv_legalballs_legalballs46,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs47.mp4,Normal,kag_deliv_legalballs_legalballs47,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs48.mp4,Normal,kag_deliv_legalballs_legalballs48,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs49.mp4,Normal,kag_deliv_legalballs_legalballs49,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs50.mp4,Normal,kag_deliv_legalballs_legalballs50,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs51.mp4,Normal,kag_deliv_legalballs_legalballs51,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs52.mp4,Normal,kag_deliv_legalballs_legalballs52,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs53t.mp4,Normal,kag_deliv_legalballs_legalballs53t,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs54 .mp4,Normal,kag_deliv_legalballs_legalballs54,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs55.mp4,Normal,kag_deliv_legalballs_legalballs55,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs57.mp4,Normal,kag_deliv_legalballs_legalballs57,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\legalballs58.mp4,Normal,kag_deliv_legalballs_legalballs58,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\v1_lb.mp4,Normal,kag_deliv_legalballs_v1_lb,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\v1_lb_mirr.mp4,Normal,kag_deliv_legalballs_v1_lb,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\v2_lb.mp4,Normal,kag_deliv_legalballs_v2_lb,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\v3_lb.mp4,Normal,kag_deliv_legalballs_v3_lb,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\v4_lb.mp4,Normal,kag_deliv_legalballs_v4_lb,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\v4_lb_mirr.mp4,Normal,kag_deliv_legalballs_v4_lb,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\v5_lb.mp4,Normal,kag_deliv_legalballs_v5_lb,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\v5_lb_mirr.mp4,Normal,kag_deliv_legalballs_v5_lb,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\v6_lb.mp4,Normal,kag_deliv_legalballs_v6_lb,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\v6_lb_mirr.mp4,Normal,kag_deliv_legalballs_v6_lb,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Legal Balls\v7_lb.mp4,Normal,kag_deliv_legalballs_v7_lb,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\No balls\noballs1.mp4,Normal,kag_deliv_noballs_noballs1,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\No balls\noballs2.mp4,Normal,kag_deliv_noballs_noballs2,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\No balls\noballs2_mirr.mp4,Normal,kag_deliv_noballs_noballs2,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\No balls\noballs3.mp4,Normal,kag_deliv_noballs_noballs3,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\No balls\noballs4.mp4,Normal,kag_deliv_noballs_noballs4,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\No balls\noballs4_mirr.mp4,Normal,kag_deliv_noballs_noballs4,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\No balls\noballs5.mp4,Normal,kag_deliv_noballs_noballs5,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\train\No balls\noballs6.mp4,Normal,kag_deliv_noballs_noballs6,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\No balls\noballs6_mirr.mp4,Normal,kag_deliv_noballs_noballs6,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\No balls\noballs7 .mp4,Normal,kag_deliv_noballs_noballs7,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\No balls\noballs7 _mirr.mp4,Normal,kag_deliv_noballs_noballs7,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\No balls\noballs9_mirr.mp4,Normal,kag_deliv_noballs_noballs9,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v1.mp4,Wide,kag_deliv_wideballs_v1,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v10.mp4,Wide,kag_deliv_wideballs_v10,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v10_mirr.mp4,Wide,kag_deliv_wideballs_v10,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v11.mp4,Wide,kag_deliv_wideballs_v11,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v12.mp4,Wide,kag_deliv_wideballs_v12,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v13.mp4,Wide,kag_deliv_wideballs_v13,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v13_mirr.mp4,Wide,kag_deliv_wideballs_v13,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v14.mp4,Wide,kag_deliv_wideballs_v14,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v15.mp4,Wide,kag_deliv_wideballs_v15,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v16.mp4,Wide,kag_deliv_wideballs_v16,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v16_mirr.mp4,Wide,kag_deliv_wideballs_v16,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v17.mp4,Wide,kag_deliv_wideballs_v17,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v17_mirr.mp4,Wide,kag_deliv_wideballs_v17,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v2.mp4,Wide,kag_deliv_wideballs_v2,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v2_mirr.mp4,Wide,kag_deliv_wideballs_v2,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v3.mp4,Wide,kag_deliv_wideballs_v3,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v4.mp4,Wide,kag_deliv_wideballs_v4,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v4_mirr.mp4,Wide,kag_deliv_wideballs_v4,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v7.mp4,Wide,kag_deliv_wideballs_v7,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v7_mirr.mp4,Wide,kag_deliv_wideballs_v7,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v8.mp4,Wide,kag_deliv_wideballs_v8,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v8_mirr.mp4,Wide,kag_deliv_wideballs_v8,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\v9.mp4,Wide,kag_deliv_wideballs_v9,kaggle_delivery_videos,False,val
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\w1.mp4,Wide,kag_deliv_wideballs_w1,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\w1_mirr.mp4,Wide,kag_deliv_wideballs_w1,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\w2.mp4,Wide,kag_deliv_wideballs_w2,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\w3.mp4,Wide,kag_deliv_wideballs_w3,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\w4.mp4,Wide,kag_deliv_wideballs_w4,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\w4_mirr.mp4,Wide,kag_deliv_wideballs_w4,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\w5.mp4,Wide,kag_deliv_wideballs_w5,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\w5_mirr.mp4,Wide,kag_deliv_wideballs_w5,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\w6.mp4,Wide,kag_deliv_wideballs_w6,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\w6_mirr.mp4,Wide,kag_deliv_wideballs_w6,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\wideballs1 .mp4,Wide,kag_deliv_wideballs_wideballs1,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\wideballs1 _mirr.mp4,Wide,kag_deliv_wideballs_wideballs1,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\wideballs10.mp4,Wide,kag_deliv_wideballs_wideballs10,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\wideballs10_mirr.mp4,Wide,kag_deliv_wideballs_wideballs10,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\wideballs2.mp4,Wide,kag_deliv_wideballs_wideballs2,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\wideballs2_mirr.mp4,Wide,kag_deliv_wideballs_wideballs2,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\wideballs3.mp4,Wide,kag_deliv_wideballs_wideballs3,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\wideballs3_mirr.mp4,Wide,kag_deliv_wideballs_wideballs3,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\wideballs4.mp4,Wide,kag_deliv_wideballs_wideballs4,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\wideballs4_mirr.mp4,Wide,kag_deliv_wideballs_wideballs4,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\wideballs5.mp4,Wide,kag_deliv_wideballs_wideballs5,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\wideballs6.mp4,Wide,kag_deliv_wideballs_wideballs6,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\wideballs6_mirr.mp4,Wide,kag_deliv_wideballs_wideballs6,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\wideballs7.mp4,Wide,kag_deliv_wideballs_wideballs7,kaggle_delivery_videos,False,test
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\wideballs8 .mp4,Wide,kag_deliv_wideballs_wideballs8,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\wideballs8 _mirr.mp4,Wide,kag_deliv_wideballs_wideballs8,kaggle_delivery_videos,True,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\wideballs9.mp4,Wide,kag_deliv_wideballs_wideballs9,kaggle_delivery_videos,False,train
+data\raw\cricket_delivery_videos\Dataset\train\Wide Balls\wideballs9_mirr.mp4,Wide,kag_deliv_wideballs_wideballs9,kaggle_delivery_videos,True,train
+data\processed\activity_clips\Wide\yt_wide_HS0K_seg00.mp4,Wide,yt_wide_HS0K,HS0K-7HqCXQ.mp4,False,train
+data\processed\activity_clips\Wide\yt_wide_HS0K_seg01.mp4,Wide,yt_wide_HS0K,HS0K-7HqCXQ.mp4,False,train
+data\processed\activity_clips\Wide\yt_wide_HS0K_seg02.mp4,Wide,yt_wide_HS0K,HS0K-7HqCXQ.mp4,False,train
+data\processed\activity_clips\Wide\yt_wide_LA0q_seg00.mp4,Wide,yt_wide_LA0q,LA0q0pihutU.mp4,False,train
+data\processed\activity_clips\Wide\yt_wide_LA0q_seg01.mp4,Wide,yt_wide_LA0q,LA0q0pihutU.mp4,False,train
+data\processed\activity_clips\Wide\yt_wide_LA0q_seg02.mp4,Wide,yt_wide_LA0q,LA0q0pihutU.mp4,False,train
+data\processed\activity_clips\Wide\yt_wide_LA0q_seg03.mp4,Wide,yt_wide_LA0q,LA0q0pihutU.mp4,False,train
+data\processed\activity_clips\Wide\yt_wide_LA0q_seg04.mp4,Wide,yt_wide_LA0q,LA0q0pihutU.mp4,False,train
+data\processed\activity_clips\Wide\yt_wide_LA0q_seg05.mp4,Wide,yt_wide_LA0q,LA0q0pihutU.mp4,False,train
+data\processed\activity_clips\Wide\kag_wide_inzamam_seg00.mp4,Wide,kag_wide_inzamam,WORST OVER - Inzamam ul haq BOWLING vs India - JERKING Wides No - balls - 1996.mp4,False,val
+data\processed\activity_clips\Wide\kag_wide_inzamam_seg01.mp4,Wide,kag_wide_inzamam,WORST OVER - Inzamam ul haq BOWLING vs India - JERKING Wides No - balls - 1996.mp4,False,val
+data\processed\activity_clips\Wide\kag_wide_inzamam_seg02.mp4,Wide,kag_wide_inzamam,WORST OVER - Inzamam ul haq BOWLING vs India - JERKING Wides No - balls - 1996.mp4,False,val
+data\processed\activity_clips\Wide\kag_wide_inzamam_seg03.mp4,Wide,kag_wide_inzamam,WORST OVER - Inzamam ul haq BOWLING vs India - JERKING Wides No - balls - 1996.mp4,False,val
+data\processed\activity_clips\Wide\kag_wide_inzamam_seg04.mp4,Wide,kag_wide_inzamam,WORST OVER - Inzamam ul haq BOWLING vs India - JERKING Wides No - balls - 1996.mp4,False,val
+data\processed\activity_clips\Wide\kag_wide_inzamam_seg05.mp4,Wide,kag_wide_inzamam,WORST OVER - Inzamam ul haq BOWLING vs India - JERKING Wides No - balls - 1996.mp4,False,val
+data\processed\activity_clips\Wide\kag_wide_inzamam_seg06.mp4,Wide,kag_wide_inzamam,WORST OVER - Inzamam ul haq BOWLING vs India - JERKING Wides No - balls - 1996.mp4,False,val
+data\processed\activity_clips\Wide\kag_wide_inzamam_seg07.mp4,Wide,kag_wide_inzamam,WORST OVER - Inzamam ul haq BOWLING vs India - JERKING Wides No - balls - 1996.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_road_safety_seg00.mp4,Boundary,kag_bnd_road_safety,Road Safety World Series  India Legends Vs Bangladesh Legends  Sixes + Boundaries of the match.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_road_safety_seg01.mp4,Boundary,kag_bnd_road_safety,Road Safety World Series  India Legends Vs Bangladesh Legends  Sixes + Boundaries of the match.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_road_safety_seg02.mp4,Boundary,kag_bnd_road_safety,Road Safety World Series  India Legends Vs Bangladesh Legends  Sixes + Boundaries of the match.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_road_safety_seg03.mp4,Boundary,kag_bnd_road_safety,Road Safety World Series  India Legends Vs Bangladesh Legends  Sixes + Boundaries of the match.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_road_safety_seg04.mp4,Boundary,kag_bnd_road_safety,Road Safety World Series  India Legends Vs Bangladesh Legends  Sixes + Boundaries of the match.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_road_safety_seg05.mp4,Boundary,kag_bnd_road_safety,Road Safety World Series  India Legends Vs Bangladesh Legends  Sixes + Boundaries of the match.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_road_safety_seg06.mp4,Boundary,kag_bnd_road_safety,Road Safety World Series  India Legends Vs Bangladesh Legends  Sixes + Boundaries of the match.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_road_safety_seg07.mp4,Boundary,kag_bnd_road_safety,Road Safety World Series  India Legends Vs Bangladesh Legends  Sixes + Boundaries of the match.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_road_safety_seg08.mp4,Boundary,kag_bnd_road_safety,Road Safety World Series  India Legends Vs Bangladesh Legends  Sixes + Boundaries of the match.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_road_safety_seg09.mp4,Boundary,kag_bnd_road_safety,Road Safety World Series  India Legends Vs Bangladesh Legends  Sixes + Boundaries of the match.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_road_safety_seg10.mp4,Boundary,kag_bnd_road_safety,Road Safety World Series  India Legends Vs Bangladesh Legends  Sixes + Boundaries of the match.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_road_safety_seg11.mp4,Boundary,kag_bnd_road_safety,Road Safety World Series  India Legends Vs Bangladesh Legends  Sixes + Boundaries of the match.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_road_safety_seg12.mp4,Boundary,kag_bnd_road_safety,Road Safety World Series  India Legends Vs Bangladesh Legends  Sixes + Boundaries of the match.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_road_safety_seg13.mp4,Boundary,kag_bnd_road_safety,Road Safety World Series  India Legends Vs Bangladesh Legends  Sixes + Boundaries of the match.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_road_safety_seg14.mp4,Boundary,kag_bnd_road_safety,Road Safety World Series  India Legends Vs Bangladesh Legends  Sixes + Boundaries of the match.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_road_safety_seg15.mp4,Boundary,kag_bnd_road_safety,Road Safety World Series  India Legends Vs Bangladesh Legends  Sixes + Boundaries of the match.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_sachin_lee_seg00.mp4,Boundary,kag_bnd_sachin_lee,Sachins Classic Straight Drive  Bret Lee  4404  Tony Greig Commentary  MCG 2008.mp4,False,test
+data\processed\activity_clips\Boundary\kag_bnd_sachin_lee_seg01.mp4,Boundary,kag_bnd_sachin_lee,Sachins Classic Straight Drive  Bret Lee  4404  Tony Greig Commentary  MCG 2008.mp4,False,test
+data\processed\activity_clips\Boundary\kag_bnd_sachin_lee_seg02.mp4,Boundary,kag_bnd_sachin_lee,Sachins Classic Straight Drive  Bret Lee  4404  Tony Greig Commentary  MCG 2008.mp4,False,test
+data\processed\activity_clips\Boundary\kag_bnd_sachin_lee_seg03.mp4,Boundary,kag_bnd_sachin_lee,Sachins Classic Straight Drive  Bret Lee  4404  Tony Greig Commentary  MCG 2008.mp4,False,test
+data\processed\activity_clips\Boundary\kag_bnd_sachin_lee_seg04.mp4,Boundary,kag_bnd_sachin_lee,Sachins Classic Straight Drive  Bret Lee  4404  Tony Greig Commentary  MCG 2008.mp4,False,test
+data\processed\activity_clips\Boundary\kag_bnd_sachin_lee_seg05.mp4,Boundary,kag_bnd_sachin_lee,Sachins Classic Straight Drive  Bret Lee  4404  Tony Greig Commentary  MCG 2008.mp4,False,test
+data\processed\activity_clips\Boundary\kag_bnd_sachin_lee_seg06.mp4,Boundary,kag_bnd_sachin_lee,Sachins Classic Straight Drive  Bret Lee  4404  Tony Greig Commentary  MCG 2008.mp4,False,test
+data\processed\activity_clips\Boundary\kag_bnd_sachin_lee_seg07.mp4,Boundary,kag_bnd_sachin_lee,Sachins Classic Straight Drive  Bret Lee  4404  Tony Greig Commentary  MCG 2008.mp4,False,test
+data\processed\activity_clips\Boundary\kag_bnd_sachin_caddick_seg00.mp4,Boundary,kag_bnd_sachin_caddick,Sachins EPIC REPLY to Caddick 44644 with Tony Greigs commentary.mp4,False,train
+data\processed\activity_clips\Boundary\kag_bnd_sachin_caddick_seg01.mp4,Boundary,kag_bnd_sachin_caddick,Sachins EPIC REPLY to Caddick 44644 with Tony Greigs commentary.mp4,False,train
+data\processed\activity_clips\Boundary\kag_bnd_sachin_caddick_seg02.mp4,Boundary,kag_bnd_sachin_caddick,Sachins EPIC REPLY to Caddick 44644 with Tony Greigs commentary.mp4,False,train
+data\processed\activity_clips\Boundary\kag_bnd_sachin_caddick_seg03.mp4,Boundary,kag_bnd_sachin_caddick,Sachins EPIC REPLY to Caddick 44644 with Tony Greigs commentary.mp4,False,train
+data\processed\activity_clips\Boundary\kag_bnd_sachin_caddick_seg04.mp4,Boundary,kag_bnd_sachin_caddick,Sachins EPIC REPLY to Caddick 44644 with Tony Greigs commentary.mp4,False,train
+data\processed\activity_clips\Boundary\kag_bnd_sachin_caddick_seg05.mp4,Boundary,kag_bnd_sachin_caddick,Sachins EPIC REPLY to Caddick 44644 with Tony Greigs commentary.mp4,False,train
+data\processed\activity_clips\Boundary\kag_bnd_sachin_caddick_seg06.mp4,Boundary,kag_bnd_sachin_caddick,Sachins EPIC REPLY to Caddick 44644 with Tony Greigs commentary.mp4,False,train
+data\processed\activity_clips\Boundary\kag_bnd_sachin_caddick_seg07.mp4,Boundary,kag_bnd_sachin_caddick,Sachins EPIC REPLY to Caddick 44644 with Tony Greigs commentary.mp4,False,train
+data\processed\activity_clips\Boundary\kag_bnd_sachin_caddick_seg08.mp4,Boundary,kag_bnd_sachin_caddick,Sachins EPIC REPLY to Caddick 44644 with Tony Greigs commentary.mp4,False,train
+data\processed\activity_clips\Boundary\kag_bnd_zaheer_sixes_seg00.mp4,Boundary,kag_bnd_zaheer_sixes,Zaheer Khans 4 ball 4 sixes and Tony Greigs Commentary.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_zaheer_sixes_seg01.mp4,Boundary,kag_bnd_zaheer_sixes,Zaheer Khans 4 ball 4 sixes and Tony Greigs Commentary.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_zaheer_sixes_seg02.mp4,Boundary,kag_bnd_zaheer_sixes,Zaheer Khans 4 ball 4 sixes and Tony Greigs Commentary.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_zaheer_sixes_seg03.mp4,Boundary,kag_bnd_zaheer_sixes,Zaheer Khans 4 ball 4 sixes and Tony Greigs Commentary.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_zaheer_sixes_seg04.mp4,Boundary,kag_bnd_zaheer_sixes,Zaheer Khans 4 ball 4 sixes and Tony Greigs Commentary.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_zaheer_sixes_seg05.mp4,Boundary,kag_bnd_zaheer_sixes,Zaheer Khans 4 ball 4 sixes and Tony Greigs Commentary.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_zaheer_sixes_seg06.mp4,Boundary,kag_bnd_zaheer_sixes,Zaheer Khans 4 ball 4 sixes and Tony Greigs Commentary.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_zaheer_sixes_seg07.mp4,Boundary,kag_bnd_zaheer_sixes,Zaheer Khans 4 ball 4 sixes and Tony Greigs Commentary.mp4,False,val
+data\processed\activity_clips\Boundary\kag_bnd_ganguly_sixes_seg00.mp4,Boundary,kag_bnd_ganguly_sixes,(HQ) Gangulys ROOF! Clears the roof 3 times - ToNY Grieg Classic Commentary.mp4,False,train
+data\processed\activity_clips\Boundary\kag_bnd_ganguly_sixes_seg01.mp4,Boundary,kag_bnd_ganguly_sixes,(HQ) Gangulys ROOF! Clears the roof 3 times - ToNY Grieg Classic Commentary.mp4,False,train
+data\processed\activity_clips\Boundary\kag_bnd_ganguly_sixes_seg02.mp4,Boundary,kag_bnd_ganguly_sixes,(HQ) Gangulys ROOF! Clears the roof 3 times - ToNY Grieg Classic Commentary.mp4,False,train
+data\processed\activity_clips\Boundary\kag_bnd_ganguly_sixes_seg03.mp4,Boundary,kag_bnd_ganguly_sixes,(HQ) Gangulys ROOF! Clears the roof 3 times - ToNY Grieg Classic Commentary.mp4,False,train
+data\processed\activity_clips\Boundary\kag_bnd_ganguly_sixes_seg04.mp4,Boundary,kag_bnd_ganguly_sixes,(HQ) Gangulys ROOF! Clears the roof 3 times - ToNY Grieg Classic Commentary.mp4,False,train
+data\processed\activity_clips\Boundary\kag_bnd_ganguly_sixes_seg05.mp4,Boundary,kag_bnd_ganguly_sixes,(HQ) Gangulys ROOF! Clears the roof 3 times - ToNY Grieg Classic Commentary.mp4,False,train
+data\processed\activity_clips\Boundary\kag_bnd_ganguly_sixes_seg06.mp4,Boundary,kag_bnd_ganguly_sixes,(HQ) Gangulys ROOF! Clears the roof 3 times - ToNY Grieg Classic Commentary.mp4,False,train
+data\processed\activity_clips\Boundary\kag_bnd_ganguly_sixes_seg07.mp4,Boundary,kag_bnd_ganguly_sixes,(HQ) Gangulys ROOF! Clears the roof 3 times - ToNY Grieg Classic Commentary.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_abd360_seg00.mp4,Boundary,yt_bnd_abd360,9jbpR1SlE8Y.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_abd360_seg01.mp4,Boundary,yt_bnd_abd360,9jbpR1SlE8Y.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_abd360_seg02.mp4,Boundary,yt_bnd_abd360,9jbpR1SlE8Y.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_abd360_seg03.mp4,Boundary,yt_bnd_abd360,9jbpR1SlE8Y.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_abd360_seg04.mp4,Boundary,yt_bnd_abd360,9jbpR1SlE8Y.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_abd360_seg05.mp4,Boundary,yt_bnd_abd360,9jbpR1SlE8Y.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_abd360_seg06.mp4,Boundary,yt_bnd_abd360,9jbpR1SlE8Y.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_yuvraj6_seg00.mp4,Boundary,yt_bnd_yuvraj6,j-5re1bjfGM.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_yuvraj6_seg01.mp4,Boundary,yt_bnd_yuvraj6,j-5re1bjfGM.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_yuvraj6_seg02.mp4,Boundary,yt_bnd_yuvraj6,j-5re1bjfGM.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_yuvraj6_seg03.mp4,Boundary,yt_bnd_yuvraj6,j-5re1bjfGM.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_yuvraj6_seg04.mp4,Boundary,yt_bnd_yuvraj6,j-5re1bjfGM.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_yuvraj6_seg05.mp4,Boundary,yt_bnd_yuvraj6,j-5re1bjfGM.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_yuvraj6_seg06.mp4,Boundary,yt_bnd_yuvraj6,j-5re1bjfGM.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_yuvraj6_seg07.mp4,Boundary,yt_bnd_yuvraj6,j-5re1bjfGM.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_sky6_seg00.mp4,Boundary,yt_bnd_sky6,w1ls0Q9e22g.mp4,False,test
+data\processed\activity_clips\Boundary\yt_bnd_sky6_seg01.mp4,Boundary,yt_bnd_sky6,w1ls0Q9e22g.mp4,False,test
+data\processed\activity_clips\Boundary\yt_bnd_sky6_seg02.mp4,Boundary,yt_bnd_sky6,w1ls0Q9e22g.mp4,False,test
+data\processed\activity_clips\Boundary\yt_bnd_sky6_seg03.mp4,Boundary,yt_bnd_sky6,w1ls0Q9e22g.mp4,False,test
+data\processed\activity_clips\Boundary\yt_bnd_sky6_seg04.mp4,Boundary,yt_bnd_sky6,w1ls0Q9e22g.mp4,False,test
+data\processed\activity_clips\Boundary\yt_bnd_sky6_seg05.mp4,Boundary,yt_bnd_sky6,w1ls0Q9e22g.mp4,False,test
+data\processed\activity_clips\Boundary\yt_bnd_sky6_seg06.mp4,Boundary,yt_bnd_sky6,w1ls0Q9e22g.mp4,False,test
+data\processed\activity_clips\Boundary\yt_bnd_amit4_seg00.mp4,Boundary,yt_bnd_amit4,qVN2gwgUBOY.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_amit4_seg01.mp4,Boundary,yt_bnd_amit4,qVN2gwgUBOY.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_amit4_seg02.mp4,Boundary,yt_bnd_amit4,qVN2gwgUBOY.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_viv_seg00.mp4,Boundary,yt_bnd_viv,OZXB5blfak8.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_viv_seg01.mp4,Boundary,yt_bnd_viv,OZXB5blfak8.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_viv_seg02.mp4,Boundary,yt_bnd_viv,OZXB5blfak8.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_viv_seg03.mp4,Boundary,yt_bnd_viv,OZXB5blfak8.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_viv_seg04.mp4,Boundary,yt_bnd_viv,OZXB5blfak8.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_viv_seg05.mp4,Boundary,yt_bnd_viv,OZXB5blfak8.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_signal4_seg00.mp4,Boundary,yt_bnd_signal4,hoxVjXgHIHw.mp4,False,train
+data\processed\activity_clips\Boundary\yt_bnd_signal4_seg01.mp4,Boundary,yt_bnd_signal4,hoxVjXgHIHw.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_psl_multan_seg00.mp4,Leg Bye,yt_lb_psl_multan,LGkaEBKG7Sw.mp4,False,test
+data\processed\activity_clips\Leg_Bye\yt_lb_psl_multan_seg01.mp4,Leg Bye,yt_lb_psl_multan,LGkaEBKG7Sw.mp4,False,test
+data\processed\activity_clips\Leg_Bye\yt_lb_psl_multan_seg02.mp4,Leg Bye,yt_lb_psl_multan,LGkaEBKG7Sw.mp4,False,test
+data\processed\activity_clips\Leg_Bye\yt_lb_psl_multan_seg03.mp4,Leg Bye,yt_lb_psl_multan,LGkaEBKG7Sw.mp4,False,test
+data\processed\activity_clips\Leg_Bye\yt_lb_psl_multan_seg04.mp4,Leg Bye,yt_lb_psl_multan,LGkaEBKG7Sw.mp4,False,test
+data\processed\activity_clips\Leg_Bye\yt_lb_7legbyes_seg00.mp4,Leg Bye,yt_lb_7legbyes,rR78_hQgoq4.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_7legbyes_seg01.mp4,Leg Bye,yt_lb_7legbyes,rR78_hQgoq4.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_7legbyes_seg02.mp4,Leg Bye,yt_lb_7legbyes,rR78_hQgoq4.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_7legbyes_seg03.mp4,Leg Bye,yt_lb_7legbyes,rR78_hQgoq4.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_7legbyes_seg04.mp4,Leg Bye,yt_lb_7legbyes,rR78_hQgoq4.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_7legbyes_seg05.mp4,Leg Bye,yt_lb_7legbyes,rR78_hQgoq4.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_7legbyes_seg06.mp4,Leg Bye,yt_lb_7legbyes,rR78_hQgoq4.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_7legbyes_seg07.mp4,Leg Bye,yt_lb_7legbyes,rR78_hQgoq4.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_7legbyes_seg08.mp4,Leg Bye,yt_lb_7legbyes,rR78_hQgoq4.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_7legbyes_seg09.mp4,Leg Bye,yt_lb_7legbyes,rR78_hQgoq4.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_sarmad_seg00.mp4,Leg Bye,yt_lb_sarmad,NnIy1HX9nEY.mp4,False,val
+data\processed\activity_clips\Leg_Bye\yt_lb_saad_seg00.mp4,Leg Bye,yt_lb_saad,hLI726Y0wrI.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_signal_seg00.mp4,Leg Bye,yt_lb_signal,OOKNXBYfc2Q.mp4,False,test
+data\processed\activity_clips\Leg_Bye\yt_lb_rohit_pad_seg00.mp4,Leg Bye,yt_lb_rohit_pad,603GsLny2NM.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_rohit_pad_seg01.mp4,Leg Bye,yt_lb_rohit_pad,603GsLny2NM.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_rohit_pad_seg02.mp4,Leg Bye,yt_lb_rohit_pad,603GsLny2NM.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_rohit_pad_seg03.mp4,Leg Bye,yt_lb_rohit_pad,603GsLny2NM.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_rohit_pad_seg04.mp4,Leg Bye,yt_lb_rohit_pad,603GsLny2NM.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_rohit_pad_seg05.mp4,Leg Bye,yt_lb_rohit_pad,603GsLny2NM.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_stump_byes_seg00.mp4,Leg Bye,yt_lb_stump_byes,gxrPdAfEQWA.mp4,False,val
+data\processed\activity_clips\Leg_Bye\yt_lb_stump_byes_seg01.mp4,Leg Bye,yt_lb_stump_byes,gxrPdAfEQWA.mp4,False,val
+data\processed\activity_clips\Leg_Bye\yt_lb_stump_byes_seg02.mp4,Leg Bye,yt_lb_stump_byes,gxrPdAfEQWA.mp4,False,val
+data\processed\activity_clips\Leg_Bye\yt_lb_stump_byes_seg03.mp4,Leg Bye,yt_lb_stump_byes,gxrPdAfEQWA.mp4,False,val
+data\processed\activity_clips\Leg_Bye\yt_lb_stump_byes_seg04.mp4,Leg Bye,yt_lb_stump_byes,gxrPdAfEQWA.mp4,False,val
+data\processed\activity_clips\Leg_Bye\yt_lb_stump_byes_seg05.mp4,Leg Bye,yt_lb_stump_byes,gxrPdAfEQWA.mp4,False,val
+data\processed\activity_clips\Leg_Bye\yt_lb_stokes_deflect_seg00.mp4,Leg Bye,yt_lb_stokes_deflect,n6WupnbUhNw.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_stokes_deflect_seg01.mp4,Leg Bye,yt_lb_stokes_deflect,n6WupnbUhNw.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_stokes_deflect_seg02.mp4,Leg Bye,yt_lb_stokes_deflect,n6WupnbUhNw.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_stokes_deflect_seg03.mp4,Leg Bye,yt_lb_stokes_deflect,n6WupnbUhNw.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_stokes_deflect_seg04.mp4,Leg Bye,yt_lb_stokes_deflect,n6WupnbUhNw.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_stokes_deflect_seg05.mp4,Leg Bye,yt_lb_stokes_deflect,n6WupnbUhNw.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_stokes_deflect_seg06.mp4,Leg Bye,yt_lb_stokes_deflect,n6WupnbUhNw.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_stokes_deflect_seg07.mp4,Leg Bye,yt_lb_stokes_deflect,n6WupnbUhNw.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_stokes_deflect_seg09.mp4,Leg Bye,yt_lb_stokes_deflect,n6WupnbUhNw.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_confusing4_seg00.mp4,Leg Bye,yt_lb_confusing4,QNJCLcgGqSQ.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_confusing4_seg01.mp4,Leg Bye,yt_lb_confusing4,QNJCLcgGqSQ.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_confusing4_seg02.mp4,Leg Bye,yt_lb_confusing4,QNJCLcgGqSQ.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_confusing4_seg03.mp4,Leg Bye,yt_lb_confusing4,QNJCLcgGqSQ.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_confusing4_seg04.mp4,Leg Bye,yt_lb_confusing4,QNJCLcgGqSQ.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_archer_deflect_seg00.mp4,Leg Bye,yt_lb_archer_deflect,zv8dVncYyNU.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_archer_deflect_seg01.mp4,Leg Bye,yt_lb_archer_deflect,zv8dVncYyNU.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_archer_deflect_seg02.mp4,Leg Bye,yt_lb_archer_deflect,zv8dVncYyNU.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_archer_deflect_seg03.mp4,Leg Bye,yt_lb_archer_deflect,zv8dVncYyNU.mp4,False,train
+data\processed\activity_clips\Leg_Bye\yt_lb_archer_deflect_seg04.mp4,Leg Bye,yt_lb_archer_deflect,zv8dVncYyNU.mp4,False,train

@@ -1,0 +1,53 @@
+{
+  "splits": {
+    "train": [
+      "Dream11 IPL  CSK VS MI  Highlights 2020.mp4",
+      "DC vs KXIP IPL 2nd match highlights HD 2020 ipl2020.mp4",
+      "IPL MATCH  RCB vs SRH IPL Match Highlights 2020.mp4",
+      "Mi vs Kxip Highlights  Ipl 2020 full match highlights.mp4",
+      "Road Safety World Series  India Legends Vs Bangladesh Legends  Sixes + Boundaries of the match.mp4",
+      "Rohit Sharma Hits 140 India v Pakistan - Match Highlights  ICC Cricket World Cup 2019.mp4",
+      "India claim stunning series win end Australias Gabba streak  Vodafone Test Series 2020-21.mp4",
+      "cricket_delivery_videos (train partition, 183 frames)"
+    ],
+    "val": [
+      "KKR vs RCB Virat AB guide RCB to easy win.mp4",
+      "Simmons and Russell Upset Hosts. India vs West Indies  ICC Mens WT20 Semi-Final 2016 - Highlights.mp4",
+      "cricket_delivery_videos (val partition, 40 frames)"
+    ],
+    "test": [
+      "Incredible Final Over of Englands Innings!  Stokes Forces Super Over  ICC Cricket World Cup 2019.mp4",
+      "Sachins Classic Straight Drive  Bret Lee  4404  Tony Greig Commentary  MCG 2008.mp4",
+      "Zaheer Khans 4 ball 4 sixes and Tony Greigs Commentary.mp4",
+      "cricket_delivery_videos (test partition, 40 frames)"
+    ]
+  },
+  "class_counts": {
+    "train": {
+      "Other Person": 1552,
+      "Striker": 501,
+      "Umpire": 271,
+      "Non-Striker": 353,
+      "Wicketkeeper": 472
+    },
+    "val": {
+      "Striker": 128,
+      "Non-Striker": 104,
+      "Wicketkeeper": 115,
+      "Other Person": 384,
+      "Umpire": 70
+    },
+    "test": {
+      "Other Person": 270,
+      "Striker": 78,
+      "Umpire": 53,
+      "Wicketkeeper": 66,
+      "Non-Striker": 60
+    }
+  },
+  "total_images": {
+    "train": 642,
+    "val": 158,
+    "test": 103
+  }
+}

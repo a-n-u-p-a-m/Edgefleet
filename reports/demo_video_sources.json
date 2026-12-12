@@ -1,0 +1,6 @@
+{
+  "wide_demo": "data\\raw\\cricket_delivery_videos\\Dataset\\test\\Wide Balls\\w7.mp4",
+  "leg_bye_demo": "data\\processed\\demo_inputs\\leg_bye_psl_full.mp4",
+  "boundary_four_demo": "data\\processed\\demo_inputs\\boundary_four_mcg.mp4",
+  "boundary_six_demo": "data\\processed\\demo_inputs\\boundary_six_ind_eng.mp4"
+}

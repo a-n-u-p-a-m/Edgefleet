@@ -1,0 +1,13 @@
+{
+  "map50": 0.5906,
+  "map50_95": 0.532,
+  "precision": 0.5674,
+  "recall": 0.5158,
+  "per_class_ap50": {
+    "Striker": 0.4598,
+    "Non-Striker": 0.5258,
+    "Umpire": 0.6249,
+    "Wicketkeeper": 0.6101,
+    "Other Person": 0.7322
+  }
+}

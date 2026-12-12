@@ -1,0 +1,45 @@
+# Dual-Branch Cricket Activity / Delivery Outcome Classifier Configuration
+classes:
+  0: Normal
+  1: Wide
+  2: Leg Bye
+  3: Boundary
+
+# Branch 1: Spatio-Temporal Video Sequence Model
+video_branch:
+  architecture: r2plus1d_18   # options: r2plus1d_18, swin3d_t, convnext_bigru
+  num_frames: 16
+  frame_size: 160             # 160x160 for r2plus1d_18 (fits 6GB VRAM cleanly)
+  clip_duration_sec: 5.0
+  batch_size: 4
+  grad_accum_steps: 4         # effective batch size = 16
+  warmup_epochs: 5
+  finetune_epochs: 25
+  lr_head: 1.0e-3
+  lr_backbone: 1.0e-4
+  weight_decay: 1.0e-4
+  label_smoothing: 0.1
+  amp: true
+  seed: 42
+
+# Branch 2: Umpire Pose / Gesture Signal Classifier
+pose_branch:
+  pose_model: yolo11n-pose.pt
+  input_dim: 61               # 17*(x,y,conf)=51 normalized keypoints + 10 geometric joint angles/ratios
+  hidden_dim: 128
+  dropout: 0.3
+  epochs: 60
+  batch_size: 32
+  lr: 1.0e-3
+  seed: 42
+
+# Late Fusion & Temporal Smoothing
+fusion:
+  window_frames: 16
+  window_stride: 4
+  umpire_det_conf_threshold: 0.55
+  pose_signal_conf_threshold: 0.65
+  pose_fusion_weight: 0.45    # alpha_t when strong umpire signal is detected
+  ema_alpha: 0.35
+  event_conf_threshold: 0.50
+  min_event_persistence_windows: 2

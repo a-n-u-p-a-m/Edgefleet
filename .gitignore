@@ -1,0 +1,31 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Raw / Intermediate Datasets & Base Pretrained Teacher Weights
+data/raw/
+data/processed/
+weights/pretrained/
+*.zip
+*.tar.gz
+*.rar
+
+# Training Runs & Logs
+runs/
+wandb/
+*.log
+.DS_Store
+Thumbs.db
+
+# Credentials & Secrets
+.env
+kaggle.json
+roboflow_api_key.txt
+
+# Assessment prompt PDF (keep local, do not clutter submission repo if unneeded)
+edgefleet_ai_test_kit.pdf

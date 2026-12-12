@@ -1,0 +1,631 @@
+frame_idx,timestamp_sec,activity_label,activity_conf,event_triggered,cue_source,track_id,player_role,role_conf,x1,y1,x2,y2
+0,0.0,Normal,1.0,False,init,1,Wicketkeeper,0.8059,216.5,46.3,578.6,414.3
+1,0.033,Normal,1.0,False,init,1,Wicketkeeper,0.7968,216.2,47.8,570.7,415.4
+2,0.067,Normal,1.0,False,init,1,Wicketkeeper,0.7706,217.8,49.0,567.9,415.6
+3,0.1,Normal,1.0,False,init,1,Wicketkeeper,0.7524,217.4,49.2,567.2,415.4
+4,0.134,Normal,1.0,False,init,1,Wicketkeeper,0.7476,225.9,49.0,566.4,415.8
+5,0.167,Normal,1.0,False,init,1,Wicketkeeper,0.7174,238.2,47.4,568.1,415.9
+6,0.2,Normal,1.0,False,init,1,Wicketkeeper,0.6825,246.6,44.8,568.7,413.7
+7,0.234,Normal,1.0,False,init,-1,,,,,,
+8,0.267,Leg Bye,0.7455,True,video,2,Other Person,0.8723,423.7,104.7,449.1,161.5
+8,0.267,Leg Bye,0.7455,True,video,3,Umpire,0.7738,416.2,234.0,444.2,313.9
+8,0.267,Leg Bye,0.7455,True,video,4,Other Person,0.7517,409.9,28.8,428.7,75.4
+8,0.267,Leg Bye,0.7455,True,video,6,Striker,0.3991,495.4,196.6,517.9,276.2
+8,0.267,Leg Bye,0.7455,True,video,7,Other Person,0.5373,375.2,241.3,401.9,318.2
+9,0.301,Leg Bye,0.7476,True,video,2,Other Person,0.8725,423.9,104.9,449.3,161.9
+9,0.301,Leg Bye,0.7476,True,video,3,Umpire,0.7752,416.2,234.0,444.2,314.2
+9,0.301,Leg Bye,0.7476,True,video,4,Other Person,0.755,410.0,28.8,428.7,75.4
+9,0.301,Leg Bye,0.7476,True,video,6,Striker,0.3988,495.2,196.7,517.9,276.3
+9,0.301,Leg Bye,0.7476,True,video,7,Other Person,0.5396,375.1,241.1,401.9,316.8
+9,0.301,Leg Bye,0.7476,True,video,8,Striker,0.2806,375.3,241.0,402.0,316.9
+10,0.334,Leg Bye,0.7466,True,video,2,Other Person,0.8685,424.4,105.2,449.6,162.3
+10,0.334,Leg Bye,0.7466,True,video,3,Umpire,0.7337,416.4,234.9,444.9,315.4
+10,0.334,Leg Bye,0.7466,True,video,4,Other Person,0.7089,411.0,29.2,429.5,75.6
+10,0.334,Leg Bye,0.7466,True,video,6,Striker,0.3777,495.7,197.5,518.2,278.3
+10,0.334,Leg Bye,0.7466,True,video,7,Other Person,0.4952,377.7,240.2,403.3,318.1
+10,0.334,Leg Bye,0.7466,True,video,8,Non-Striker,0.3047,377.7,240.3,403.3,318.2
+11,0.367,Leg Bye,0.7445,True,video,2,Other Person,0.8602,424.5,105.2,449.8,162.6
+11,0.367,Leg Bye,0.7445,True,video,3,Umpire,0.7341,416.3,236.2,445.1,317.1
+11,0.367,Leg Bye,0.7445,True,video,4,Other Person,0.536,411.4,28.8,430.7,76.3
+11,0.367,Leg Bye,0.7445,True,video,6,Striker,0.3429,487.9,198.5,517.9,279.7
+11,0.367,Leg Bye,0.7445,True,video,8,Other Person,0.3293,376.7,239.9,405.8,320.6
+12,0.401,Leg Bye,0.7604,True,video,2,Other Person,0.8601,424.8,105.3,450.0,163.3
+12,0.401,Leg Bye,0.7604,True,video,3,Umpire,0.7535,416.7,237.2,445.4,319.5
+12,0.401,Leg Bye,0.7604,True,video,4,Other Person,0.4113,411.7,29.4,431.5,76.6
+12,0.401,Leg Bye,0.7604,True,video,6,Non-Striker,0.3356,491.8,199.5,518.1,280.6
+12,0.401,Leg Bye,0.7604,True,video,8,Other Person,0.488,376.7,239.3,407.1,323.2
+12,0.401,Leg Bye,0.7604,True,video,9,Other Person,0.3963,411.8,29.2,431.2,77.0
+13,0.434,Leg Bye,0.7708,True,video,2,Other Person,0.8649,425.1,105.8,450.7,164.4
+13,0.434,Leg Bye,0.7708,True,video,3,Umpire,0.7584,416.9,238.2,445.9,321.7
+13,0.434,Leg Bye,0.7708,True,video,4,Umpire,0.3675,412.0,28.6,432.4,76.7
+13,0.434,Leg Bye,0.7708,True,video,6,Non-Striker,0.3738,494.2,200.6,518.9,281.8
+13,0.434,Leg Bye,0.7708,True,video,8,Other Person,0.5807,375.9,238.2,407.6,324.2
+13,0.434,Leg Bye,0.7708,True,video,9,Other Person,0.401,412.0,28.0,432.0,77.0
+14,0.468,Leg Bye,0.7828,True,video,2,Other Person,0.8587,425.8,106.2,451.7,164.8
+14,0.468,Leg Bye,0.7828,True,video,3,Umpire,0.744,417.2,239.8,446.4,323.0
+14,0.468,Leg Bye,0.7828,True,video,4,Umpire,0.4064,412.8,27.2,433.2,76.8
+14,0.468,Leg Bye,0.7828,True,video,6,Non-Striker,0.4177,495.3,201.5,519.4,282.4
+14,0.468,Leg Bye,0.7828,True,video,8,Other Person,0.6745,374.6,237.0,406.7,321.8
+14,0.468,Leg Bye,0.7828,True,video,9,Other Person,0.4229,413.0,26.8,432.9,77.0
+14,0.468,Leg Bye,0.7828,True,video,10,Striker,0.3153,496.4,201.4,519.6,282.6
+15,0.501,Leg Bye,0.7906,True,video,2,Other Person,0.8573,426.0,106.4,452.2,164.8
+15,0.501,Leg Bye,0.7906,True,video,3,Umpire,0.7358,417.2,240.3,446.6,323.3
+15,0.501,Leg Bye,0.7906,True,video,4,Umpire,0.4368,412.8,26.9,433.4,76.8
+15,0.501,Leg Bye,0.7906,True,video,6,Non-Striker,0.4414,495.7,201.8,519.5,282.5
+15,0.501,Leg Bye,0.7906,True,video,8,Other Person,0.7387,374.1,236.5,406.2,320.8
+15,0.501,Leg Bye,0.7906,True,video,9,Other Person,0.432,413.1,26.5,433.1,77.0
+15,0.501,Leg Bye,0.7906,True,video,10,Striker,0.3264,496.2,201.3,519.4,282.6
+16,0.534,Leg Bye,0.7937,True,video,2,Other Person,0.851,426.1,106.6,452.7,165.4
+16,0.534,Leg Bye,0.7937,True,video,3,Umpire,0.7542,417.4,241.5,447.1,325.9
+16,0.534,Leg Bye,0.7937,True,video,4,Umpire,0.4129,412.7,26.8,433.7,76.8
+16,0.534,Leg Bye,0.7937,True,video,6,Non-Striker,0.455,495.9,202.8,519.9,284.1
+16,0.534,Leg Bye,0.7937,True,video,8,Other Person,0.7728,375.0,233.1,406.3,316.5
+16,0.534,Leg Bye,0.7937,True,video,9,Other Person,0.4996,413.0,26.5,433.4,76.9
+16,0.534,Leg Bye,0.7937,True,video,10,Striker,0.3614,496.2,202.6,519.6,283.7
+17,0.568,Leg Bye,0.7941,True,video,2,Other Person,0.8415,426.4,108.5,453.2,166.7
+17,0.568,Leg Bye,0.7941,True,video,3,Umpire,0.7532,417.6,243.0,447.7,328.2
+17,0.568,Leg Bye,0.7941,True,video,4,Umpire,0.3302,412.0,27.5,434.3,77.9
+17,0.568,Leg Bye,0.7941,True,video,6,Non-Striker,0.4502,496.1,203.8,520.6,286.0
+17,0.568,Leg Bye,0.7941,True,video,8,Other Person,0.7372,377.1,230.1,407.0,315.6
+17,0.568,Leg Bye,0.7941,True,video,9,Other Person,0.3859,411.8,27.7,434.1,77.9
+17,0.568,Leg Bye,0.7941,True,video,10,Striker,0.3778,496.3,203.5,520.2,285.4
+18,0.601,Leg Bye,0.7951,True,video,2,Other Person,0.8381,426.5,110.2,453.3,168.2
+18,0.601,Leg Bye,0.7951,True,video,3,Umpire,0.7181,418.2,244.6,448.1,330.4
+18,0.601,Leg Bye,0.7951,True,video,4,Umpire,0.3414,411.9,34.1,434.5,78.4
+18,0.601,Leg Bye,0.7951,True,video,6,Non-Striker,0.3821,496.2,204.6,520.9,287.4
+18,0.601,Leg Bye,0.7951,True,video,9,Other Person,0.4015,411.6,34.0,434.3,78.6
+18,0.601,Leg Bye,0.7951,True,video,7,Other Person,0.3788,381.8,234.3,411.0,319.4
+19,0.635,Leg Bye,0.7958,True,video,2,Other Person,0.8328,426.6,110.5,453.9,169.7
+19,0.635,Leg Bye,0.7958,True,video,3,Umpire,0.7065,418.9,246.5,448.8,332.4
+19,0.635,Leg Bye,0.7958,True,video,6,Striker,0.3715,496.3,205.8,521.8,289.4
+19,0.635,Leg Bye,0.7958,True,video,11,Other Person,0.4093,418.8,246.9,449.1,332.6
+19,0.635,Leg Bye,0.7958,True,video,7,Other Person,0.453,383.0,234.2,411.3,318.7
+19,0.635,Leg Bye,0.7958,True,video,8,Other Person,0.5566,381.9,233.5,410.4,318.5
+20,0.668,Leg Bye,0.6856,True,video+umpire_pose,2,Other Person,0.8301,426.4,110.8,454.3,170.9
+20,0.668,Leg Bye,0.6856,True,video+umpire_pose,3,Umpire,0.7305,419.5,248.3,449.4,334.6
+20,0.668,Leg Bye,0.6856,True,video+umpire_pose,6,Striker,0.3932,495.9,206.3,522.3,292.0
+20,0.668,Leg Bye,0.6856,True,video+umpire_pose,7,Other Person,0.5066,383.6,233.1,411.8,319.3
+20,0.668,Leg Bye,0.6856,True,video+umpire_pose,4,Wicketkeeper,0.3727,410.6,40.4,435.6,80.0
+21,0.701,Leg Bye,0.6141,True,video+umpire_pose,2,Other Person,0.8282,426.3,111.2,454.5,171.2
+21,0.701,Leg Bye,0.6141,True,video+umpire_pose,3,Umpire,0.7489,419.7,248.8,449.6,335.3
+21,0.701,Leg Bye,0.6141,True,video+umpire_pose,6,Striker,0.4082,495.7,206.6,522.5,292.8
+21,0.701,Leg Bye,0.6141,True,video+umpire_pose,7,Other Person,0.5508,383.8,232.6,411.8,319.7
+21,0.701,Leg Bye,0.6141,True,video+umpire_pose,4,Wicketkeeper,0.5352,410.2,41.5,435.6,80.1
+22,0.735,Leg Bye,0.5678,True,video+umpire_pose,2,Other Person,0.8038,426.3,112.2,454.9,171.6
+22,0.735,Leg Bye,0.5678,True,video+umpire_pose,3,Umpire,0.7394,420.1,251.2,450.1,337.5
+22,0.735,Leg Bye,0.5678,True,video+umpire_pose,6,Striker,0.4236,495.3,207.5,522.8,293.7
+22,0.735,Leg Bye,0.5678,True,video+umpire_pose,7,Other Person,0.6087,384.2,230.4,413.8,315.7
+22,0.735,Leg Bye,0.5678,True,video+umpire_pose,4,Wicketkeeper,0.6441,410.2,44.2,435.9,81.0
+23,0.768,Leg Bye,0.5379,True,video+umpire_pose,2,Other Person,0.7647,426.3,113.1,455.1,172.4
+23,0.768,Leg Bye,0.5379,True,video+umpire_pose,3,Umpire,0.6989,420.6,253.0,450.4,340.4
+23,0.768,Leg Bye,0.5379,True,video+umpire_pose,6,Striker,0.4075,495.4,208.0,523.5,294.1
+23,0.768,Leg Bye,0.5379,True,video+umpire_pose,7,Other Person,0.6998,384.6,228.1,416.0,309.3
+23,0.768,Leg Bye,0.5379,True,video+umpire_pose,4,Wicketkeeper,0.713,409.9,46.6,436.4,82.1
+24,0.802,Leg Bye,0.5193,True,video+umpire_pose,2,Other Person,0.7354,426.3,114.6,455.5,174.0
+24,0.802,Leg Bye,0.5193,True,video+umpire_pose,3,Umpire,0.6763,420.7,255.2,451.0,342.7
+24,0.802,Leg Bye,0.5193,True,video+umpire_pose,6,Non-Striker,0.4376,495.2,208.7,524.4,295.1
+24,0.802,Leg Bye,0.5193,True,video+umpire_pose,7,Other Person,0.7638,384.9,225.3,417.8,303.2
+24,0.802,Leg Bye,0.5193,True,video+umpire_pose,4,Wicketkeeper,0.7732,408.9,48.3,437.0,82.9
+25,0.835,Leg Bye,0.5076,True,video+umpire_pose,2,Other Person,0.6973,426.3,114.9,455.3,175.3
+25,0.835,Leg Bye,0.5076,True,video+umpire_pose,3,Umpire,0.6886,421.0,256.5,451.8,345.3
+25,0.835,Leg Bye,0.5076,True,video+umpire_pose,6,Non-Striker,0.5192,495.2,209.2,525.3,296.7
+25,0.835,Leg Bye,0.5076,True,video+umpire_pose,7,Other Person,0.8001,385.4,223.0,417.6,305.6
+25,0.835,Leg Bye,0.5076,True,video+umpire_pose,4,Wicketkeeper,0.8161,408.8,49.7,437.6,83.4
+25,0.835,Leg Bye,0.5076,True,video+umpire_pose,15,Striker,0.4784,426.4,114.6,455.6,175.2
+26,0.868,Leg Bye,0.5998,True,video,2,Other Person,0.6717,426.2,115.4,455.7,176.8
+26,0.868,Leg Bye,0.5998,True,video,3,Umpire,0.6956,421.1,258.3,452.6,348.0
+26,0.868,Leg Bye,0.5998,True,video,6,Non-Striker,0.5666,495.0,210.4,526.1,299.5
+26,0.868,Leg Bye,0.5998,True,video,7,Other Person,0.7936,386.3,220.8,416.3,308.3
+26,0.868,Leg Bye,0.5998,True,video,4,Wicketkeeper,0.8469,408.9,51.2,438.0,83.7
+27,0.902,Leg Bye,0.5599,True,video+umpire_pose,2,Other Person,0.658,426.0,115.4,455.7,177.3
+27,0.902,Leg Bye,0.5599,True,video+umpire_pose,3,Umpire,0.7014,421.1,258.8,452.9,348.9
+27,0.902,Leg Bye,0.5599,True,video+umpire_pose,6,Non-Striker,0.5966,494.9,210.7,526.7,300.2
+27,0.902,Leg Bye,0.5599,True,video+umpire_pose,7,Other Person,0.7842,386.5,219.6,415.7,310.5
+27,0.902,Leg Bye,0.5599,True,video+umpire_pose,4,Wicketkeeper,0.8684,408.8,51.5,438.0,83.7
+28,0.935,Leg Bye,0.5347,True,video+umpire_pose,2,Other Person,0.6604,426.1,115.6,455.5,178.1
+28,0.935,Leg Bye,0.5347,True,video+umpire_pose,3,Umpire,0.7091,421.9,260.4,453.0,352.0
+28,0.935,Leg Bye,0.5347,True,video+umpire_pose,6,Non-Striker,0.632,495.6,212.3,527.5,302.1
+28,0.935,Leg Bye,0.5347,True,video+umpire_pose,7,Other Person,0.7045,386.7,218.3,414.5,313.8
+28,0.935,Leg Bye,0.5347,True,video+umpire_pose,4,Wicketkeeper,0.883,408.9,51.6,438.2,83.8
+29,0.969,Leg Bye,0.5347,True,video+umpire_pose,2,Other Person,0.6567,426.4,115.9,456.0,178.3
+29,0.969,Leg Bye,0.5347,True,video+umpire_pose,3,Umpire,0.5316,422.1,262.8,453.9,354.0
+29,0.969,Leg Bye,0.5347,True,video+umpire_pose,6,Non-Striker,0.6758,496.7,214.0,528.4,304.0
+29,0.969,Leg Bye,0.5347,True,video+umpire_pose,7,Other Person,0.7668,387.0,211.3,415.7,315.7
+29,0.969,Leg Bye,0.5347,True,video+umpire_pose,4,Wicketkeeper,0.8898,408.9,51.9,438.8,83.6
+30,1.002,Leg Bye,0.5347,True,video+umpire_pose,2,Other Person,0.6744,426.7,116.0,456.6,178.4
+30,1.002,Leg Bye,0.5347,True,video+umpire_pose,3,Umpire,0.4091,422.3,264.4,454.8,357.4
+30,1.002,Leg Bye,0.5347,True,video+umpire_pose,6,Non-Striker,0.722,498.1,214.8,530.2,305.8
+30,1.002,Leg Bye,0.5347,True,video+umpire_pose,7,Other Person,0.7942,387.3,202.7,415.7,319.6
+30,1.002,Leg Bye,0.5347,True,video+umpire_pose,4,Wicketkeeper,0.8963,409.2,51.9,439.3,83.1
+30,1.002,Leg Bye,0.5347,True,video+umpire_pose,17,Umpire,0.471,422.1,263.9,454.7,357.2
+31,1.036,Leg Bye,0.5347,True,video+umpire_pose,2,Other Person,0.706,426.8,115.8,457.3,178.5
+31,1.036,Leg Bye,0.5347,True,video+umpire_pose,3,Other Person,0.3424,423.2,266.1,455.9,361.5
+31,1.036,Leg Bye,0.5347,True,video+umpire_pose,6,Non-Striker,0.7518,499.3,215.1,532.0,308.4
+31,1.036,Leg Bye,0.5347,True,video+umpire_pose,7,Other Person,0.731,384.2,216.0,415.9,323.8
+31,1.036,Leg Bye,0.5347,True,video+umpire_pose,4,Wicketkeeper,0.901,409.4,51.0,440.1,82.7
+31,1.036,Leg Bye,0.5347,True,video+umpire_pose,17,Umpire,0.4807,422.6,264.9,455.7,361.2
+32,1.069,Leg Bye,0.6432,True,video,2,Other Person,0.7384,426.9,114.7,457.9,178.8
+32,1.069,Leg Bye,0.6432,True,video,3,Umpire,0.3941,423.5,268.0,456.9,364.5
+32,1.069,Leg Bye,0.6432,True,video,6,Non-Striker,0.766,500.3,216.1,533.6,309.9
+32,1.069,Leg Bye,0.6432,True,video,7,Other Person,0.5429,382.9,222.5,416.1,326.3
+32,1.069,Leg Bye,0.6432,True,video,4,Wicketkeeper,0.8982,409.6,50.2,440.5,81.6
+33,1.102,Leg Bye,0.6432,True,video,2,Other Person,0.7648,426.8,114.2,458.0,178.8
+33,1.102,Leg Bye,0.6432,True,video,3,Umpire,0.4399,423.5,268.6,457.1,365.5
+33,1.102,Leg Bye,0.6432,True,video,6,Non-Striker,0.7765,500.6,216.3,534.1,310.4
+33,1.102,Leg Bye,0.6432,True,video,7,Other Person,0.4116,382.3,225.0,416.1,327.1
+33,1.102,Leg Bye,0.6432,True,video,4,Wicketkeeper,0.8965,409.5,49.8,440.5,81.2
+33,1.102,Leg Bye,0.6432,True,video,20,Other Person,0.3681,381.8,226.2,416.2,327.7
+34,1.136,Leg Bye,0.6432,True,video,2,Other Person,0.7828,426.9,113.8,458.7,179.1
+34,1.136,Leg Bye,0.6432,True,video,3,Umpire,0.5017,423.5,270.2,458.2,368.8
+34,1.136,Leg Bye,0.6432,True,video,6,Non-Striker,0.7754,502.3,217.2,536.3,313.7
+34,1.136,Leg Bye,0.6432,True,video,4,Wicketkeeper,0.8904,409.8,48.2,441.6,80.1
+35,1.169,Leg Bye,0.6929,True,video,2,Other Person,0.7569,427.1,113.9,459.8,179.5
+35,1.169,Leg Bye,0.6929,True,video,3,Umpire,0.5557,423.7,272.6,459.0,372.6
+35,1.169,Leg Bye,0.6929,True,video,6,Non-Striker,0.793,503.7,219.1,538.2,317.1
+35,1.169,Leg Bye,0.6929,True,video,4,Wicketkeeper,0.886,410.0,46.1,442.2,78.8
+35,1.169,Leg Bye,0.6929,True,video,7,Other Person,0.5378,385.6,232.2,420.5,330.1
+36,1.203,Leg Bye,0.6205,True,video+umpire_pose,2,Other Person,0.7656,427.7,114.1,460.5,180.9
+36,1.203,Leg Bye,0.6205,True,video+umpire_pose,3,Umpire,0.6182,424.1,275.9,459.9,378.1
+36,1.203,Leg Bye,0.6205,True,video+umpire_pose,6,Non-Striker,0.8127,504.3,220.3,540.2,321.8
+36,1.203,Leg Bye,0.6205,True,video+umpire_pose,4,Wicketkeeper,0.884,410.2,44.9,442.6,78.2
+36,1.203,Leg Bye,0.6205,True,video+umpire_pose,7,Other Person,0.5508,388.4,237.3,426.4,330.6
+37,1.236,Leg Bye,0.6205,True,video+umpire_pose,2,Other Person,0.7718,428.2,115.0,461.5,183.2
+37,1.236,Leg Bye,0.6205,True,video+umpire_pose,3,Umpire,0.4726,424.2,280.2,460.5,383.7
+37,1.236,Leg Bye,0.6205,True,video+umpire_pose,6,Non-Striker,0.8274,505.4,223.7,542.8,326.1
+37,1.236,Leg Bye,0.6205,True,video+umpire_pose,4,Wicketkeeper,0.8817,410.4,44.1,443.4,77.9
+37,1.236,Leg Bye,0.6205,True,video+umpire_pose,7,Other Person,0.5744,389.5,234.5,425.4,331.9
+38,1.269,Leg Bye,0.6205,True,video+umpire_pose,2,Other Person,0.7336,428.2,116.1,462.2,186.9
+38,1.269,Leg Bye,0.6205,True,video+umpire_pose,3,Umpire,0.366,424.3,286.1,461.7,391.4
+38,1.269,Leg Bye,0.6205,True,video+umpire_pose,6,Non-Striker,0.8437,506.1,226.1,546.2,330.9
+38,1.269,Leg Bye,0.6205,True,video+umpire_pose,4,Wicketkeeper,0.8796,410.5,43.6,444.0,78.7
+38,1.269,Leg Bye,0.6205,True,video+umpire_pose,7,Other Person,0.6737,390.6,231.2,425.4,335.8
+38,1.269,Leg Bye,0.6205,True,video+umpire_pose,21,Umpire,0.5171,424.9,285.4,462.3,391.7
+39,1.303,Leg Bye,0.6205,True,video+umpire_pose,2,Other Person,0.7092,428.0,116.0,462.2,187.8
+39,1.303,Leg Bye,0.6205,True,video+umpire_pose,3,Other Person,0.3796,424.3,287.8,461.9,393.8
+39,1.303,Leg Bye,0.6205,True,video+umpire_pose,6,Non-Striker,0.8549,506.2,226.5,547.4,332.1
+39,1.303,Leg Bye,0.6205,True,video+umpire_pose,4,Wicketkeeper,0.8797,410.2,42.7,443.9,78.5
+39,1.303,Leg Bye,0.6205,True,video+umpire_pose,7,Other Person,0.743,390.9,229.4,425.2,336.8
+39,1.303,Leg Bye,0.6205,True,video+umpire_pose,21,Umpire,0.5182,424.9,286.0,462.5,392.9
+40,1.336,Leg Bye,0.6969,True,video,2,Other Person,0.7321,427.9,117.2,463.1,190.6
+40,1.336,Leg Bye,0.6969,True,video,3,Other Person,0.4858,424.3,292.5,463.1,400.9
+40,1.336,Leg Bye,0.6969,True,video,6,Non-Striker,0.8426,508.8,229.9,550.3,336.8
+40,1.336,Leg Bye,0.6969,True,video,4,Wicketkeeper,0.8761,410.4,42.2,445.0,79.4
+40,1.336,Leg Bye,0.6969,True,video,7,Other Person,0.7429,391.4,238.5,426.3,343.8
+41,1.37,Leg Bye,0.6969,True,video,2,Other Person,0.7622,428.3,118.7,464.2,193.6
+41,1.37,Leg Bye,0.6969,True,video,3,Other Person,0.5193,425.5,299.8,464.6,408.1
+41,1.37,Leg Bye,0.6969,True,video,6,Non-Striker,0.8298,513.1,234.4,554.9,345.1
+41,1.37,Leg Bye,0.6969,True,video,4,Wicketkeeper,0.8717,410.6,41.5,446.5,80.7
+41,1.37,Leg Bye,0.6969,True,video,7,Other Person,0.7496,392.5,260.7,429.1,351.9
+42,1.403,Leg Bye,0.6969,True,video,2,Other Person,0.7735,429.6,120.8,466.0,198.5
+42,1.403,Leg Bye,0.6969,True,video,3,Other Person,0.6324,425.8,308.6,467.2,410.8
+42,1.403,Leg Bye,0.6969,True,video,6,Non-Striker,0.8405,516.8,240.5,561.1,355.4
+42,1.403,Leg Bye,0.6969,True,video,4,Wicketkeeper,0.8695,411.0,41.2,447.7,81.4
+42,1.403,Leg Bye,0.6969,True,video,7,Other Person,0.7938,392.6,276.1,431.7,364.5
+43,1.436,Leg Bye,0.6969,True,video,2,Other Person,0.7657,429.4,124.0,467.5,204.3
+43,1.436,Leg Bye,0.6969,True,video,3,Other Person,0.7249,426.5,319.9,469.4,411.1
+43,1.436,Leg Bye,0.6969,True,video,6,Non-Striker,0.8388,518.7,247.6,567.3,368.1
+43,1.436,Leg Bye,0.6969,True,video,4,Wicketkeeper,0.8766,411.1,40.6,448.7,82.1
+43,1.436,Leg Bye,0.6969,True,video,7,Other Person,0.7356,392.5,287.6,435.2,377.6
+44,1.47,Leg Bye,0.7494,True,video,2,Other Person,0.7529,428.7,127.1,469.9,212.0
+44,1.47,Leg Bye,0.7494,True,video,3,Other Person,0.7819,427.3,332.8,471.9,410.7
+44,1.47,Leg Bye,0.7494,True,video,6,Non-Striker,0.8488,519.7,256.8,574.6,382.8
+44,1.47,Leg Bye,0.7494,True,video,4,Wicketkeeper,0.8852,411.1,39.1,450.2,83.6
+44,1.47,Leg Bye,0.7494,True,video,7,Other Person,0.7477,392.9,289.9,439.4,391.3
+45,1.503,Leg Bye,0.7494,True,video,2,Other Person,0.7435,428.4,128.2,470.7,214.8
+45,1.503,Leg Bye,0.7494,True,video,3,Other Person,0.8219,427.6,337.0,472.8,410.2
+45,1.503,Leg Bye,0.7494,True,video,6,Non-Striker,0.8559,520.1,260.2,577.5,388.4
+45,1.503,Leg Bye,0.7494,True,video,4,Wicketkeeper,0.891,411.0,38.4,450.6,84.1
+45,1.503,Leg Bye,0.7494,True,video,7,Other Person,0.7572,393.0,290.6,441.0,396.1
+46,1.537,Leg Bye,0.7494,True,video,2,Other Person,0.7262,427.2,130.4,473.2,220.9
+46,1.537,Leg Bye,0.7494,True,video,3,Other Person,0.8341,428.2,348.9,475.0,410.8
+46,1.537,Leg Bye,0.7494,True,video,6,Non-Striker,0.8746,522.8,266.8,585.0,401.7
+46,1.537,Leg Bye,0.7494,True,video,4,Wicketkeeper,0.9022,411.2,37.2,452.4,84.4
+46,1.537,Leg Bye,0.7494,True,video,7,Other Person,0.7502,392.3,281.2,443.1,406.5
+47,1.57,Leg Bye,0.7494,True,video,2,Other Person,0.5284,428.6,132.1,476.3,228.4
+47,1.57,Leg Bye,0.7494,True,video,3,Other Person,0.702,431.1,365.5,477.0,410.4
+47,1.57,Leg Bye,0.7494,True,video,6,Non-Striker,0.8766,528.3,277.2,594.9,409.2
+47,1.57,Leg Bye,0.7494,True,video,4,Wicketkeeper,0.9143,411.3,34.3,454.6,84.3
+47,1.57,Leg Bye,0.7494,True,video,7,Other Person,0.7696,391.6,278.5,448.0,411.3
+47,1.57,Leg Bye,0.7494,True,video,23,Other Person,0.4691,429.4,133.0,476.8,229.7
+48,1.603,Leg Bye,0.7692,True,video,2,Other Person,0.3869,429.5,134.9,480.0,236.7
+48,1.603,Leg Bye,0.7692,True,video,6,Non-Striker,0.8643,535.1,289.4,607.4,412.1
+48,1.603,Leg Bye,0.7692,True,video,4,Wicketkeeper,0.9251,411.4,28.3,457.4,83.8
+48,1.603,Leg Bye,0.7692,True,video,7,Other Person,0.5716,391.5,283.0,449.9,412.9
+49,1.637,Leg Bye,0.7692,True,video,2,Other Person,0.4238,431.2,135.8,485.2,245.8
+49,1.637,Leg Bye,0.7692,True,video,6,Non-Striker,0.8499,543.4,303.2,621.9,414.5
+49,1.637,Leg Bye,0.7692,True,video,4,Wicketkeeper,0.9228,411.4,22.6,460.5,82.4
+49,1.637,Leg Bye,0.7692,True,video,7,Other Person,0.4248,392.1,290.6,452.4,413.0
+50,1.67,Leg Bye,0.7692,True,video,2,Other Person,0.488,432.3,138.0,492.1,254.8
+50,1.67,Leg Bye,0.7692,True,video,6,Non-Striker,0.8465,554.0,318.1,637.1,414.1
+50,1.67,Leg Bye,0.7692,True,video,4,Wicketkeeper,0.9247,412.7,15.3,464.9,80.3
+50,1.67,Leg Bye,0.7692,True,video,7,Other Person,0.3297,388.9,303.0,456.4,412.8
+51,1.704,Leg Bye,0.7692,True,video,2,Other Person,0.5307,432.6,139.0,494.6,258.3
+51,1.704,Leg Bye,0.7692,True,video,6,Non-Striker,0.8425,558.2,323.1,643.0,413.6
+51,1.704,Leg Bye,0.7692,True,video,4,Wicketkeeper,0.9267,413.1,12.5,466.6,79.6
+51,1.704,Leg Bye,0.7692,True,video,7,Striker,0.2637,387.6,307.6,457.8,412.4
+51,1.704,Leg Bye,0.7692,True,video,26,Other Person,0.3661,386.0,308.1,457.5,410.3
+52,1.737,Leg Bye,0.795,True,video,2,Other Person,0.5502,433.8,138.8,499.8,268.6
+52,1.737,Leg Bye,0.795,True,video,6,Non-Striker,0.8323,574.7,334.2,652.4,412.7
+52,1.737,Leg Bye,0.795,True,video,4,Wicketkeeper,0.9138,414.5,6.5,470.7,77.4
+52,1.737,Leg Bye,0.795,True,video,26,Other Person,0.4717,377.0,322.1,449.3,410.2
+53,1.77,Leg Bye,0.795,True,video,2,Other Person,0.4126,434.8,140.3,504.9,276.4
+53,1.77,Leg Bye,0.795,True,video,6,Non-Striker,0.8223,597.2,349.2,667.1,413.0
+53,1.77,Leg Bye,0.795,True,video,4,Wicketkeeper,0.9228,415.1,2.5,476.1,74.9
+53,1.77,Leg Bye,0.795,True,video,26,Other Person,0.5202,358.0,348.2,436.2,410.2
+54,1.804,Leg Bye,0.795,True,video,2,Other Person,0.435,436.6,145.3,511.0,287.3
+54,1.804,Leg Bye,0.795,True,video,6,Non-Striker,0.6145,620.9,363.8,678.0,412.1
+54,1.804,Leg Bye,0.795,True,video,4,Wicketkeeper,0.888,415.7,0.8,482.3,73.1
+55,1.837,Leg Bye,0.795,True,video,2,Striker,0.3512,438.8,147.8,516.9,298.6
+55,1.837,Leg Bye,0.795,True,video,4,Wicketkeeper,0.8973,416.6,0.1,489.2,70.3
+56,1.871,Leg Bye,0.8049,True,video,2,Striker,0.4262,443.2,151.0,521.6,310.8
+56,1.871,Leg Bye,0.8049,True,video,4,Wicketkeeper,0.902,417.3,0.0,497.7,69.0
+57,1.904,Leg Bye,0.8049,True,video,2,Striker,0.4762,444.9,152.6,523.1,315.6
+57,1.904,Leg Bye,0.8049,True,video,4,Wicketkeeper,0.9061,417.4,0.0,501.0,68.6
+58,1.937,Leg Bye,0.8049,True,video,2,Striker,0.587,448.9,154.8,525.6,324.1
+58,1.937,Leg Bye,0.8049,True,video,4,Wicketkeeper,0.8431,418.0,0.1,511.1,69.3
+59,1.971,Leg Bye,0.8049,True,video,2,Striker,0.6847,453.2,157.6,528.8,334.3
+59,1.971,Leg Bye,0.8049,True,video,4,Wicketkeeper,0.6076,417.9,0.0,519.8,71.7
+60,2.004,Leg Bye,0.7821,True,video,2,Striker,0.7575,456.0,159.4,532.2,343.4
+60,2.004,Leg Bye,0.7821,True,video,4,Wicketkeeper,0.4418,418.4,0.0,526.5,73.2
+61,2.038,Leg Bye,0.7821,True,video,2,Striker,0.8005,457.4,160.9,534.3,350.9
+61,2.038,Leg Bye,0.7821,True,video,4,Other Person,0.5116,418.1,0.4,529.5,73.9
+62,2.071,Leg Bye,0.7821,True,video,2,Striker,0.8234,457.9,163.9,534.4,354.0
+62,2.071,Leg Bye,0.7821,True,video,4,Other Person,0.5808,417.7,0.7,531.1,73.8
+63,2.104,Leg Bye,0.7821,True,video,2,Striker,0.8375,458.0,165.1,534.3,354.8
+63,2.104,Leg Bye,0.7821,True,video,4,Other Person,0.6287,417.5,0.7,531.6,73.6
+64,2.138,Leg Bye,0.774,True,video,2,Striker,0.8521,457.2,164.2,534.3,356.0
+64,2.138,Leg Bye,0.774,True,video,4,Other Person,0.6789,417.3,0.8,531.8,73.2
+65,2.171,Leg Bye,0.774,True,video,2,Striker,0.8423,454.9,157.9,534.5,357.6
+65,2.171,Leg Bye,0.774,True,video,4,Other Person,0.6751,417.2,0.6,531.1,71.4
+66,2.205,Leg Bye,0.774,True,video,2,Striker,0.8226,451.1,160.3,535.2,360.8
+66,2.205,Leg Bye,0.774,True,video,4,Other Person,0.7289,416.1,0.2,530.6,70.3
+67,2.238,Leg Bye,0.774,True,video,2,Striker,0.8421,449.3,162.7,536.1,361.7
+67,2.238,Leg Bye,0.774,True,video,4,Other Person,0.7696,416.1,0.4,530.8,68.7
+68,2.271,Leg Bye,0.7568,True,video,2,Striker,0.8575,448.5,165.0,537.6,362.4
+68,2.271,Leg Bye,0.7568,True,video,4,Other Person,0.7785,416.1,0.7,531.0,68.3
+69,2.305,Leg Bye,0.7568,True,video,2,Striker,0.8682,448.2,165.5,538.2,362.3
+69,2.305,Leg Bye,0.7568,True,video,4,Other Person,0.7866,416.1,0.5,531.0,67.9
+70,2.338,Leg Bye,0.7568,True,video,-1,,,,,,
+71,2.372,Leg Bye,0.7568,True,video,30,Other Person,0.8036,127.9,262.2,164.0,354.7
+71,2.372,Leg Bye,0.7568,True,video,31,Non-Striker,0.8411,237.2,279.7,281.9,369.8
+71,2.372,Leg Bye,0.7568,True,video,32,Other Person,0.7954,148.8,343.1,184.6,410.0
+71,2.372,Leg Bye,0.7568,True,video,33,Striker,0.6419,166.5,182.2,200.2,253.4
+71,2.372,Leg Bye,0.7568,True,video,34,Wicketkeeper,0.7473,166.2,79.6,209.0,144.4
+72,2.405,Leg Bye,0.7592,True,video,30,Other Person,0.8075,112.5,261.6,152.8,354.2
+72,2.405,Leg Bye,0.7592,True,video,31,Non-Striker,0.8252,223.3,279.9,264.4,369.5
+72,2.405,Leg Bye,0.7592,True,video,32,Other Person,0.7904,134.0,342.9,170.1,411.1
+72,2.405,Leg Bye,0.7592,True,video,33,Striker,0.4881,151.5,185.1,185.4,253.8
+72,2.405,Leg Bye,0.7592,True,video,34,Wicketkeeper,0.5415,152.0,90.7,193.6,143.8
+72,2.405,Leg Bye,0.7592,True,video,36,Striker,0.3918,151.1,185.0,184.9,254.1
+73,2.438,Leg Bye,0.7592,True,video,30,Other Person,0.8374,91.6,261.8,142.0,352.7
+73,2.438,Leg Bye,0.7592,True,video,31,Non-Striker,0.7793,209.0,281.2,255.5,369.4
+73,2.438,Leg Bye,0.7592,True,video,32,Other Person,0.8012,119.8,343.8,155.0,410.0
+73,2.438,Leg Bye,0.7592,True,video,33,Striker,0.3656,137.5,186.6,170.6,256.7
+73,2.438,Leg Bye,0.7592,True,video,34,Wicketkeeper,0.563,140.1,100.2,177.4,144.6
+74,2.472,Leg Bye,0.7592,True,video,30,Other Person,0.855,67.4,261.8,127.7,353.8
+74,2.472,Leg Bye,0.7592,True,video,31,Non-Striker,0.7774,194.8,281.3,242.4,370.8
+74,2.472,Leg Bye,0.7592,True,video,32,Other Person,0.8122,102.9,345.5,138.6,410.6
+74,2.472,Leg Bye,0.7592,True,video,33,Other Person,0.4321,120.6,188.8,154.2,260.7
+74,2.472,Leg Bye,0.7592,True,video,34,Wicketkeeper,0.5795,125.0,99.6,159.6,145.1
+75,2.505,Leg Bye,0.7592,True,video,30,Other Person,0.8673,57.6,261.8,121.8,354.2
+75,2.505,Leg Bye,0.7592,True,video,31,Non-Striker,0.775,190.1,281.3,238.2,371.2
+75,2.505,Leg Bye,0.7592,True,video,32,Other Person,0.8199,97.9,346.0,133.8,410.8
+75,2.505,Leg Bye,0.7592,True,video,33,Other Person,0.4986,115.6,189.5,149.3,261.9
+75,2.505,Leg Bye,0.7592,True,video,34,Wicketkeeper,0.5906,121.2,99.6,155.2,145.3
+76,2.539,Leg Bye,0.7709,True,video,30,Other Person,0.8504,42.2,261.3,106.2,355.9
+76,2.539,Leg Bye,0.7709,True,video,31,Non-Striker,0.7479,179.0,282.7,223.3,372.6
+76,2.539,Leg Bye,0.7709,True,video,32,Other Person,0.8154,84.4,347.6,120.9,407.1
+76,2.539,Leg Bye,0.7709,True,video,33,Other Person,0.5673,102.9,190.7,136.3,265.2
+76,2.539,Leg Bye,0.7709,True,video,34,Wicketkeeper,0.4499,108.2,103.0,142.7,146.7
+77,2.572,Leg Bye,0.7709,True,video,30,Other Person,0.8485,25.1,261.9,86.3,357.4
+77,2.572,Leg Bye,0.7709,True,video,31,Non-Striker,0.7069,165.5,284.5,206.7,370.0
+77,2.572,Leg Bye,0.7709,True,video,32,Other Person,0.7565,68.6,351.4,105.4,402.8
+77,2.572,Leg Bye,0.7709,True,video,33,Other Person,0.5895,85.1,194.1,120.1,268.4
+77,2.572,Leg Bye,0.7709,True,video,34,Wicketkeeper,0.3494,92.9,105.2,128.2,148.7
+78,2.605,Leg Bye,0.7709,True,video,30,Other Person,0.8299,5.2,267.4,61.5,365.3
+78,2.605,Leg Bye,0.7709,True,video,31,Non-Striker,0.6762,147.1,289.1,187.0,374.8
+78,2.605,Leg Bye,0.7709,True,video,32,Other Person,0.7342,48.0,358.9,84.6,403.2
+78,2.605,Leg Bye,0.7709,True,video,33,Other Person,0.5861,61.1,200.1,98.6,275.0
+78,2.605,Leg Bye,0.7709,True,video,34,Wicketkeeper,0.3948,71.2,107.9,107.5,153.8
+79,2.639,Leg Bye,0.7709,True,video,30,Other Person,0.7777,0.0,271.1,43.8,369.4
+79,2.639,Leg Bye,0.7709,True,video,31,Non-Striker,0.4993,133.1,292.6,171.5,378.3
+79,2.639,Leg Bye,0.7709,True,video,32,Other Person,0.5454,31.3,363.2,68.2,400.9
+79,2.639,Leg Bye,0.7709,True,video,33,Other Person,0.5882,43.2,202.3,82.8,278.3
+79,2.639,Leg Bye,0.7709,True,video,34,Wicketkeeper,0.4383,55.6,101.8,93.3,158.0
+80,2.672,Leg Bye,0.757,True,video,31,Non-Striker,0.379,113.1,297.5,153.1,385.3
+80,2.672,Leg Bye,0.757,True,video,32,Other Person,0.4095,7.9,370.1,45.1,402.8
+80,2.672,Leg Bye,0.757,True,video,33,Other Person,0.5658,16.2,210.6,59.3,286.0
+80,2.672,Leg Bye,0.757,True,video,34,Wicketkeeper,0.495,30.9,109.1,71.5,163.6
+81,2.706,Leg Bye,0.757,True,video,31,Other Person,0.4233,110.7,297.8,150.5,385.5
+81,2.706,Leg Bye,0.757,True,video,32,Umpire,0.4301,4.5,369.7,41.2,401.0
+81,2.706,Leg Bye,0.757,True,video,33,Other Person,0.55,12.2,212.2,55.9,286.4
+81,2.706,Leg Bye,0.757,True,video,34,Wicketkeeper,0.5397,28.6,111.6,69.6,164.4
+81,2.706,Leg Bye,0.757,True,video,46,Other Person,0.6832,813.7,108.9,839.9,158.2
+81,2.706,Leg Bye,0.757,True,video,47,Other Person,0.4923,9.0,369.6,44.4,401.3
+81,2.706,Leg Bye,0.757,True,video,48,Non-Striker,0.5023,113.9,297.2,154.0,384.6
+82,2.739,Leg Bye,0.757,True,video,31,Other Person,0.5682,97.5,300.4,137.3,389.0
+82,2.739,Leg Bye,0.757,True,video,33,Other Person,0.546,0.4,215.0,41.2,292.1
+82,2.739,Leg Bye,0.757,True,video,34,Wicketkeeper,0.5064,13.8,115.5,57.2,169.0
+83,2.772,Leg Bye,0.757,True,video,31,Other Person,0.6747,75.8,303.3,116.9,395.0
+84,2.806,Leg Bye,0.7545,True,video,31,Other Person,0.6765,61.3,304.5,102.0,397.3
+85,2.839,Leg Bye,0.7545,True,video,31,Other Person,0.5029,44.7,305.2,84.5,396.8
+85,2.839,Leg Bye,0.7545,True,video,53,Other Person,0.6918,783.2,120.0,811.2,169.2
+86,2.873,Leg Bye,0.7545,True,video,31,Other Person,0.5481,28.1,308.1,66.8,399.2
+86,2.873,Leg Bye,0.7545,True,video,53,Other Person,0.7145,776.9,121.8,805.4,172.9
+87,2.906,Leg Bye,0.7545,True,video,31,Other Person,0.5792,22.5,309.1,60.9,400.1
+87,2.906,Leg Bye,0.7545,True,video,53,Other Person,0.7303,774.8,122.4,803.4,174.2
+88,2.94,Leg Bye,0.7844,True,video,31,Other Person,0.68,8.4,312.4,47.4,400.4
+88,2.94,Leg Bye,0.7844,True,video,53,Other Person,0.7554,768.8,124.1,796.1,178.3
+89,2.973,Leg Bye,0.7844,True,video,31,Other Person,0.7033,0.0,318.1,31.5,403.0
+89,2.973,Leg Bye,0.7844,True,video,53,Other Person,0.7497,759.3,124.7,786.0,182.4
+90,3.006,Leg Bye,0.7844,True,video,53,Other Person,0.758,751.7,125.5,779.7,187.0
+91,3.04,Leg Bye,0.7844,True,video,53,Other Person,0.6788,745.7,132.2,771.5,189.1
+92,3.073,Leg Bye,0.7688,True,video,53,Other Person,0.6708,734.3,134.7,760.6,193.9
+93,3.107,Leg Bye,0.7688,True,video,53,Other Person,0.6666,732.9,135.9,759.3,196.0
+93,3.107,Leg Bye,0.7688,True,video,55,Striker,0.2953,734.1,134.9,760.9,195.0
+94,3.14,Leg Bye,0.7688,True,video,53,Other Person,0.6768,725.7,137.9,752.2,196.7
+95,3.173,Leg Bye,0.7688,True,video,53,Other Person,0.7208,716.1,135.7,742.5,199.9
+96,3.207,Leg Bye,0.7412,True,video,53,Other Person,0.7168,705.5,139.7,731.4,205.1
+97,3.24,Leg Bye,0.7412,True,video,53,Other Person,0.6618,692.5,143.2,721.8,209.7
+98,3.274,Leg Bye,0.7412,True,video,53,Other Person,0.6561,679.2,146.7,711.0,211.9
+99,3.307,Leg Bye,0.7412,True,video,53,Other Person,0.6563,674.1,147.7,707.0,212.6
+100,3.34,Leg Bye,0.748,True,video,53,Other Person,0.624,664.7,149.4,697.4,213.5
+101,3.374,Leg Bye,0.748,True,video,53,Other Person,0.5929,653.8,150.1,686.3,216.8
+102,3.407,Leg Bye,0.748,True,video,53,Other Person,0.5881,641.6,150.0,674.4,221.5
+103,3.441,Leg Bye,0.748,True,video,53,Other Person,0.6599,627.3,147.7,660.6,224.5
+104,3.474,Leg Bye,0.7265,True,video,53,Other Person,0.7166,617.9,148.8,649.9,229.2
+105,3.507,Leg Bye,0.7265,True,video,53,Other Person,0.7579,614.7,149.0,646.4,231.2
+106,3.541,Leg Bye,0.7265,True,video,53,Other Person,0.7307,607.3,151.7,638.8,233.0
+107,3.574,Leg Bye,0.7265,True,video,53,Other Person,0.6971,595.7,151.4,627.0,234.0
+108,3.608,Leg Bye,0.7405,True,video,53,Other Person,0.6561,586.3,151.1,617.9,234.5
+109,3.641,Leg Bye,0.7405,True,video,53,Other Person,0.6084,576.5,148.4,608.1,237.2
+110,3.674,Leg Bye,0.7405,True,video,53,Other Person,0.6461,565.7,145.0,597.3,239.4
+111,3.708,Leg Bye,0.7405,True,video,53,Other Person,0.6702,562.0,143.6,593.6,240.3
+112,3.741,Leg Bye,0.7027,True,video,53,Other Person,0.6952,552.3,143.3,584.3,243.7
+113,3.775,Leg Bye,0.7027,True,video,53,Other Person,0.7219,541.4,144.2,573.7,246.0
+114,3.808,Leg Bye,0.7027,True,video,53,Other Person,0.7408,529.5,145.0,563.1,247.6
+115,3.841,Leg Bye,0.7027,True,video,53,Other Person,0.6579,519.3,145.2,554.5,248.7
+116,3.875,Leg Bye,0.7199,True,video,53,Other Person,0.6115,507.2,144.1,544.9,248.6
+117,3.908,Leg Bye,0.7199,True,video,53,Other Person,0.5754,502.8,143.7,541.2,248.5
+117,3.908,Leg Bye,0.7199,True,video,59,Striker,0.3925,506.0,143.9,544.5,248.1
+118,3.942,Leg Bye,0.7199,True,video,53,Other Person,0.4267,495.5,142.7,534.8,248.8
+119,3.975,Leg Bye,0.7199,True,video,53,Other Person,0.4784,485.9,141.2,526.6,251.4
+120,4.008,Leg Bye,0.7551,True,video,53,Other Person,0.5628,476.8,141.0,518.8,253.0
+121,4.042,Leg Bye,0.7551,True,video,53,Other Person,0.571,467.4,141.5,511.8,256.6
+122,4.075,Leg Bye,0.7551,True,video,53,Other Person,0.6129,459.1,142.7,506.0,258.2
+123,4.109,Leg Bye,0.7551,True,video,53,Other Person,0.6401,456.2,143.2,504.0,258.8
+124,4.142,Leg Bye,0.7814,True,video,53,Other Person,0.7215,451.9,143.6,499.7,258.2
+125,4.175,Leg Bye,0.7814,True,video,53,Other Person,0.7443,441.0,144.0,493.3,257.4
+126,4.209,Leg Bye,0.7814,True,video,53,Other Person,0.7507,432.4,144.6,488.8,258.3
+127,4.242,Leg Bye,0.7814,True,video,-1,,,,,,
+128,4.276,Leg Bye,0.7714,True,video,53,Other Person,0.686,418.0,151.4,483.8,264.1
+129,4.309,Leg Bye,0.7714,True,video,53,Other Person,0.6515,415.8,152.9,483.3,265.2
+130,4.342,Leg Bye,0.7714,True,video,53,Other Person,0.6932,412.5,157.2,482.3,265.8
+131,4.376,Leg Bye,0.7714,True,video,53,Other Person,0.765,410.0,164.0,478.9,264.4
+132,4.409,Leg Bye,0.8142,True,video,53,Other Person,0.7981,409.4,172.1,476.1,265.6
+133,4.443,Leg Bye,0.8142,True,video,53,Other Person,0.7994,408.3,176.0,476.1,268.0
+134,4.476,Leg Bye,0.8142,True,video,53,Other Person,0.8009,408.3,178.7,477.8,270.0
+135,4.509,Leg Bye,0.8142,True,video,53,Other Person,0.8061,408.4,179.6,478.6,270.8
+136,4.543,Leg Bye,0.8428,True,video,53,Other Person,0.7574,409.8,179.4,481.6,273.1
+137,4.576,Leg Bye,0.8428,True,video,53,Other Person,0.6434,412.9,178.2,485.6,274.1
+138,4.61,Leg Bye,0.8428,True,video,53,Other Person,0.491,416.1,176.5,489.7,274.5
+139,4.643,Leg Bye,0.8428,True,video,53,Other Person,0.5655,418.3,172.8,496.7,274.1
+140,4.676,Leg Bye,0.8315,True,video,53,Other Person,0.6434,420.8,167.1,506.5,273.9
+141,4.71,Leg Bye,0.8315,True,video,53,Other Person,0.6993,421.7,165.1,510.4,273.8
+142,4.743,Leg Bye,0.8315,True,video,53,Other Person,0.7428,423.7,160.7,516.6,272.7
+143,4.777,Leg Bye,0.8315,True,video,53,Other Person,0.7811,428.0,155.4,519.5,272.3
+144,4.81,Leg Bye,0.829,True,video,53,Other Person,0.818,431.5,144.5,523.3,275.0
+145,4.844,Leg Bye,0.829,True,video,53,Other Person,0.8377,427.6,134.3,530.5,276.8
+146,4.877,Leg Bye,0.829,True,video,53,Other Person,0.8507,416.0,126.4,536.1,278.4
+147,4.91,Leg Bye,0.829,True,video,53,Other Person,0.8574,410.9,123.4,538.2,279.0
+148,4.944,Leg Bye,0.8099,True,video,53,Other Person,0.8723,403.1,117.4,542.6,280.6
+149,4.977,Leg Bye,0.8099,True,video,53,Other Person,0.8872,416.8,110.2,545.1,280.3
+150,5.011,Leg Bye,0.8099,True,video,53,Other Person,0.8916,425.5,103.0,546.0,283.8
+151,5.044,Leg Bye,0.8099,True,video,53,Other Person,0.8818,417.8,91.5,542.5,289.0
+152,5.077,Leg Bye,0.7788,True,video,53,Other Person,0.8434,414.0,86.9,539.8,292.6
+153,5.111,Leg Bye,0.7788,True,video,53,Other Person,0.8147,413.2,85.2,538.5,294.0
+154,5.144,Leg Bye,0.7788,True,video,53,Other Person,0.7995,413.0,84.4,528.4,294.7
+155,5.178,Leg Bye,0.7788,True,video,53,Other Person,0.5776,414.3,85.3,515.9,294.5
+156,5.211,Leg Bye,0.78,True,video,53,Other Person,0.5783,415.7,86.5,504.5,293.8
+157,5.244,Leg Bye,0.78,True,video,53,Other Person,0.6574,422.8,86.3,492.3,293.4
+158,5.278,Leg Bye,0.78,True,video,53,Other Person,0.4975,413.1,88.2,489.7,294.2
+159,5.311,Leg Bye,0.78,True,video,53,Other Person,0.379,416.5,88.8,488.7,294.3
+160,5.345,Leg Bye,0.8076,True,video,53,Other Person,0.3029,405.8,93.4,492.0,293.3
+161,5.378,Leg Bye,0.8076,True,video,53,Other Person,0.4461,405.3,98.1,494.0,294.9
+162,5.411,Leg Bye,0.8076,True,video,53,Other Person,0.5483,396.7,101.0,495.1,296.2
+163,5.445,Leg Bye,0.8076,True,video,53,Other Person,0.6386,392.4,104.3,509.7,298.1
+164,5.478,Leg Bye,0.8088,True,video,53,Other Person,0.6727,395.0,108.3,532.0,302.4
+165,5.512,Leg Bye,0.8088,True,video,53,Other Person,0.6927,396.3,109.4,541.5,303.4
+166,5.545,Leg Bye,0.8088,True,video,53,Other Person,0.6385,402.0,114.7,514.3,303.8
+167,5.578,Leg Bye,0.8088,True,video,53,Other Person,0.5694,406.2,119.7,495.3,306.8
+168,5.612,Leg Bye,0.818,True,video,53,Other Person,0.4401,405.3,120.0,484.8,309.7
+169,5.645,Leg Bye,0.818,True,video,53,Other Person,0.348,402.8,120.8,479.7,311.6
+170,5.679,Leg Bye,0.818,True,video,53,Other Person,0.2747,401.0,120.2,487.9,311.8
+170,5.679,Leg Bye,0.818,True,video,65,Striker,0.4197,400.9,118.7,490.3,310.9
+171,5.712,Leg Bye,0.818,True,video,53,Umpire,0.327,400.4,120.0,490.6,312.1
+171,5.712,Leg Bye,0.818,True,video,65,Striker,0.4251,400.6,118.4,492.2,310.8
+172,5.745,Leg Bye,0.8415,True,video,53,Umpire,0.2661,399.0,119.2,482.7,305.3
+173,5.779,Leg Bye,0.8415,True,video,53,Striker,0.3271,398.6,118.8,477.1,306.2
+174,5.812,Leg Bye,0.8415,True,video,53,Striker,0.3541,397.9,119.7,474.3,310.0
+174,5.812,Leg Bye,0.8415,True,video,65,Striker,0.3476,397.8,119.8,474.7,312.7
+175,5.846,Leg Bye,0.8415,True,video,53,Striker,0.2849,395.5,121.8,473.9,316.0
+176,5.879,Leg Bye,0.8433,True,video,53,Other Person,0.4141,392.6,124.6,473.1,321.0
+177,5.912,Leg Bye,0.8433,True,video,53,Other Person,0.5284,391.6,125.0,473.3,322.5
+178,5.946,Leg Bye,0.8433,True,video,53,Other Person,0.5365,389.2,127.6,471.9,326.6
+179,5.979,Leg Bye,0.8433,True,video,53,Other Person,0.3975,387.9,130.5,471.3,327.9
+180,6.013,Leg Bye,0.851,True,video,53,Striker,0.3662,387.0,131.1,470.3,327.6
+181,6.046,Leg Bye,0.851,True,video,53,Other Person,0.3671,387.8,129.8,470.2,325.9
+182,6.079,Leg Bye,0.851,True,video,53,Striker,0.3455,391.7,127.1,470.0,324.7
+183,6.113,Leg Bye,0.851,True,video,53,Striker,0.3871,393.5,126.3,470.2,324.3
+184,6.146,Leg Bye,0.8456,True,video,-1,,,,,,
+185,6.18,Leg Bye,0.8456,True,video,66,Other Person,0.5894,328.1,68.4,487.5,406.1
+185,6.18,Leg Bye,0.8456,True,video,67,Non-Striker,0.4194,74.4,102.4,225.3,417.2
+186,6.213,Leg Bye,0.8456,True,video,66,Other Person,0.5744,332.0,68.7,485.7,406.0
+186,6.213,Leg Bye,0.8456,True,video,67,Non-Striker,0.47,64.7,98.6,212.8,416.9
+187,6.246,Leg Bye,0.8456,True,video,66,Other Person,0.6052,328.4,69.0,476.3,407.3
+187,6.246,Leg Bye,0.8456,True,video,67,Non-Striker,0.3758,54.1,96.2,200.6,416.1
+188,6.28,Leg Bye,0.8484,True,video,66,Other Person,0.586,320.2,174.3,464.1,410.8
+188,6.28,Leg Bye,0.8484,True,video,67,Non-Striker,0.3387,39.8,85.8,188.8,412.8
+188,6.28,Leg Bye,0.8484,True,video,53,Striker,0.3774,360.0,72.2,459.6,342.4
+189,6.313,Leg Bye,0.8484,True,video,66,Other Person,0.5784,319.0,210.5,461.3,412.1
+189,6.313,Leg Bye,0.8484,True,video,67,Non-Striker,0.3119,38.3,84.3,187.5,411.9
+189,6.313,Leg Bye,0.8484,True,video,68,Non-Striker,0.3193,39.9,83.4,191.8,416.1
+189,6.313,Leg Bye,0.8484,True,video,53,Striker,0.3715,357.9,68.3,459.3,345.4
+190,6.347,Leg Bye,0.8484,True,video,66,Other Person,0.6661,311.2,214.3,451.2,412.4
+190,6.347,Leg Bye,0.8484,True,video,67,Striker,0.3124,26.7,81.7,180.1,411.1
+190,6.347,Leg Bye,0.8484,True,video,68,Non-Striker,0.354,29.4,80.2,184.2,413.6
+190,6.347,Leg Bye,0.8484,True,video,53,Striker,0.2987,353.8,65.2,454.3,348.3
+191,6.38,Leg Bye,0.8484,True,video,66,Other Person,0.7041,303.2,215.2,444.6,412.1
+191,6.38,Leg Bye,0.8484,True,video,67,Non-Striker,0.3562,15.6,80.2,173.3,412.7
+191,6.38,Leg Bye,0.8484,True,video,68,Non-Striker,0.2985,18.4,82.7,175.6,414.0
+191,6.38,Leg Bye,0.8484,True,video,53,Striker,0.3743,352.8,64.8,451.3,355.0
+192,6.413,Leg Bye,0.8404,True,video,66,Other Person,0.743,296.1,214.6,431.4,412.6
+192,6.413,Leg Bye,0.8404,True,video,67,Non-Striker,0.356,7.5,82.9,164.8,410.2
+192,6.413,Leg Bye,0.8404,True,video,53,Other Person,0.3005,349.4,64.2,449.7,380.9
+193,6.447,Leg Bye,0.8404,True,video,66,Other Person,0.7861,286.6,213.9,421.1,412.4
+193,6.447,Leg Bye,0.8404,True,video,67,Non-Striker,0.3691,0.6,85.8,154.7,409.0
+193,6.447,Leg Bye,0.8404,True,video,53,Striker,0.3861,346.5,64.3,447.5,372.6
+194,6.48,Leg Bye,0.8404,True,video,66,Other Person,0.8035,278.5,213.2,415.7,412.4
+194,6.48,Leg Bye,0.8404,True,video,67,Non-Striker,0.361,0.0,87.8,143.1,404.7
+194,6.48,Leg Bye,0.8404,True,video,53,Striker,0.4522,343.6,64.6,446.8,379.5
+195,6.514,Leg Bye,0.8404,True,video,66,Other Person,0.8158,275.9,212.5,414.0,412.3
+195,6.514,Leg Bye,0.8404,True,video,67,Non-Striker,0.3542,0.0,88.5,139.3,403.1
+195,6.514,Leg Bye,0.8404,True,video,53,Striker,0.4924,342.7,64.8,446.7,382.2
+196,6.547,Leg Bye,0.8398,True,video,66,Other Person,0.8101,268.1,210.4,406.6,412.3
+196,6.547,Leg Bye,0.8398,True,video,67,Non-Striker,0.4016,0.0,87.2,127.0,403.1
+196,6.547,Leg Bye,0.8398,True,video,53,Striker,0.5739,339.4,63.8,447.8,392.3
+197,6.58,Leg Bye,0.8398,True,video,66,Other Person,0.8288,259.2,208.6,397.2,411.0
+197,6.58,Leg Bye,0.8398,True,video,67,Non-Striker,0.4599,0.0,80.2,117.3,402.5
+197,6.58,Leg Bye,0.8398,True,video,53,Striker,0.5609,338.9,64.7,452.9,407.1
+198,6.614,Leg Bye,0.8398,True,video,66,Other Person,0.8126,254.0,205.2,387.2,410.5
+198,6.614,Leg Bye,0.8398,True,video,67,Non-Striker,0.4424,0.0,76.2,108.6,402.2
+199,6.647,Leg Bye,0.8398,True,video,66,Other Person,0.8227,247.5,199.0,379.4,409.1
+199,6.647,Leg Bye,0.8398,True,video,67,Non-Striker,0.4288,0.0,71.2,98.7,400.7
+200,6.681,Leg Bye,0.831,True,video,66,Other Person,0.838,239.7,194.9,369.3,402.1
+200,6.681,Leg Bye,0.831,True,video,67,Non-Striker,0.4056,0.0,64.6,90.4,412.8
+201,6.714,Leg Bye,0.831,True,video,66,Other Person,0.8481,238.8,194.1,366.9,399.7
+201,6.714,Leg Bye,0.831,True,video,67,Non-Striker,0.3908,0.3,63.7,90.1,417.3
+202,6.748,Leg Bye,0.831,True,video,66,Other Person,0.809,235.3,194.6,360.9,399.9
+202,6.748,Leg Bye,0.831,True,video,67,Non-Striker,0.3581,1.0,64.4,83.2,405.9
+202,6.748,Leg Bye,0.831,True,video,53,Striker,0.4359,339.7,74.7,471.6,403.1
+203,6.781,Leg Bye,0.831,True,video,66,Other Person,0.818,231.2,191.8,356.8,406.3
+203,6.781,Leg Bye,0.831,True,video,67,Non-Striker,0.35,1.2,65.4,76.6,399.6
+203,6.781,Leg Bye,0.831,True,video,53,Striker,0.3547,339.4,77.4,472.6,405.6
+204,6.814,Leg Bye,0.8098,True,video,66,Other Person,0.8053,225.2,189.6,351.1,409.9
+204,6.814,Leg Bye,0.8098,True,video,67,Striker,0.3335,1.0,68.5,70.3,398.6
+204,6.814,Leg Bye,0.8098,True,video,53,Other Person,0.3483,338.9,77.6,472.4,406.4
+205,6.848,Leg Bye,0.8098,True,video,66,Other Person,0.7442,219.5,188.4,342.1,401.9
+205,6.848,Leg Bye,0.8098,True,video,67,Striker,0.3715,0.8,72.3,61.6,395.1
+205,6.848,Leg Bye,0.8098,True,video,53,Other Person,0.392,339.3,76.8,471.8,405.2
+206,6.881,Leg Bye,0.8098,True,video,66,Other Person,0.7342,214.0,187.2,335.5,400.9
+206,6.881,Leg Bye,0.8098,True,video,67,Striker,0.3926,0.8,77.3,56.2,397.5
+206,6.881,Leg Bye,0.8098,True,video,53,Other Person,0.4263,343.0,76.1,471.2,406.6
+207,6.915,Leg Bye,0.8098,True,video,66,Other Person,0.723,212.4,186.8,333.7,401.1
+207,6.915,Leg Bye,0.8098,True,video,67,Striker,0.3916,1.0,77.6,55.6,398.6
+207,6.915,Leg Bye,0.8098,True,video,53,Other Person,0.4496,344.7,76.0,471.2,407.1
+208,6.948,Leg Bye,0.7699,True,video,66,Other Person,0.5316,204.4,185.3,328.8,405.0
+208,6.948,Leg Bye,0.7699,True,video,67,Striker,0.3731,0.7,89.6,45.1,395.9
+208,6.948,Leg Bye,0.7699,True,video,53,Other Person,0.3472,348.9,72.9,469.5,413.7
+209,6.981,Leg Bye,0.7699,True,video,66,Other Person,0.535,194.5,184.8,323.8,410.2
+209,6.981,Leg Bye,0.7699,True,video,53,Striker,0.3418,351.0,71.2,465.5,417.9
+209,6.981,Leg Bye,0.7699,True,video,74,Other Person,0.352,352.6,72.9,463.2,406.1
+209,6.981,Leg Bye,0.7699,True,video,75,Non-Striker,0.3891,193.7,184.0,324.5,410.5
+210,7.015,Leg Bye,0.7699,True,video,66,Other Person,0.6155,183.9,185.7,319.0,412.0
+210,7.015,Leg Bye,0.7699,True,video,53,Striker,0.4059,352.2,70.4,461.6,418.7
+210,7.015,Leg Bye,0.7699,True,video,74,Other Person,0.3487,353.4,71.6,458.8,405.2
+211,7.048,Leg Bye,0.7699,True,video,66,Other Person,0.686,174.6,186.6,312.4,413.3
+212,7.082,Leg Bye,0.7216,True,video,66,Other Person,0.6873,165.8,187.2,306.7,412.5
+212,7.082,Leg Bye,0.7216,True,video,53,Other Person,0.3835,352.5,71.0,455.5,411.0
+213,7.115,Leg Bye,0.7216,True,video,66,Other Person,0.6774,163.2,187.4,304.8,411.9
+213,7.115,Leg Bye,0.7216,True,video,76,Non-Striker,0.5159,164.6,185.6,306.4,411.3
+213,7.115,Leg Bye,0.7216,True,video,53,Other Person,0.5121,352.8,76.0,454.4,406.3
+214,7.148,Leg Bye,0.7216,True,video,66,Other Person,0.7068,158.3,187.5,299.6,412.4
+214,7.148,Leg Bye,0.7216,True,video,53,Other Person,0.5851,352.8,77.6,454.7,404.1
+215,7.182,Leg Bye,0.7216,True,video,66,Other Person,0.7037,151.4,186.8,291.9,413.0
+215,7.182,Leg Bye,0.7216,True,video,53,Other Person,0.6581,351.8,77.3,458.3,403.2
+216,7.215,Leg Bye,0.701,True,video,66,Other Person,0.7486,146.3,185.1,284.9,412.6
+216,7.215,Leg Bye,0.701,True,video,53,Other Person,0.7182,351.1,77.9,466.9,403.7
+217,7.249,Leg Bye,0.701,True,video,66,Other Person,0.7857,141.7,183.1,277.8,413.2
+217,7.249,Leg Bye,0.701,True,video,53,Other Person,0.7522,348.9,78.2,472.0,402.7
+218,7.282,Leg Bye,0.701,True,video,66,Other Person,0.8043,137.4,181.2,269.7,412.5
+218,7.282,Leg Bye,0.701,True,video,53,Other Person,0.7438,345.0,79.3,472.2,402.4
+219,7.315,Leg Bye,0.701,True,video,66,Other Person,0.8159,136.2,180.5,267.2,412.2
+219,7.315,Leg Bye,0.701,True,video,53,Other Person,0.7508,343.2,79.3,472.3,401.9
+220,7.349,Leg Bye,0.6779,True,video,66,Other Person,0.8199,132.7,177.9,262.1,412.5
+220,7.349,Leg Bye,0.6779,True,video,53,Other Person,0.7463,338.6,79.0,471.8,405.4
+221,7.382,Leg Bye,0.6779,True,video,66,Other Person,0.8087,129.4,174.8,256.8,412.5
+221,7.382,Leg Bye,0.6779,True,video,53,Other Person,0.714,331.9,79.6,468.9,407.8
+222,7.416,Leg Bye,0.6779,True,video,66,Other Person,0.7944,125.3,171.2,251.4,411.4
+222,7.416,Leg Bye,0.6779,True,video,53,Other Person,0.7,327.4,81.4,466.9,407.7
+223,7.449,Leg Bye,0.6824,True,video+umpire_pose,66,Other Person,0.7847,119.9,168.4,246.7,411.4
+223,7.449,Leg Bye,0.6824,True,video+umpire_pose,53,Other Person,0.6771,326.7,81.6,467.1,408.5
+223,7.449,Leg Bye,0.6824,True,video+umpire_pose,77,Umpire,0.564,327.4,77.6,464.4,411.5
+224,7.482,Leg Bye,0.685,True,video+umpire_pose,66,Other Person,0.7381,112.2,165.5,240.6,412.4
+224,7.482,Leg Bye,0.685,True,video+umpire_pose,53,Other Person,0.648,331.3,81.4,468.9,409.5
+224,7.482,Leg Bye,0.685,True,video+umpire_pose,77,Umpire,0.5699,329.3,74.2,466.5,411.3
+225,7.516,Leg Bye,0.6865,True,video+umpire_pose,66,Other Person,0.706,109.5,164.6,238.4,412.8
+225,7.516,Leg Bye,0.6865,True,video+umpire_pose,53,Other Person,0.6309,333.2,81.2,469.6,409.9
+225,7.516,Leg Bye,0.6865,True,video+umpire_pose,77,Umpire,0.568,330.1,73.7,467.3,411.2
+226,7.549,Leg Bye,0.6906,True,video+umpire_pose,66,Other Person,0.6563,104.3,163.5,235.1,412.9
+226,7.549,Leg Bye,0.6906,True,video+umpire_pose,53,Other Person,0.5709,333.9,80.3,470.7,410.1
+226,7.549,Leg Bye,0.6906,True,video+umpire_pose,77,Umpire,0.5676,334.5,76.7,470.7,412.7
+227,7.583,Leg Bye,0.6906,True,video+umpire_pose,66,Other Person,0.6819,97.6,163.4,229.1,412.1
+227,7.583,Leg Bye,0.6906,True,video+umpire_pose,53,Other Person,0.5057,333.8,79.2,474.3,415.1
+227,7.583,Leg Bye,0.6906,True,video+umpire_pose,77,Umpire,0.5069,335.8,78.0,474.7,413.6
+227,7.583,Leg Bye,0.6906,True,video+umpire_pose,78,Non-Striker,0.4003,97.7,167.0,229.5,415.0
+228,7.616,Leg Bye,0.7034,True,video,66,Other Person,0.7239,88.9,164.9,224.6,412.0
+229,7.649,Leg Bye,0.7034,True,video,66,Other Person,0.7546,81.8,165.7,218.3,412.2
+229,7.649,Leg Bye,0.7034,True,video,53,Other Person,0.5584,334.5,79.4,479.6,418.7
+230,7.683,Leg Bye,0.7034,True,video,66,Other Person,0.7878,74.1,168.0,212.2,412.1
+230,7.683,Leg Bye,0.7034,True,video,53,Other Person,0.5274,331.9,79.5,480.8,425.4
+231,7.716,Leg Bye,0.7034,True,video,66,Other Person,0.811,72.3,168.9,210.7,411.8
+231,7.716,Leg Bye,0.7034,True,video,53,Other Person,0.4942,331.6,79.8,481.5,427.5
+231,7.716,Leg Bye,0.7034,True,video,79,Umpire,0.4016,331.8,80.6,480.9,408.9
+232,7.75,Leg Bye,0.6988,True,video,66,Other Person,0.8422,65.8,169.1,205.0,411.1
+232,7.75,Leg Bye,0.6988,True,video,53,Other Person,0.5176,330.7,80.0,481.7,425.4
+232,7.75,Leg Bye,0.6988,True,video,79,Umpire,0.461,330.3,80.7,480.8,405.3
+233,7.783,Leg Bye,0.6988,True,video,66,Other Person,0.8367,61.0,167.1,200.0,411.2
+234,7.816,Leg Bye,0.6988,True,video,66,Other Person,0.7904,56.2,165.2,193.7,409.7
+234,7.816,Leg Bye,0.6988,True,video,53,Other Person,0.5275,328.7,80.1,481.1,414.0
+235,7.85,Leg Bye,0.6988,True,video,66,Other Person,0.7725,50.1,162.7,185.3,410.1
+235,7.85,Leg Bye,0.6988,True,video,53,Other Person,0.5752,327.0,79.9,480.1,418.1
+236,7.883,Leg Bye,0.7007,True,video,66,Other Person,0.7604,44.1,159.3,175.1,410.8
+236,7.883,Leg Bye,0.7007,True,video,53,Other Person,0.5871,324.9,82.3,475.5,417.2
+237,7.917,Leg Bye,0.7007,True,video,66,Other Person,0.7447,42.1,157.8,171.7,410.9
+237,7.917,Leg Bye,0.7007,True,video,53,Other Person,0.5986,324.2,83.3,473.7,416.8
+238,7.95,Leg Bye,0.7007,True,video,66,Other Person,0.7204,37.3,156.2,164.6,408.3
+238,7.95,Leg Bye,0.7007,True,video,53,Other Person,0.6148,323.0,84.1,471.1,416.5
+239,7.983,Leg Bye,0.7007,True,video,66,Other Person,0.6864,30.8,151.3,155.7,402.6
+239,7.983,Leg Bye,0.7007,True,video,53,Other Person,0.6247,322.8,85.5,469.8,416.2
+240,8.017,Leg Bye,0.717,True,video,66,Other Person,0.5044,18.6,147.7,147.0,401.7
+240,8.017,Leg Bye,0.717,True,video,53,Other Person,0.6333,322.7,86.1,465.8,415.9
+241,8.05,Leg Bye,0.717,True,video,66,Other Person,0.5955,4.1,144.8,138.2,400.4
+241,8.05,Leg Bye,0.717,True,video,53,Other Person,0.6459,322.1,90.1,461.8,414.8
+242,8.084,Leg Bye,0.717,True,video,66,Other Person,0.6835,0.0,143.2,129.6,400.2
+242,8.084,Leg Bye,0.717,True,video,53,Other Person,0.6395,321.3,91.7,456.7,415.4
+243,8.117,Leg Bye,0.717,True,video,66,Other Person,0.7469,0.0,142.8,128.0,399.7
+243,8.117,Leg Bye,0.717,True,video,53,Other Person,0.6355,321.9,93.0,455.2,415.3
+244,8.15,Leg Bye,0.719,True,video,66,Other Person,0.7763,0.0,143.3,122.7,400.0
+244,8.15,Leg Bye,0.719,True,video,53,Other Person,0.6023,321.7,86.8,449.1,413.4
+245,8.184,Leg Bye,0.719,True,video,66,Other Person,0.7825,0.0,143.3,115.8,399.5
+245,8.184,Leg Bye,0.719,True,video,53,Other Person,0.5175,322.2,82.1,443.8,412.7
+246,8.217,Leg Bye,0.719,True,video,66,Other Person,0.8079,0.0,143.7,106.9,399.5
+246,8.217,Leg Bye,0.719,True,video,53,Other Person,0.4003,325.9,80.5,438.1,427.8
+247,8.251,Leg Bye,0.719,True,video,66,Other Person,0.7844,0.0,144.7,99.7,398.5
+247,8.251,Leg Bye,0.719,True,video,53,Umpire,0.3639,329.3,79.9,433.8,426.3
+248,8.284,Leg Bye,0.734,True,video,66,Other Person,0.7185,0.0,144.6,90.3,399.4
+248,8.284,Leg Bye,0.734,True,video,53,Umpire,0.3811,330.7,78.6,431.9,430.4
+249,8.317,Leg Bye,0.734,True,video,66,Other Person,0.6682,0.0,144.9,88.4,399.5
+249,8.317,Leg Bye,0.734,True,video,53,Umpire,0.4094,331.8,78.3,431.3,430.4
+249,8.317,Leg Bye,0.734,True,video,82,Non-Striker,0.404,0.2,144.1,90.6,399.4
+250,8.351,Leg Bye,0.734,True,video,66,Other Person,0.4963,0.0,141.6,82.3,399.1
+250,8.351,Leg Bye,0.734,True,video,53,Umpire,0.4155,331.4,77.1,432.8,426.1
+250,8.351,Leg Bye,0.734,True,video,82,Non-Striker,0.3287,0.0,144.6,83.4,398.7
+251,8.384,Leg Bye,0.734,True,video,66,Other Person,0.3901,0.0,140.5,73.4,399.2
+251,8.384,Leg Bye,0.734,True,video,53,Umpire,0.324,332.9,76.7,435.7,420.8
+251,8.384,Leg Bye,0.734,True,video,83,Umpire,0.4908,331.4,76.8,437.3,419.5
+252,8.418,Leg Bye,0.7103,True,video,66,Other Person,0.3844,0.0,141.2,65.3,397.9
+252,8.418,Leg Bye,0.7103,True,video,53,Umpire,0.272,333.8,76.8,438.4,420.0
+252,8.418,Leg Bye,0.7103,True,video,83,Umpire,0.4641,331.4,77.0,438.8,421.1
+253,8.451,Leg Bye,0.7103,True,video,53,Other Person,0.2703,334.1,77.0,439.6,410.5
+253,8.451,Leg Bye,0.7103,True,video,83,Umpire,0.4385,331.6,76.9,439.5,409.3
