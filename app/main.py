@@ -26,7 +26,7 @@ import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 import cv2
 import imageio_ffmpeg
@@ -79,6 +79,7 @@ _executor = ThreadPoolExecutor(max_workers=1)
 _jobs: Dict[str, Dict[str, Any]] = {}
 _job_frames: Dict[str, bytes] = {}
 _comparisons: Dict[str, Dict[str, Any]] = {}
+_overs: Dict[str, Dict[str, Any]] = {}
 
 
 def get_pipeline() -> CricketAnalyticsPipeline:
@@ -667,6 +668,140 @@ def get_compare_video(cmp_id: str, side: str) -> FileResponse:
     if not vp.exists():
         raise HTTPException(status_code=404, detail="Comparison video not ready.")
     return FileResponse(vp, media_type="video/mp4", filename=f"compare_{cmp_id}_{side}.mp4")
+
+
+def _run_over_job(over_id: str, saved_files: List[tuple[str, Path]], overrides: Dict[str, Any]) -> None:
+    ov = _overs[over_id]
+    ov["status"] = "processing"
+    ov_dir = JOBS_DIR / f"over_{over_id}"
+    n = len(saved_files)
+    balls = []
+    counts = {"Wide": 0, "Leg Bye": 0, "Boundary": 0, "Normal": 0}
+    code_map = {"Wide": "WD", "Leg Bye": "LB", "Boundary": "4/6", "Normal": "•"}
+    out_videos: List[Path] = []
+
+    try:
+        pipe = get_pipeline()
+        for idx, (orig_name, in_p) in enumerate(saved_files):
+            ov["stage"] = f"Analyzing Delivery {idx + 1} / {n}: {orig_name}"
+            out_v = ov_dir / f"ball_{idx}.mp4"
+            out_j = ov_dir / f"ball_{idx}.json"
+            res = pipe.process_video(input_video=in_p, output_video=out_v, output_json=out_j, overrides=overrides)
+            out_videos.append(out_v)
+            outcome = res["video_summary"]["predicted_outcome"]
+            counts[outcome] = counts.get(outcome, 0) + 1
+            balls.append({
+                "ball_num": idx + 1,
+                "filename": orig_name,
+                "outcome": outcome,
+                "code": code_map.get(outcome, "•"),
+                "peak_confidence": res["video_summary"]["peak_confidence"],
+                "processing_fps": res["processing_fps"],
+                "video_url": f"/api/over/{over_id}/ball/{idx}/video",
+            })
+            ov["progress_pct"] = round(((idx + 1) / max(n, 1)) * 92.0, 1)
+
+        # Stitch combined full-over reel via FFmpeg (normalized to 720p H.264)
+        reel_path = ov_dir / "over_reel.mp4"
+        if len(out_videos) == 1:
+            shutil.copy2(out_videos[0], reel_path)
+        elif len(out_videos) > 1:
+            norm_clips = []
+            for idx, vp in enumerate(out_videos):
+                np_clip = ov_dir / f"norm_{idx}.mp4"
+                subprocess.run(
+                    [
+                        FFMPEG_BIN, "-y", "-i", str(vp),
+                        "-vf", "scale=960:540:force_original_aspect_ratio=decrease,pad=960:540:(ow-iw)/2:(oh-ih)/2,fps=25",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", "-an", str(np_clip),
+                    ],
+                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60,
+                )
+                if np_clip.exists():
+                    norm_clips.append(np_clip)
+            if norm_clips:
+                lst = ov_dir / "concat.txt"
+                lst.write_text("\n".join(f"file '{p.resolve().as_posix()}'" for p in norm_clips), encoding="utf-8")
+                subprocess.run(
+                    [FFMPEG_BIN, "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", "-movflags", "+faststart", str(reel_path)],
+                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60,
+                )
+
+        ov["status"] = "completed"
+        ov["progress_pct"] = 100.0
+        ov["stage"] = "Over Scorecard Ready"
+        ov["scorecard"] = {
+            "total_deliveries": n,
+            "legal_deliveries": n - counts["Wide"],
+            "extras_count": counts["Wide"] + counts["Leg Bye"],
+            "counts": counts,
+            "balls": balls,
+            "reel_url": f"/api/over/{over_id}/reel" if reel_path.exists() else None,
+        }
+    except Exception as exc:
+        ov["status"] = "failed"
+        ov["error"] = str(exc)
+
+
+@app.post("/api/over-scorecard")
+async def create_over_scorecard(
+    files: List[UploadFile] = File(...),
+    player_detector: str = Form("player_role_yolo11s.pt"),
+    det_imgsz: int = Form(640),
+    activity_model: str = Form("ensemble"),
+    tracker_type: str = Form("botsort"),
+    inference_backend: str = Form("pytorch"),
+) -> Dict[str, Any]:
+    if not files or len(files) > 12:
+        raise HTTPException(status_code=400, detail="Upload between 1 and 12 delivery clips.")
+    over_id = uuid.uuid4().hex[:10]
+    ov_dir = JOBS_DIR / f"over_{over_id}"
+    ov_dir.mkdir(parents=True, exist_ok=True)
+
+    saved: List[tuple[str, Path]] = []
+    for idx, f in enumerate(files):
+        ext = Path(f.filename or f"ball_{idx}.mp4").suffix.lower() or ".mp4"
+        if ext not in (".mp4", ".mov", ".avi", ".mkv", ".webm"):
+            raise HTTPException(status_code=400, detail=f"Unsupported file extension: {ext}")
+        dst = ov_dir / f"in_{idx}{ext}"
+        with open(dst, "wb") as buf:
+            shutil.copyfileobj(f.file, buf)
+        saved.append((f.filename or f"Ball {idx + 1}", dst))
+
+    overrides = {
+        "player_detector": Path(player_detector).name,
+        "det_imgsz": int(det_imgsz),
+        "activity_model": activity_model,
+        "tracker_type": tracker_type,
+        "inference_backend": inference_backend if inference_backend in ("pytorch", "onnx") else "pytorch",
+    }
+    _overs[over_id] = {"over_id": over_id, "status": "queued", "progress_pct": 0.0, "stage": "Queued"}
+    _executor.submit(_run_over_job, over_id, saved, overrides)
+    return {"over_id": over_id, "status": "queued", "num_deliveries": len(saved)}
+
+
+@app.get("/api/over/{over_id}")
+def get_over_status(over_id: str) -> Dict[str, Any]:
+    ov = _overs.get(over_id)
+    if ov is None:
+        raise HTTPException(status_code=404, detail=f"Over job '{over_id}' not found.")
+    return ov
+
+
+@app.get("/api/over/{over_id}/ball/{idx}/video")
+def get_over_ball_video(over_id: str, idx: int) -> FileResponse:
+    vp = JOBS_DIR / f"over_{over_id}" / f"ball_{idx}.mp4"
+    if not vp.exists():
+        raise HTTPException(status_code=404, detail="Delivery video not ready.")
+    return FileResponse(vp, media_type="video/mp4", filename=f"over_{over_id}_ball_{idx+1}.mp4")
+
+
+@app.get("/api/over/{over_id}/reel")
+def get_over_reel(over_id: str) -> FileResponse:
+    rp = JOBS_DIR / f"over_{over_id}" / "over_reel.mp4"
+    if not rp.exists():
+        raise HTTPException(status_code=404, detail="Combined over reel not ready.")
+    return FileResponse(rp, media_type="video/mp4", filename=f"over_{over_id}_full_reel.mp4")
 
 
 @app.get("/api/metrics")

@@ -186,6 +186,7 @@
   <div class="nav-tabs">
     <button class="tab-btn active" onclick="switchTab('analyzer', this)">Live Analyzer</button>
     <button class="tab-btn" onclick="switchTab('compare', this)">Compare Models</button>
+    <button class="tab-btn" onclick="switchTab('over', this)">Over Scorecard</button>
     <button class="tab-btn" onclick="switchTab('metrics', this)">Benchmarks &amp; Ablations</button>
     <a class="tab-btn" href="/docs" target="_blank">FastAPI Swagger ↗</a>
     <span class="gpu-pill" id="gpuPill">Checking GPU...</span>
@@ -408,7 +409,42 @@
     </div>
   </div>
 
-  <!-- TAB 3: BENCHMARKS & ABLATIONS -->
+  <!-- TAB 3: MULTI-DELIVERY OVER SCORECARD -->
+  <div id="tab-over" class="hidden">
+    <div class="card">
+      <h2>Multi-Delivery Over Scorecard (Batch 1–12 Deliveries)</h2>
+      <div style="display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:12px; align-items:end;">
+        <div class="field-group">
+          <label>Select Multiple Delivery Clips (e.g. 6 Balls of an Over)</label>
+          <input type="file" id="overFiles" multiple accept=".mp4,.mov,.avi,.mkv,.webm" style="color:var(--text); font-size:12px;" />
+        </div>
+        <div class="field-group"><label>Detector</label><select id="overDet"></select></div>
+        <div class="field-group"><label>Activity Backbone</label><select id="overAct"></select></div>
+        <div class="field-group"><label>Inference Engine</label><select id="overBack"></select></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px; margin-top:12px;">
+        <button class="btn-primary" id="overBtn" style="width:270px; margin:0;" onclick="startOverJob()">Analyze Full Over &amp; Build Scorecard</button>
+        <span id="overStatus" style="font-size:13px; color:#5eead4;"></span>
+      </div>
+    </div>
+    <div id="overResults" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0;">Over Ball-by-Ball Scorecard</h2>
+        <a class="btn-secondary hidden" id="dlOverReel" download>🎬 Download Combined Over Reel</a>
+      </div>
+      <div id="overBallPills" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;"></div>
+      <div class="summary-strip" id="overSummaryStrip" style="grid-template-columns:repeat(4,1fr); margin-bottom:12px;"></div>
+      <table class="players-table">
+        <thead><tr><th>Ball</th><th>Clip</th><th>Outcome</th><th>Peak Conf</th><th>FPS</th><th>Preview</th></tr></thead>
+        <tbody id="overTbody"></tbody>
+      </table>
+      <div id="overPlayerWrap" class="hidden" style="margin-top:12px;">
+        <video id="overVideoPlayer" controls playsinline style="width:100%; max-height:380px; border-radius:8px; background:#000;"></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: BENCHMARKS & ABLATIONS -->
   <div id="tab-metrics" class="hidden">
     <div class="card">
       <h2>Model Benchmarks &amp; Ablation Results (Held-Out Test Splits)</h2>
@@ -452,6 +488,9 @@ async function loadModelCatalog() {
     fill('cmpActB', modelCatalog.activity_models);
     fill('cmpBackA', modelCatalog.inference_backends);
     fill('cmpBackB', modelCatalog.inference_backends);
+    fill('overDet', modelCatalog.player_detectors);
+    fill('overAct', modelCatalog.activity_models);
+    fill('overBack', modelCatalog.inference_backends);
     if (modelCatalog.player_detectors.length > 1) document.getElementById('cmpDetB').selectedIndex = 1;
     if (modelCatalog.activity_models.length > 1) document.getElementById('cmpActA').selectedIndex = 1;
     onDetectorChange();
@@ -463,6 +502,7 @@ function switchTab(tab, btn) {
   if (btn) btn.classList.add('active');
   document.getElementById('tab-analyzer').classList.toggle('hidden', tab !== 'analyzer');
   document.getElementById('tab-compare').classList.toggle('hidden', tab !== 'compare');
+  document.getElementById('tab-over').classList.toggle('hidden', tab !== 'over');
   document.getElementById('tab-metrics').classList.toggle('hidden', tab !== 'metrics');
   if (tab === 'metrics') loadMetricsTab();
 }
@@ -910,6 +950,59 @@ async function startCompareJob() {
       document.getElementById('cmpStatus').textContent = 'Failed: ' + st.error;
     }
   }, 800);
+}
+
+async function startOverJob() {
+  const files = document.getElementById('overFiles').files;
+  if (!files || !files.length) return alert('Select 1 to 12 delivery video clips.');
+  const btn = document.getElementById('overBtn');
+  btn.disabled = true;
+  document.getElementById('overStatus').textContent = `Uploading ${files.length} deliveries...`;
+  const fd = new FormData();
+  for (const f of files) fd.append('files', f);
+  fd.append('player_detector', document.getElementById('overDet').value);
+  fd.append('det_imgsz', document.getElementById('overDet').value.includes('11m') ? '768' : '640');
+  fd.append('activity_model', document.getElementById('overAct').value);
+  fd.append('inference_backend', document.getElementById('overBack').value);
+
+  const res = await (await fetch('/api/over-scorecard', { method: 'POST', body: fd })).json();
+  const poll = setInterval(async () => {
+    const st = await (await fetch('/api/over/' + res.over_id)).json();
+    document.getElementById('overStatus').textContent = `${st.stage} (${st.progress_pct}%)`;
+    if (st.status === 'completed') {
+      clearInterval(poll); btn.disabled = false;
+      const sc = st.scorecard;
+      document.getElementById('overResults').classList.remove('hidden');
+      const dlR = document.getElementById('dlOverReel');
+      if (sc.reel_url) { dlR.href = sc.reel_url; dlR.classList.remove('hidden'); }
+      document.getElementById('overBallPills').innerHTML = sc.balls.map(b =>
+        `<div style="background:var(--panel-2); border:1px solid var(--border); border-radius:10px; padding:8px 14px; text-align:center;">
+          <div style="font-size:10px; color:var(--muted);">BALL ${b.ball_num}</div>
+          <div style="margin-top:3px;"><span class="${badgeClass(b.outcome)}">${b.code}</span></div>
+        </div>`
+      ).join('');
+      document.getElementById('overSummaryStrip').innerHTML = `
+        <div class="stat-box"><div class="slbl">Legal Deliveries</div><div class="sval">${sc.legal_deliveries} / ${sc.total_deliveries}</div></div>
+        <div class="stat-box"><div class="slbl">Boundaries</div><div class="sval" style="color:var(--boundary)">${sc.counts.Boundary || 0}</div></div>
+        <div class="stat-box"><div class="slbl">Wides</div><div class="sval" style="color:var(--wide)">${sc.counts.Wide || 0}</div></div>
+        <div class="stat-box"><div class="slbl">Leg Byes</div><div class="sval" style="color:var(--legbye)">${sc.counts['Leg Bye'] || 0}</div></div>`;
+      document.getElementById('overTbody').innerHTML = sc.balls.map(b => `<tr>
+        <td><strong>#${b.ball_num}</strong></td><td>${b.filename}</td>
+        <td><span class="${badgeClass(b.outcome)}">${b.outcome}</span></td>
+        <td>${(b.peak_confidence*100).toFixed(1)}%</td><td>${b.processing_fps} FPS</td>
+        <td><button class="btn-secondary" style="padding:3px 9px; font-size:11px;" onclick="playOverBall('${b.video_url}')">Play ▶</button></td>
+      </tr>`).join('');
+    } else if (st.status === 'failed') {
+      clearInterval(poll); btn.disabled = false;
+      document.getElementById('overStatus').textContent = 'Failed: ' + st.error;
+    }
+  }, 800);
+}
+
+function playOverBall(url) {
+  document.getElementById('overPlayerWrap').classList.remove('hidden');
+  const v = document.getElementById('overVideoPlayer');
+  v.src = url + '?t=' + Date.now(); v.play();
 }
 
 async function loadMetricsTab() {

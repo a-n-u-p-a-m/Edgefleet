@@ -85,14 +85,16 @@ Evaluated via `scripts/evaluate_pose_fusion.py` across 9 unseen/match clips (`3 
 - **Video + Audio (`+ CricketAudioCNN`):** **`9/9` (100.0%)** (+11.1% boost from real broadcast crowd/bat audio)
 - **Video + Audio + Umpire Pose (`Full 4-Branch`):** **`9/9` (100.0%)**
 
-### 4.5 ONNX Edge Deployment & Latency Benchmark (`scripts/export_edge.py`)
+### 4.5 ONNX Edge Deployment & INT8 Quantization Benchmark (`scripts/export_edge.py`)
 
-| Model | ONNX Size | PyTorch CPU | ONNX Runtime CPU | CPU Speedup | PyTorch CUDA FP16 | Max Abs Diff |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`UmpirePoseMLP`** | 0.13 MB | 0.30 ms | **0.02 ms** | **19.02×** | 0.41 ms | `1.67e-06` |
-| **`CricketAudioCNN`** | 0.86 MB | 3.51 ms | **0.84 ms** | **4.16×** | 0.69 ms | `2.86e-06` |
-| **`YOLO11s (640px)`** | 36.14 MB | 117.17 ms | **48.49 ms** | **2.42×** | 14.77 ms | `0.0` |
-| **`R(2+1)D-18 (16f)`** | 119.38 MB | 470.18 ms | **362.74 ms** | **1.30×** | **24.60 ms** | `9.54e-07` |
+| Model | FP32 ONNX | INT8 ONNX (Size Cut) | PyTorch CPU | ONNX FP32 CPU | FP32 Speedup | PyTorch CUDA FP16 | Max Abs Diff |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`UmpirePoseMLP`** | 0.13 MB | **0.05 MB (-62%)** | 0.32 ms | **0.03 ms** | **11.60×** | 1.00 ms | `4.77e-07` |
+| **`CricketAudioCNN`** | 0.86 MB | **0.23 MB (-73%)** | 3.27 ms | **0.59 ms** | **5.53×** | 1.84 ms | `5.72e-06` |
+| **`YOLO11s (640px)`** | 36.14 MB | **9.40 MB (-74%)** | 105.53 ms | **47.13 ms** | **2.24×** | 15.19 ms | `0.0` |
+| **`R(2+1)D-18 (16f)`** | 119.38 MB | **29.97 MB (-75%)** | 427.08 ms | **331.45 ms** | **1.29×** | **24.35 ms** | `1.67e-06` |
+
+*Systems Insight:* Dynamic QUInt8 quantization compresses model weights by **3.8–4.0×** (shrinking `R(2+1)D-18` from `119.4 MB → 30.0 MB` and `YOLO11s` from `36.1 MB → 9.4 MB`), while FP32 ONNX achieves the fastest x86 AVX2 CPU latency (**2.24×–11.6×** over PyTorch CPU); static INT8 TensorRT / VNNI / Jetson Orin hardware acceleration unlocks INT8 speedups on dedicated edge targets.
 
 ![Model Upgrade Ablations](reports/figures/model_upgrade_ablations.png)
 ![Edge ONNX Benchmark](reports/figures/edge_onnx_benchmark.png)

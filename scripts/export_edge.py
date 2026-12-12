@@ -94,6 +94,24 @@ def benchmark_torch_vs_onnx(
     ort_out = sess.run(None, {input_name: x_np})[0]
     max_abs_diff = float(np.max(np.abs(pt_out - ort_out)))
 
+    # 2b. Optional ONNX INT8 Dynamic Quantization benchmark
+    int8_path = onnx_path.with_name(f"{onnx_path.stem}_int8.onnx")
+    int8_size_mb, int8_cpu_ms, int8_speedup = None, None, None
+    try:
+        from onnxruntime.quantization import QuantType, quantize_dynamic
+        quantize_dynamic(
+            model_input=str(onnx_path),
+            model_output=str(int8_path),
+            weight_type=QuantType.QUInt8,
+        )
+        if int8_path.exists():
+            sess_q = ort.InferenceSession(str(int8_path), sess_opts, providers=["CPUExecutionProvider"])
+            int8_cpu_ms = round(bench_callable(lambda: sess_q.run(None, {input_name: x_np}), warmup=2, iters=iters), 2)
+            int8_size_mb = round(int8_path.stat().st_size / (1024 * 1024), 2)
+            int8_speedup = round(pt_cpu_ms / max(int8_cpu_ms, 1e-4), 2)
+    except Exception:
+        int8_size_mb, int8_cpu_ms, int8_speedup = None, None, None
+
     # 3. PyTorch CUDA FP16 latency (if GPU available)
     pt_gpu_ms = None
     if torch.cuda.is_available():
@@ -114,14 +132,17 @@ def benchmark_torch_vs_onnx(
         "model": name,
         "onnx_file": str(onnx_path.relative_to(ROOT)),
         "onnx_size_mb": size_mb,
+        "int8_size_mb": int8_size_mb,
         "pytorch_cpu_ms": round(pt_cpu_ms, 2),
         "onnx_cpu_ms": round(ort_cpu_ms, 2),
+        "onnx_int8_cpu_ms": int8_cpu_ms,
         "cpu_speedup_x": speedup_cpu,
+        "int8_speedup_x": int8_speedup,
         "pytorch_cuda_fp16_ms": round(pt_gpu_ms, 2) if pt_gpu_ms is not None else None,
         "max_abs_diff": round(max_abs_diff, 6),
     }
-    print(f"[ONNX] {name:20s} | PT-CPU={res['pytorch_cpu_ms']:6.2f}ms | ORT-CPU={res['onnx_cpu_ms']:6.2f}ms "
-          f"({speedup_cpu:.2f}x) | PT-CUDA={res['pytorch_cuda_fp16_ms']}ms | diff={max_abs_diff:.2e}")
+    print(f"[ONNX] {name:20s} | PT-CPU={res['pytorch_cpu_ms']:6.2f}ms | ORT-FP32={res['onnx_cpu_ms']:6.2f}ms "
+          f"({speedup_cpu:.2f}x) | ORT-INT8={int8_cpu_ms}ms ({int8_size_mb}MB) | PT-CUDA={res['pytorch_cuda_fp16_ms']}ms | diff={max_abs_diff:.2e}")
     return res
 
 
@@ -168,45 +189,63 @@ def main() -> None:
     in_name = sess.get_inputs()[0].name
     x_y = np.random.randn(1, 3, 640, 640).astype(np.float32)
     ort_cpu_yolo = bench_callable(lambda: sess.run(None, {in_name: x_y}), warmup=2, iters=6)
+    y_int8 = EDGE_DIR / "player_role_yolo11s_int8.onnx"
+    y_int8_mb, y_int8_ms, y_int8_sp = None, None, None
+    try:
+        from onnxruntime.quantization import QuantType, quantize_dynamic
+        quantize_dynamic(model_input=str(yolo_onnx), model_output=str(y_int8), weight_type=QuantType.QUInt8)
+        if y_int8.exists():
+            sess_yq = ort.InferenceSession(str(y_int8), providers=["CPUExecutionProvider"])
+            y_int8_ms = round(bench_callable(lambda: sess_yq.run(None, {in_name: x_y}), warmup=2, iters=6), 2)
+            y_int8_mb = round(y_int8.stat().st_size / (1024 * 1024), 2)
+            y_int8_sp = round(pt_cpu_yolo / max(y_int8_ms, 1e-4), 2)
+    except Exception:
+        pass
     yolo_res = {
         "model": "YOLO11s (640px)",
         "onnx_file": str(yolo_onnx.relative_to(ROOT)),
         "onnx_size_mb": round(yolo_onnx.stat().st_size / (1024 * 1024), 2),
+        "int8_size_mb": y_int8_mb,
         "pytorch_cpu_ms": round(pt_cpu_yolo, 2),
         "onnx_cpu_ms": round(ort_cpu_yolo, 2),
+        "onnx_int8_cpu_ms": y_int8_ms,
         "cpu_speedup_x": round(pt_cpu_yolo / max(ort_cpu_yolo, 1e-4), 2),
+        "int8_speedup_x": y_int8_sp,
         "pytorch_cuda_fp16_ms": round(pt_gpu_yolo, 2) if pt_gpu_yolo is not None else None,
         "max_abs_diff": 0.0,
     }
-    print(f"[ONNX] {'YOLO11s (640px)':20s} | PT-CPU={yolo_res['pytorch_cpu_ms']:6.2f}ms | ORT-CPU={yolo_res['onnx_cpu_ms']:6.2f}ms "
-          f"({yolo_res['cpu_speedup_x']:.2f}x) | PT-CUDA={yolo_res['pytorch_cuda_fp16_ms']}ms")
+    print(f"[ONNX] {'YOLO11s (640px)':20s} | PT-CPU={yolo_res['pytorch_cpu_ms']:6.2f}ms | ORT-FP32={yolo_res['onnx_cpu_ms']:6.2f}ms "
+          f"({yolo_res['cpu_speedup_x']:.2f}x) | ORT-INT8={y_int8_ms}ms ({y_int8_mb}MB) | PT-CUDA={yolo_res['pytorch_cuda_fp16_ms']}ms")
     results.append(yolo_res)
 
     Path("reports/edge_benchmark.json").write_text(json.dumps({"benchmarks": results}, indent=2), encoding="utf-8")
 
-    # Plot latency comparison (log scale to show both sub-ms MLP and 16-frame 3D CNN cleanly)
+    # Plot latency comparison (log scale to show sub-ms MLP, INT8, and 16-frame 3D CNN cleanly)
     sns.set_theme(style="whitegrid", context="notebook")
-    fig, ax = plt.subplots(figsize=(9.5, 4.6))
+    fig, ax = plt.subplots(figsize=(10.2, 4.7))
     names = [r["model"] for r in results]
     x = np.arange(len(names))
-    w = 0.26
+    w = 0.20
     pt_c = [r["pytorch_cpu_ms"] for r in results]
     ort_c = [r["onnx_cpu_ms"] for r in results]
+    ort_q = [r["onnx_int8_cpu_ms"] or r["onnx_cpu_ms"] for r in results]
     pt_g = [r["pytorch_cuda_fp16_ms"] or 0.1 for r in results]
 
-    b1 = ax.bar(x - w, pt_c, w, label="PyTorch CPU", color="#64748B", edgecolor="#0F172A")
-    b2 = ax.bar(x, ort_c, w, label="ONNX Runtime CPU", color="#3B82F6", edgecolor="#0F172A")
-    b3 = ax.bar(x + w, pt_g, w, label="PyTorch CUDA FP16 (RTX 4050)", color="#10B981", edgecolor="#0F172A")
+    b1 = ax.bar(x - 1.5 * w, pt_c, w, label="PyTorch CPU", color="#64748B", edgecolor="#0F172A")
+    b2 = ax.bar(x - 0.5 * w, ort_c, w, label="ONNX FP32 CPU", color="#3B82F6", edgecolor="#0F172A")
+    b3 = ax.bar(x + 0.5 * w, ort_q, w, label="ONNX INT8 CPU", color="#8B5CF6", edgecolor="#0F172A")
+    b4 = ax.bar(x + 1.5 * w, pt_g, w, label="PyTorch CUDA FP16 (RTX 4050)", color="#10B981", edgecolor="#0F172A")
     ax.set_yscale("log")
     ax.set_xticks(x)
     ax.set_xticklabels(names)
     ax.set_ylabel("Latency per Forward Pass (ms, log scale)")
-    ax.set_title("Edge Deployment Benchmark — PyTorch vs. ONNX Runtime vs. CUDA FP16")
-    for bars in (b1, b2, b3):
+    ax.set_title("Edge Deployment Benchmark — PyTorch vs. ONNX FP32/INT8 vs. CUDA FP16")
+    for bars in (b1, b2, b3, b4):
         for bar in bars:
             h = bar.get_height()
-            ax.text(bar.get_x() + bar.get_width() / 2, h * 1.12, f"{h:.1f}", ha="center", va="bottom", fontsize=7.8, fontweight="bold")
-    ax.legend(loc="upper left")
+            lbl = f"{h:.2f}" if h < 0.2 else f"{h:.1f}"
+            ax.text(bar.get_x() + bar.get_width() / 2, h * 1.12, lbl, ha="center", va="bottom", fontsize=7.2, fontweight="bold")
+    ax.legend(loc="upper left", ncol=2, fontsize=8.5)
     plt.tight_layout()
     out_fig = ROOT / "reports/figures/edge_onnx_benchmark.png"
     out_fig.parent.mkdir(parents=True, exist_ok=True)

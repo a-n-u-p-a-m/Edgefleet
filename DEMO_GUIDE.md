@@ -105,7 +105,14 @@ Click **Compare Models** in the top navigation bar to benchmark two pipeline con
 
 ---
 
-### C. Benchmarks & Ablations Tab
+### C. Multi-Delivery "Over Scorecard" Tab
+Click **Over Scorecard** in the top navigation bar to analyze an entire cricket over (1–12 delivery clips in one batch):
+- Select multiple delivery clips, pick your detector, activity backbone, and inference engine (`PyTorch` or `ONNX Runtime`), and click **Analyze Full Over & Build Scorecard**.
+- Displays broadcast ball-by-ball pills (`WD`, `LB`, `4/6`, `•`), aggregated counts (`Legal Deliveries`, `Boundaries`, `Wides`, `Leg Byes`), an interactive per-ball playback table, and a one-click **`🎬 Download Combined Over Reel`** MP4 stitched via FFmpeg.
+
+---
+
+### D. Benchmarks & Ablations Tab
 Click **Benchmarks & Ablations** in the top navigation bar to view live JSON metrics and 12 high-resolution evaluation figures:
 - Player Detector comparison (`YOLO11s @ 640` vs. `YOLO11m @ 768`)
 - Multi-Cue Activity Ablation (52 held-out clips with Focal Loss + Balanced Oversampling + 3-Crop TTA)
@@ -137,6 +144,9 @@ Click **Benchmarks & Ablations** in the top navigation bar to view live JSON met
 | `GET /api/jobs/{job_id}/highlights` | Auto-cuts and downloads a highlight reel MP4 containing only detected non-Normal event windows. |
 | `GET /api/jobs/{job_id}/report.pdf` | Generates and downloads a 1-page executive Match Analytics PDF report for a completed job. |
 | `POST /api/compare` | Runs two configurations (`A` vs. `B`, including PyTorch vs. ONNX Runtime) on one uploaded clip. |
+| `POST /api/over-scorecard` | Batch-analyzes 1–12 delivery clips into a ball-by-ball Over Scorecard + combined Over Reel MP4. |
+| `GET /api/over/{over_id}` | Polls Over Scorecard progress and returns ball-by-ball outcomes, counts, and reel URL. |
+| `GET /api/over/{over_id}/reel` | Downloads the stitched combined H.264 full-over highlight reel MP4. |
 | `GET /api/compare/{compare_id}` | Polls side-by-side comparison status and returns dual summaries + video URLs. |
 | `GET /api/compare/{compare_id}/video/{side}` | Streams side `a` or `b` annotated H.264 MP4. |
 | `GET /api/metrics` | Returns aggregated detector, activity, audio, pose, tracking, 3-modality fusion, and ONNX edge metrics + figure URLs. |

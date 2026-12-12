@@ -2,6 +2,10 @@
 
 An end-to-end computer vision system and interactive **FastAPI Web Application** (with Docker packaging and ONNX edge export) for understanding cricket match footage: detecting, classifying, and persistently tracking players by on-field role while classifying delivery outcomes (`Wide`, `Leg Bye`, `Boundary`, `Normal`) via a 4-branch **Audio-Visual + Umpire Pose Ensemble**.
 
+![EdgeFleet.AI FastAPI Cricket CV Studio](reports/figures/web_studio_preview.png)
+
+*Interactive FastAPI Web Studio v5 showing Live Analyzer, Model/Engine Picker, ICC 2D Pitch Homography, Ball Trail, Clickable Event Log, 2D Field Heatmap, Compare Mode, and Multi-Delivery Over Scorecard.*
+
 ![Qualitative Demo Overlays](reports/figures/qualitative_demo_frames.png)
 
 > **Documentation Index:**
@@ -30,8 +34,10 @@ An end-to-end computer vision system and interactive **FastAPI Web Application**
      - **Local Upload & YouTube URL Trimmer** (`POST /api/analyze-url`) with **Real-Time Live MJPEG Frame Preview** (`GET /api/jobs/{id}/stream`) during processing.
      - **Clickable Delivery Event Log** + **2D Field Spatial Heatmap & Ball Path Canvas** synced to the video playhead.
      - **Side-by-Side Model Comparison Mode** (`POST /api/compare` — including live PyTorch vs. ONNX Runtime comparisons).
+     - **Multi-Delivery "Over Scorecard" Batch Mode** (`POST /api/over-scorecard` — upload 1–12 deliveries to generate a ball-by-ball over scorecard + combined Full-Over H.264 Highlight Reel).
      - **Match Highlights Auto-Cutter** (`GET /api/{jobs|demos}/{id}/highlights`) & **One-Click Per-Video Match Analytics PDF Reports** (`GET /api/{jobs|demos}/{id}/report.pdf`).
-   - **Automated QA & CI:** `pytest` unit test suite (`tests/test_core_pipeline.py`, 8/8 passing), end-to-end FastAPI integration suite (`scripts/test_fastapi_app.py`), GitHub Actions CI (`.github/workflows/ci.yml`), and one-command Docker (`Dockerfile` & `docker-compose.yml`).
+   - **ONNX FP32 + INT8 Quantization (`scripts/export_edge.py`):** 2.2×–11.6× CPU latency speedups with FP32 ONNX (`YOLO11s` at `47.1 ms/f`) and **3.8×–4.0× weight compression** via INT8 quantization (`R(2+1)D-18: 119.4 → 30.0 MB`, `YOLO11s: 36.1 → 9.4 MB`).
+   - **Automated QA, CI & Licensing:** `pytest` unit test suite (`tests/test_core_pipeline.py`, 8/8 passing), end-to-end FastAPI integration suite (`scripts/test_fastapi_app.py`), GitHub Actions CI (`.github/workflows/ci.yml`), one-command Docker (`Dockerfile` & `docker-compose.yml`), and [MIT `LICENSE`](LICENSE).
 
 ---
 
@@ -138,7 +144,7 @@ python scripts/export_report_pdf.py
 | **Activity — `UmpirePoseMLP` (Branch 2)** | **84.9% Acc / 0.790 Macro-F1** (132 poses) | **100% precision** on `Leg Bye` umpire signal |
 | **Activity — `CricketAudioCNN` (Branch 3)** | **68.8% Acc / 0.472 Macro-F1** (32 audio clips) | 100% `Boundary` recall, 100% `Leg Bye` precision |
 | **3-Modality Streaming Benchmark (9 clips)** | **`88.9%` (Video) → `100.0%` (V+A+Pose)** | 9/9 real match deliveries classified correctly |
-| **ONNX Edge Export (CPU Speedup)** | **1.3× – 19.0× CPU speedup** | `YOLO11s`: `117.2 → 48.5 ms` (**2.42×**), diff $\le 2.9\text{e-}6$ |
+| **ONNX Edge Export (FP32 + INT8)** | **2.2×–11.6× FP32 CPU speedup · 4× INT8 size cut** | `YOLO11s`: `47.1 ms` FP32 / `9.4 MB` INT8; `R(2+1)D`: `30.0 MB` INT8 |
 
 ---
 

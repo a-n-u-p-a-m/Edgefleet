@@ -43,9 +43,9 @@ def build_html() -> str:
     re = ens["video_ensemble"]
     rav = ens["audio_visual_ensemble"]
     edge_rows = "\n".join(
-        f"<tr><td><strong>{b['model']}</strong></td><td class='num'>{b['onnx_size_mb']:.2f} MB</td>"
-        f"<td class='num'>{b['pytorch_cpu_ms']:.2f} ms</td><td class='num'><strong>{b['onnx_cpu_ms']:.2f} ms</strong></td>"
-        f"<td class='num'><strong>{b['cpu_speedup_x']:.2f}&times;</strong></td><td class='num'>{b['pytorch_cuda_fp16_ms']:.2f} ms</td></tr>"
+        f"<tr><td><strong>{b['model']}</strong></td><td class='num'>{b['onnx_size_mb']:.1f}&rarr;<strong>{b.get('int8_size_mb') or b['onnx_size_mb']:.1f} MB</strong></td>"
+        f"<td class='num'>{b['pytorch_cpu_ms']:.1f} ms</td><td class='num'><strong>{b['onnx_cpu_ms']:.2f} ms</strong></td>"
+        f"<td class='num'><strong>{b['cpu_speedup_x']:.2f}&times;</strong></td><td class='num'>{b['pytorch_cuda_fp16_ms']:.1f} ms</td></tr>"
         for b in edge_m.get("benchmarks", [])
     )
 
@@ -109,7 +109,7 @@ def build_html() -> str:
   <div class="kpi"><div class="val">{r1['macro_f1']:.3f}</div><div class="lbl">Test Macro-F1 (78.8% Acc)<br/>Unseen Leg Bye Recall: 0%&rarr;50%</div></div>
   <div class="kpi"><div class="val">{pf_full['accuracy']*100:.0f}%</div><div class="lbl">3-Modality Streaming Bench<br/>({pf_full['correct']}/{pf_full['total']} clips vs {pf_vid['correct']}/{pf_vid['total']} Video-Only)</div></div>
   <div class="kpi"><div class="val">-{trk_m['flip_reduction_pct']:.1f}%</div><div class="lbl">Role-Flip Reduction<br/>Deep ReID + {trk_m.get('shot_cuts_detected',0)} Shot Cuts</div></div>
-  <div class="kpi"><div class="val">2.4–19&times;</div><div class="lbl">ONNX CPU Edge Speedup<br/>YOLO11s: 48.5 ms/f (&gt;20 FPS)</div></div>
+  <div class="kpi"><div class="val">2.2–11.6&times;</div><div class="lbl">ONNX CPU Speedup + 4&times; INT8<br/>YOLO11s: 47.1 ms · 9.4 MB INT8</div></div>
 </div>
 
 <h2>1. Executive Summary</h2>
@@ -279,7 +279,7 @@ def build_html() -> str:
 <div class="two-col">
   <div>
     <table>
-      <thead><tr><th>Edge Model (ONNX Opset 17)</th><th class="num">Size</th><th class="num">PT-CPU</th><th class="num">ORT-CPU</th><th class="num">Speedup</th><th class="num">CUDA FP16</th></tr></thead>
+      <thead><tr><th>Edge Model (ONNX)</th><th class="num">FP32&rarr;INT8</th><th class="num">PT-CPU</th><th class="num">ORT-FP32</th><th class="num">Speedup</th><th class="num">CUDA FP16</th></tr></thead>
       <tbody>{edge_rows}</tbody>
     </table>
     <div class="callout">
@@ -320,7 +320,7 @@ def build_html() -> str:
   <li><strong>Dynamic Model &amp; Engine Hot-Swapping (<code>GET /api/models</code>):</strong> Live per-job switching across detector (<code>YOLO11s</code>/<code>YOLO11m</code>), resolution (<code>640</code>/<code>768</code>), tracker (<code>BoT-SORT</code>/<code>ByteTrack</code>), activity backbone, and <strong><code>PyTorch</code> vs. Live <code>ONNX Runtime Edge</code></strong> inference engine (<code>src/inference/onnx_backend.py</code>).</li>
   <li><strong>Real-Time MJPEG Preview, Event Log &amp; 2D Field Heatmap:</strong> Streams live annotated frames during processing (<code>GET /api/jobs/{{id}}/stream</code>) and renders a clickable delivery event log plus a 2D spatial role-occupancy &amp; ball-path canvas synced to playback.</li>
   <li><strong>YouTube Trimmer, Highlights Auto-Cutter &amp; Per-Video PDF Reports:</strong> <code>POST /api/analyze-url</code> trims public YouTube clips; <code>/highlights</code> stitches event reels; <code>/report.pdf</code> exports a 1-page executive Match Analytics PDF for any uploaded clip or demo.</li>
-  <li><strong>Side-by-Side Compare Mode &amp; Automated CI:</strong> <code>POST /api/compare</code> benchmarks Config A vs. B (including PyTorch vs. ONNX Runtime); verified by 8/8 <code>pytest</code> unit tests in GitHub Actions CI (<code>.github/workflows/ci.yml</code>) and <code>scripts/test_fastapi_app.py</code>.</li>
+  <li><strong>Side-by-Side Compare, Over Scorecard &amp; CI:</strong> <code>POST /api/compare</code> benchmarks Config A vs. B (including PyTorch vs. ONNX); <code>POST /api/over-scorecard</code> batch-analyzes 1–12 deliveries into a ball-by-ball scorecard + stitched Over Reel; verified by 8/8 <code>pytest</code> tests in GitHub Actions CI (<code>.github/workflows/ci.yml</code>) and <code>scripts/test_fastapi_app.py</code>.</li>
 </ul>
 
 <h2>7. Iterative Engineering Refinements, Limitations &amp; Production Roadmap</h2>

@@ -175,7 +175,8 @@ Addresses the three hardest real-world cricket tracking failures:
   - Single-file responsive dark-mode studio (zero Node/webpack build step!) with 3 tabs:
     1. **Live Analyzer:** File upload & YouTube URL trimmer toggle, dynamic `/api/models` dropdowns (including live `PyTorch` vs. `ONNX Runtime` engine selection), live MJPEG preview while processing, 4 instant presets, HTML5 `<video>` synced to a clickable `<canvas>` probability timeline, **Clickable Delivery Event Log**, **2D Field Presence Heatmap & Ball Path Canvas**, live per-frame tracked player table, Active Model pills, and `📄 PDF Report / ✂ Highlights / MP4 / JSON / CSV` downloads.
     2. **Compare Models:** Side-by-side Config A vs Config B dual video player (supporting detector, activity backbone, and PyTorch vs. ONNX Runtime engine comparisons).
-    3. **Benchmarks & Ablations:** Dynamically fetches `/api/metrics` and renders all test tables + high-DPI evaluation figures.
+    3. **Over Scorecard:** Multi-delivery batch analyzer (`POST /api/over-scorecard`) for 1–12 deliveries producing ball-by-ball pills (`WD`, `LB`, `4/6`, `•`), aggregated counts, per-ball playback, and a combined FFmpeg full-over highlight reel.
+    4. **Benchmarks & Ablations:** Dynamically fetches `/api/metrics` and renders all test tables + high-DPI evaluation figures.
 
 ---
 

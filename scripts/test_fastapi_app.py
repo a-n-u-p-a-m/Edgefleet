@@ -134,6 +134,27 @@ def main() -> None:
     assert client.get(f"/api/compare/{cmp_id}/video/b").status_code == 200
     print(f"[PASS] POST /api/compare -> A={cmp_st['result_a']['video_summary']['predicted_outcome']} ({cmp_st['result_a']['processing_fps']} FPS) "
           f"vs B={cmp_st['result_b']['video_summary']['predicted_outcome']} ({cmp_st['result_b']['processing_fps']} FPS)")
+
+    # 7. Multi-Delivery Over Scorecard batch endpoint (/api/over-scorecard)
+    with open(sample_vid, "rb") as f1, open(sample_vid, "rb") as f2:
+        r_ov = client.post(
+            "/api/over-scorecard",
+            files=[("files", ("ball1.mp4", f1, "video/mp4")), ("files", ("ball2.mp4", f2, "video/mp4"))],
+            data={"player_detector": "player_role_yolo11s.pt", "activity_model": "r2plus1d_18"},
+        )
+    assert r_ov.status_code == 200, f"POST /api/over-scorecard failed: {r_ov.text}"
+    over_id = r_ov.json()["over_id"]
+    ov_st = None
+    for _ in range(180):
+        st = client.get(f"/api/over/{over_id}").json()
+        if st["status"] in ("completed", "failed"):
+            ov_st = st
+            break
+        time.sleep(0.5)
+    assert ov_st is not None and ov_st["status"] == "completed", f"Over scorecard failed: {ov_st}"
+    assert ov_st["scorecard"]["total_deliveries"] == 2
+    assert client.get(f"/api/over/{over_id}/reel").status_code == 200
+    print(f"[PASS] POST /api/over-scorecard -> {ov_st['scorecard']['counts']} + Combined Over Reel verified!")
     print("\nALL FASTAPI INTEGRATION TESTS PASSED!")
 
 
