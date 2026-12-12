@@ -6,16 +6,26 @@
     1080
   ],
   "total_frames_processed": 47,
-  "processing_fps": 11.35,
+  "processing_fps": 9.31,
+  "reid_relinks": 0,
+  "models_active": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "player_detector": "player_role_yolo11s",
+    "video_primary": "r2plus1d_18",
+    "video_ensemble": "convnext_bigru",
+    "umpire_pose_mlp": true,
+    "audio_cnn": true
+  },
   "stage_ms_per_frame": {
-    "detect_track": 30.71,
-    "pose": 3.18,
-    "video_act": 14.05,
-    "render": 19.84
+    "detect_track": 44.9,
+    "pose": 3.65,
+    "video_act": 16.99,
+    "render": 20.82
   },
   "video_summary": {
     "predicted_outcome": "Wide",
-    "peak_confidence": 0.9442,
+    "peak_confidence": 0.9673,
     "event_interval_sec": [
       0.267,
       1.533
@@ -49,7 +59,8 @@
             1418.5,
             881.7
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -61,7 +72,8 @@
             855.9,
             905.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -73,7 +85,8 @@
             963.5,
             382.9
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 4,
@@ -85,7 +98,8 @@
             1034.3,
             919.7
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -97,7 +111,8 @@
             1034.8,
             920.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -109,7 +124,8 @@
             1064.0,
             423.2
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 7,
@@ -121,9 +137,11 @@
             1063.8,
             418.6
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
-      ]
+      ],
+      "ball_pos": null
     },
     {
       "frame_idx": 1,
@@ -152,7 +170,8 @@
             1418.6,
             881.5
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -164,7 +183,8 @@
             855.9,
             904.9
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -176,7 +196,8 @@
             963.4,
             382.9
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 4,
@@ -188,7 +209,8 @@
             1034.3,
             919.7
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -200,7 +222,8 @@
             1034.8,
             920.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -212,7 +235,8 @@
             1063.9,
             423.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 7,
@@ -224,9 +248,11 @@
             1063.8,
             418.6
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
-      ]
+      ],
+      "ball_pos": null
     },
     {
       "frame_idx": 2,
@@ -255,7 +281,8 @@
             1423.2,
             886.3
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -267,7 +294,8 @@
             850.5,
             914.4
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -279,7 +307,8 @@
             962.2,
             384.9
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -291,7 +320,8 @@
             1034.9,
             919.2
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -303,7 +333,8 @@
             1063.5,
             425.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 7,
@@ -315,9 +346,11 @@
             1063.4,
             420.5
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
-      ]
+      ],
+      "ball_pos": null
     },
     {
       "frame_idx": 3,
@@ -346,7 +379,8 @@
             1431.0,
             891.0
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -358,7 +392,8 @@
             854.0,
             918.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -370,7 +405,8 @@
             962.1,
             384.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -382,7 +418,8 @@
             1035.6,
             919.4
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -394,7 +431,8 @@
             1062.7,
             425.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 7,
@@ -406,9 +444,11 @@
             1062.7,
             420.6
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
-      ]
+      ],
+      "ball_pos": null
     },
     {
       "frame_idx": 4,
@@ -437,7 +477,8 @@
             1436.4,
             893.9
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -449,7 +490,8 @@
             855.3,
             922.8
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -461,7 +503,8 @@
             965.8,
             384.4
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -473,7 +516,8 @@
             1036.2,
             918.9
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -485,7 +529,8 @@
             1061.6,
             424.5
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 7,
@@ -497,9 +542,11 @@
             1062.3,
             419.6
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
-      ]
+      ],
+      "ball_pos": null
     },
     {
       "frame_idx": 5,
@@ -528,7 +575,8 @@
             1438.0,
             894.7
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -540,7 +588,8 @@
             855.7,
             924.1
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -552,7 +601,8 @@
             967.0,
             384.4
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -564,7 +614,8 @@
             1036.4,
             919.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -576,7 +627,8 @@
             1061.1,
             424.2
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 7,
@@ -588,9 +640,11 @@
             1062.1,
             419.4
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
-      ]
+      ],
+      "ball_pos": null
     },
     {
       "frame_idx": 6,
@@ -619,7 +673,8 @@
             1441.0,
             898.4
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -631,7 +686,8 @@
             850.0,
             921.1
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -643,7 +699,8 @@
             967.8,
             385.5
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -655,7 +712,8 @@
             1037.0,
             918.7
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -667,7 +725,8 @@
             1059.5,
             424.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 7,
@@ -679,9 +738,11 @@
             1060.8,
             419.7
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
-      ]
+      ],
+      "ball_pos": null
     },
     {
       "frame_idx": 7,
@@ -710,7 +771,8 @@
             1444.0,
             903.0
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -722,7 +784,8 @@
             848.5,
             922.8
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -734,7 +797,8 @@
             966.4,
             388.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -746,7 +810,8 @@
             1038.1,
             923.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -758,7 +823,8 @@
             1057.7,
             422.4
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 7,
@@ -770,9 +836,11 @@
             1056.7,
             424.2
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         }
-      ]
+      ],
+      "ball_pos": null
     },
     {
       "frame_idx": 8,
@@ -780,14 +848,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9282,
+        "confidence": 0.9514,
         "probabilities": {
-          "Normal": 0.0171,
-          "Wide": 0.9282,
-          "Leg Bye": 0.0486,
-          "Boundary": 0.006
+          "Normal": 0.0173,
+          "Wide": 0.9514,
+          "Leg Bye": 0.0169,
+          "Boundary": 0.0144
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -801,7 +869,8 @@
             1442.5,
             902.9
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -813,7 +882,8 @@
             834.4,
             920.6
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -825,7 +895,8 @@
             964.9,
             389.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -837,7 +908,8 @@
             1039.3,
             990.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -849,9 +921,11 @@
             1055.7,
             425.2
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
-      ]
+      ],
+      "ball_pos": null
     },
     {
       "frame_idx": 9,
@@ -859,14 +933,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9282,
+        "confidence": 0.9514,
         "probabilities": {
-          "Normal": 0.0171,
-          "Wide": 0.9282,
-          "Leg Bye": 0.0486,
-          "Boundary": 0.006
+          "Normal": 0.0173,
+          "Wide": 0.9514,
+          "Leg Bye": 0.0169,
+          "Boundary": 0.0144
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -880,7 +954,8 @@
             1441.9,
             904.5
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -892,7 +967,8 @@
             828.2,
             920.4
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -904,7 +980,8 @@
             962.3,
             390.1
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -916,7 +993,8 @@
             1039.9,
             1018.5
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -928,9 +1006,11 @@
             1053.1,
             427.3
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
-      ]
+      ],
+      "ball_pos": null
     },
     {
       "frame_idx": 10,
@@ -938,14 +1018,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9282,
+        "confidence": 0.9514,
         "probabilities": {
-          "Normal": 0.0171,
-          "Wide": 0.9282,
-          "Leg Bye": 0.0486,
-          "Boundary": 0.006
+          "Normal": 0.0173,
+          "Wide": 0.9514,
+          "Leg Bye": 0.0169,
+          "Boundary": 0.0144
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -959,7 +1039,8 @@
             1438.7,
             903.9
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -971,7 +1052,8 @@
             825.7,
             915.7
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -983,7 +1065,8 @@
             961.7,
             390.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -995,7 +1078,8 @@
             1040.8,
             1034.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -1007,7 +1091,8 @@
             1051.6,
             427.9
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 9,
@@ -1019,8 +1104,13 @@
             1048.6,
             430.4
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        771,
+        512
       ]
     },
     {
@@ -1029,14 +1119,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9282,
+        "confidence": 0.9514,
         "probabilities": {
-          "Normal": 0.0171,
-          "Wide": 0.9282,
-          "Leg Bye": 0.0486,
-          "Boundary": 0.006
+          "Normal": 0.0173,
+          "Wide": 0.9514,
+          "Leg Bye": 0.0169,
+          "Boundary": 0.0144
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -1050,7 +1140,8 @@
             1437.5,
             903.7
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -1062,7 +1153,8 @@
             824.8,
             914.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -1074,7 +1166,8 @@
             961.5,
             390.5
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -1086,7 +1179,8 @@
             1041.2,
             1039.8
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -1098,7 +1192,8 @@
             1051.1,
             428.3
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 9,
@@ -1110,8 +1205,13 @@
             1048.5,
             430.7
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        771,
+        512
       ]
     },
     {
@@ -1120,14 +1220,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9334,
+        "confidence": 0.9533,
         "probabilities": {
-          "Normal": 0.016,
-          "Wide": 0.9334,
-          "Leg Bye": 0.0453,
-          "Boundary": 0.0052
+          "Normal": 0.0167,
+          "Wide": 0.9533,
+          "Leg Bye": 0.0166,
+          "Boundary": 0.0133
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -1141,7 +1241,8 @@
             1431.7,
             904.5
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -1153,7 +1254,8 @@
             825.5,
             911.2
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -1165,7 +1267,8 @@
             961.4,
             390.4
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -1177,7 +1280,8 @@
             1041.9,
             1044.4
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -1189,7 +1293,8 @@
             1049.1,
             425.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 9,
@@ -1201,8 +1306,13 @@
             1048.2,
             425.0
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        766,
+        475
       ]
     },
     {
@@ -1211,14 +1321,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9334,
+        "confidence": 0.9533,
         "probabilities": {
-          "Normal": 0.016,
-          "Wide": 0.9334,
-          "Leg Bye": 0.0453,
-          "Boundary": 0.0052
+          "Normal": 0.0167,
+          "Wide": 0.9533,
+          "Leg Bye": 0.0166,
+          "Boundary": 0.0133
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -1232,7 +1342,8 @@
             1423.7,
             906.2
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -1244,7 +1355,8 @@
             826.7,
             912.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -1256,7 +1368,8 @@
             960.1,
             390.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -1268,7 +1381,8 @@
             1042.7,
             1047.6
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -1280,7 +1394,8 @@
             1046.9,
             423.4
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 9,
@@ -1292,8 +1407,13 @@
             1046.4,
             428.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        761,
+        453
       ]
     },
     {
@@ -1302,14 +1422,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9334,
+        "confidence": 0.9533,
         "probabilities": {
-          "Normal": 0.016,
-          "Wide": 0.9334,
-          "Leg Bye": 0.0453,
-          "Boundary": 0.0052
+          "Normal": 0.0167,
+          "Wide": 0.9533,
+          "Leg Bye": 0.0166,
+          "Boundary": 0.0133
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -1323,7 +1443,8 @@
             1418.5,
             909.4
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -1335,7 +1456,8 @@
             826.8,
             916.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -1347,7 +1469,8 @@
             959.3,
             391.1
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -1359,8 +1482,13 @@
             1042.9,
             1053.7
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        757,
+        434
       ]
     },
     {
@@ -1369,14 +1497,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9334,
+        "confidence": 0.9533,
         "probabilities": {
-          "Normal": 0.016,
-          "Wide": 0.9334,
-          "Leg Bye": 0.0453,
-          "Boundary": 0.0052
+          "Normal": 0.0167,
+          "Wide": 0.9533,
+          "Leg Bye": 0.0166,
+          "Boundary": 0.0133
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -1390,7 +1518,8 @@
             1417.9,
             917.4
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -1402,7 +1531,8 @@
             823.2,
             917.8
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -1414,7 +1544,8 @@
             958.4,
             392.8
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -1426,7 +1557,8 @@
             1043.4,
             1061.4
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -1438,8 +1570,13 @@
             1045.2,
             432.0
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        752,
+        419
       ]
     },
     {
@@ -1448,14 +1585,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9321,
+        "confidence": 0.9578,
         "probabilities": {
-          "Normal": 0.0153,
-          "Wide": 0.9321,
-          "Leg Bye": 0.0477,
-          "Boundary": 0.0048
+          "Normal": 0.0147,
+          "Wide": 0.9578,
+          "Leg Bye": 0.0155,
+          "Boundary": 0.012
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -1469,7 +1606,8 @@
             1419.1,
             924.7
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -1481,7 +1619,8 @@
             819.9,
             917.7
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -1493,7 +1632,8 @@
             957.5,
             398.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -1505,7 +1645,8 @@
             1044.2,
             1077.1
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -1517,8 +1658,13 @@
             1043.4,
             436.0
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        746,
+        409
       ]
     },
     {
@@ -1527,14 +1673,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9321,
+        "confidence": 0.9578,
         "probabilities": {
-          "Normal": 0.0153,
-          "Wide": 0.9321,
-          "Leg Bye": 0.0477,
-          "Boundary": 0.0048
+          "Normal": 0.0147,
+          "Wide": 0.9578,
+          "Leg Bye": 0.0155,
+          "Boundary": 0.012
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -1548,7 +1694,8 @@
             1419.6,
             927.4
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -1560,7 +1707,8 @@
             818.7,
             917.7
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -1572,7 +1720,8 @@
             957.2,
             399.9
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -1584,7 +1733,8 @@
             1044.5,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -1596,8 +1746,13 @@
             1042.8,
             437.4
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        746,
+        409
       ]
     },
     {
@@ -1606,14 +1761,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9321,
+        "confidence": 0.9578,
         "probabilities": {
-          "Normal": 0.0153,
-          "Wide": 0.9321,
-          "Leg Bye": 0.0477,
-          "Boundary": 0.0048
+          "Normal": 0.0147,
+          "Wide": 0.9578,
+          "Leg Bye": 0.0155,
+          "Boundary": 0.012
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -1627,7 +1782,8 @@
             1422.2,
             933.1
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -1639,7 +1795,8 @@
             815.8,
             918.9
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -1651,7 +1808,8 @@
             957.0,
             403.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -1663,7 +1821,8 @@
             1044.9,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -1675,8 +1834,13 @@
             1041.6,
             443.6
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        742,
+        404
       ]
     },
     {
@@ -1685,14 +1849,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9321,
+        "confidence": 0.9578,
         "probabilities": {
-          "Normal": 0.0153,
-          "Wide": 0.9321,
-          "Leg Bye": 0.0477,
-          "Boundary": 0.0048
+          "Normal": 0.0147,
+          "Wide": 0.9578,
+          "Leg Bye": 0.0155,
+          "Boundary": 0.012
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -1706,7 +1870,8 @@
             1425.8,
             939.6
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -1718,7 +1883,8 @@
             811.8,
             918.2
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -1730,7 +1896,8 @@
             958.5,
             409.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -1742,7 +1909,8 @@
             1047.0,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -1754,8 +1922,13 @@
             1040.4,
             452.3
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        735,
+        405
       ]
     },
     {
@@ -1764,14 +1937,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9271,
+        "confidence": 0.9614,
         "probabilities": {
-          "Normal": 0.0156,
-          "Wide": 0.9271,
-          "Leg Bye": 0.0527,
-          "Boundary": 0.0046
+          "Normal": 0.013,
+          "Wide": 0.9614,
+          "Leg Bye": 0.0149,
+          "Boundary": 0.0107
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -1785,7 +1958,8 @@
             1429.9,
             941.9
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -1797,7 +1971,8 @@
             806.2,
             920.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -1809,7 +1984,8 @@
             958.2,
             418.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -1821,7 +1997,8 @@
             1048.2,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -1833,8 +2010,13 @@
             1039.8,
             458.7
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        731,
+        412
       ]
     },
     {
@@ -1843,14 +2025,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9271,
+        "confidence": 0.9614,
         "probabilities": {
-          "Normal": 0.0156,
-          "Wide": 0.9271,
-          "Leg Bye": 0.0527,
-          "Boundary": 0.0046
+          "Normal": 0.013,
+          "Wide": 0.9614,
+          "Leg Bye": 0.0149,
+          "Boundary": 0.0107
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -1864,7 +2046,8 @@
             1436.0,
             959.9
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -1876,7 +2059,8 @@
             799.3,
             923.6
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -1888,7 +2072,8 @@
             958.0,
             428.2
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -1900,7 +2085,8 @@
             1050.8,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -1912,8 +2098,13 @@
             1039.8,
             469.7
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        726,
+        422
       ]
     },
     {
@@ -1922,14 +2113,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9271,
+        "confidence": 0.9614,
         "probabilities": {
-          "Normal": 0.0156,
-          "Wide": 0.9271,
-          "Leg Bye": 0.0527,
-          "Boundary": 0.0046
+          "Normal": 0.013,
+          "Wide": 0.9614,
+          "Leg Bye": 0.0149,
+          "Boundary": 0.0107
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -1943,7 +2134,8 @@
             1443.4,
             965.2
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -1955,7 +2147,8 @@
             794.0,
             924.1
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -1967,7 +2160,8 @@
             956.6,
             441.4
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -1979,7 +2173,8 @@
             1052.0,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -1991,8 +2186,13 @@
             1040.0,
             484.3
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        719,
+        438
       ]
     },
     {
@@ -2001,14 +2201,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9271,
+        "confidence": 0.9614,
         "probabilities": {
-          "Normal": 0.0156,
-          "Wide": 0.9271,
-          "Leg Bye": 0.0527,
-          "Boundary": 0.0046
+          "Normal": 0.013,
+          "Wide": 0.9614,
+          "Leg Bye": 0.0149,
+          "Boundary": 0.0107
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -2022,7 +2222,8 @@
             1445.9,
             968.0
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -2034,7 +2235,8 @@
             792.1,
             924.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -2046,7 +2248,8 @@
             956.2,
             446.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -2058,7 +2261,8 @@
             1052.3,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -2070,8 +2274,13 @@
             1040.1,
             489.7
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        719,
+        438
       ]
     },
     {
@@ -2080,14 +2289,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9222,
+        "confidence": 0.9631,
         "probabilities": {
-          "Normal": 0.0157,
-          "Wide": 0.9222,
-          "Leg Bye": 0.0578,
-          "Boundary": 0.0043
+          "Normal": 0.0121,
+          "Wide": 0.9631,
+          "Leg Bye": 0.0152,
+          "Boundary": 0.0097
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -2101,7 +2310,8 @@
             1452.2,
             1024.6
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -2113,7 +2323,8 @@
             791.1,
             925.8
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -2125,7 +2336,8 @@
             958.6,
             458.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -2137,7 +2349,8 @@
             1052.7,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -2149,8 +2362,13 @@
             1039.8,
             504.4
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        711,
+        460
       ]
     },
     {
@@ -2159,14 +2377,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9222,
+        "confidence": 0.9631,
         "probabilities": {
-          "Normal": 0.0157,
-          "Wide": 0.9222,
-          "Leg Bye": 0.0578,
-          "Boundary": 0.0043
+          "Normal": 0.0121,
+          "Wide": 0.9631,
+          "Leg Bye": 0.0152,
+          "Boundary": 0.0097
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -2180,7 +2398,8 @@
             1462.5,
             1059.3
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -2192,7 +2411,8 @@
             792.1,
             1011.5
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -2204,7 +2424,8 @@
             961.7,
             473.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -2216,7 +2437,8 @@
             1050.1,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -2228,8 +2450,13 @@
             1040.2,
             522.2
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        703,
+        487
       ]
     },
     {
@@ -2238,14 +2465,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9222,
+        "confidence": 0.9631,
         "probabilities": {
-          "Normal": 0.0157,
-          "Wide": 0.9222,
-          "Leg Bye": 0.0578,
-          "Boundary": 0.0043
+          "Normal": 0.0121,
+          "Wide": 0.9631,
+          "Leg Bye": 0.0152,
+          "Boundary": 0.0097
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -2259,7 +2486,8 @@
             1475.8,
             1077.4
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -2271,7 +2499,8 @@
             792.3,
             1057.2
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -2283,7 +2512,8 @@
             962.8,
             489.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -2295,7 +2525,8 @@
             1056.5,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -2307,8 +2538,13 @@
             1042.7,
             540.4
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        697,
+        519
       ]
     },
     {
@@ -2317,14 +2553,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9222,
+        "confidence": 0.9631,
         "probabilities": {
-          "Normal": 0.0157,
-          "Wide": 0.9222,
-          "Leg Bye": 0.0578,
-          "Boundary": 0.0043
+          "Normal": 0.0121,
+          "Wide": 0.9631,
+          "Leg Bye": 0.0152,
+          "Boundary": 0.0097
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -2338,7 +2574,8 @@
             1492.3,
             1080.0
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -2350,7 +2587,8 @@
             786.9,
             1076.4
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -2362,7 +2600,8 @@
             964.8,
             504.7
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -2374,7 +2613,8 @@
             1063.2,
             1079.2
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -2386,8 +2626,13 @@
             1047.0,
             561.7
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        689,
+        556
       ]
     },
     {
@@ -2396,14 +2641,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9225,
+        "confidence": 0.9647,
         "probabilities": {
-          "Normal": 0.0159,
-          "Wide": 0.9225,
-          "Leg Bye": 0.0569,
-          "Boundary": 0.0047
+          "Normal": 0.0114,
+          "Wide": 0.9647,
+          "Leg Bye": 0.0149,
+          "Boundary": 0.009
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -2417,7 +2662,8 @@
             1509.7,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -2429,7 +2675,8 @@
             774.9,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -2441,7 +2688,8 @@
             968.4,
             521.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -2453,7 +2701,8 @@
             1072.8,
             1077.9
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -2465,8 +2714,13 @@
             1054.5,
             584.9
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        685,
+        599
       ]
     },
     {
@@ -2475,14 +2729,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9225,
+        "confidence": 0.9647,
         "probabilities": {
-          "Normal": 0.0159,
-          "Wide": 0.9225,
-          "Leg Bye": 0.0569,
-          "Boundary": 0.0047
+          "Normal": 0.0114,
+          "Wide": 0.9647,
+          "Leg Bye": 0.0149,
+          "Boundary": 0.009
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -2496,7 +2750,8 @@
             1516.1,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -2508,7 +2763,8 @@
             770.1,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -2520,7 +2776,8 @@
             969.9,
             527.6
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -2532,7 +2789,8 @@
             1076.4,
             1077.2
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -2544,7 +2802,8 @@
             1057.5,
             593.6
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 12,
@@ -2556,8 +2815,13 @@
             1514.4,
             1079.0
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        685,
+        599
       ]
     },
     {
@@ -2566,14 +2830,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9225,
+        "confidence": 0.9647,
         "probabilities": {
-          "Normal": 0.0159,
-          "Wide": 0.9225,
-          "Leg Bye": 0.0569,
-          "Boundary": 0.0047
+          "Normal": 0.0114,
+          "Wide": 0.9647,
+          "Leg Bye": 0.0149,
+          "Boundary": 0.009
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -2587,7 +2851,8 @@
             1534.8,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -2599,7 +2864,8 @@
             759.6,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -2611,7 +2877,8 @@
             977.4,
             543.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -2623,8 +2890,13 @@
             1066.1,
             611.6
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        682,
+        647
       ]
     },
     {
@@ -2633,14 +2905,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9225,
+        "confidence": 0.9647,
         "probabilities": {
-          "Normal": 0.0159,
-          "Wide": 0.9225,
-          "Leg Bye": 0.0569,
-          "Boundary": 0.0047
+          "Normal": 0.0114,
+          "Wide": 0.9647,
+          "Leg Bye": 0.0149,
+          "Boundary": 0.009
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -2654,7 +2926,8 @@
             1560.2,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -2666,7 +2939,8 @@
             769.7,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -2678,7 +2952,8 @@
             987.9,
             567.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -2690,7 +2965,8 @@
             1077.5,
             630.6
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -2702,8 +2978,13 @@
             1083.2,
             1078.7
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        681,
+        700
       ]
     },
     {
@@ -2712,14 +2993,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9283,
+        "confidence": 0.9671,
         "probabilities": {
-          "Normal": 0.0154,
-          "Wide": 0.9283,
-          "Leg Bye": 0.051,
-          "Boundary": 0.0053
+          "Normal": 0.0107,
+          "Wide": 0.9671,
+          "Leg Bye": 0.014,
+          "Boundary": 0.0083
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -2733,7 +3014,8 @@
             1591.8,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -2745,7 +3027,8 @@
             770.9,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -2757,7 +3040,8 @@
             1003.2,
             587.1
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -2769,7 +3053,8 @@
             1090.4,
             653.1
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -2781,8 +3066,13 @@
             1078.7,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        681,
+        700
       ]
     },
     {
@@ -2791,14 +3081,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9283,
+        "confidence": 0.9671,
         "probabilities": {
-          "Normal": 0.0154,
-          "Wide": 0.9283,
-          "Leg Bye": 0.051,
-          "Boundary": 0.0053
+          "Normal": 0.0107,
+          "Wide": 0.9671,
+          "Leg Bye": 0.014,
+          "Boundary": 0.0083
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -2812,7 +3102,8 @@
             1628.2,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -2824,7 +3115,8 @@
             772.7,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -2836,7 +3128,8 @@
             1016.8,
             615.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -2848,7 +3141,8 @@
             1108.9,
             676.6
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 5,
@@ -2860,8 +3154,13 @@
             1075.8,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        681,
+        700
       ]
     },
     {
@@ -2870,14 +3169,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9283,
+        "confidence": 0.9671,
         "probabilities": {
-          "Normal": 0.0154,
-          "Wide": 0.9283,
-          "Leg Bye": 0.051,
-          "Boundary": 0.0053
+          "Normal": 0.0107,
+          "Wide": 0.9671,
+          "Leg Bye": 0.014,
+          "Boundary": 0.0083
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -2891,7 +3190,8 @@
             1686.4,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -2903,7 +3203,8 @@
             774.8,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -2915,7 +3216,8 @@
             1033.6,
             627.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -2927,8 +3229,13 @@
             1129.4,
             696.2
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        690,
+        678
       ]
     },
     {
@@ -2937,14 +3244,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9283,
+        "confidence": 0.9671,
         "probabilities": {
-          "Normal": 0.0154,
-          "Wide": 0.9283,
-          "Leg Bye": 0.051,
-          "Boundary": 0.0053
+          "Normal": 0.0107,
+          "Wide": 0.9671,
+          "Leg Bye": 0.014,
+          "Boundary": 0.0083
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -2958,7 +3265,8 @@
             1708.7,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 2,
@@ -2970,7 +3278,8 @@
             775.7,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -2982,7 +3291,8 @@
             1040.2,
             631.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -2994,7 +3304,8 @@
             1137.4,
             703.4
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 13,
@@ -3006,8 +3317,13 @@
             705.8,
             932.9
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        690,
+        678
       ]
     },
     {
@@ -3016,14 +3332,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9383,
+        "confidence": 0.9673,
         "probabilities": {
-          "Normal": 0.0156,
-          "Wide": 0.9383,
-          "Leg Bye": 0.0411,
-          "Boundary": 0.005
+          "Normal": 0.011,
+          "Wide": 0.9673,
+          "Leg Bye": 0.0137,
+          "Boundary": 0.008
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -3037,7 +3353,8 @@
             778.9,
             1079.7
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -3049,7 +3366,8 @@
             1055.4,
             640.2
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -3061,8 +3379,13 @@
             1158.5,
             716.1
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        690,
+        678
       ]
     },
     {
@@ -3071,14 +3394,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9383,
+        "confidence": 0.9673,
         "probabilities": {
-          "Normal": 0.0156,
-          "Wide": 0.9383,
-          "Leg Bye": 0.0411,
-          "Boundary": 0.005
+          "Normal": 0.011,
+          "Wide": 0.9673,
+          "Leg Bye": 0.0137,
+          "Boundary": 0.008
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -3092,7 +3415,8 @@
             780.5,
             1078.9
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -3104,7 +3428,8 @@
             1066.9,
             656.7
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -3116,7 +3441,8 @@
             1183.1,
             732.4
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 15,
@@ -3128,8 +3454,13 @@
             1677.0,
             931.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        690,
+        678
       ]
     },
     {
@@ -3138,14 +3469,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9383,
+        "confidence": 0.9673,
         "probabilities": {
-          "Normal": 0.0156,
-          "Wide": 0.9383,
-          "Leg Bye": 0.0411,
-          "Boundary": 0.005
+          "Normal": 0.011,
+          "Wide": 0.9673,
+          "Leg Bye": 0.0137,
+          "Boundary": 0.008
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -3159,7 +3490,8 @@
             786.2,
             1079.2
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 3,
@@ -3171,7 +3503,8 @@
             1073.2,
             669.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -3183,7 +3516,8 @@
             1212.6,
             751.5
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 1,
@@ -3195,8 +3529,13 @@
             1820.3,
             1080.0
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        690,
+        678
       ]
     },
     {
@@ -3205,14 +3544,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9383,
+        "confidence": 0.9673,
         "probabilities": {
-          "Normal": 0.0156,
-          "Wide": 0.9383,
-          "Leg Bye": 0.0411,
-          "Boundary": 0.005
+          "Normal": 0.011,
+          "Wide": 0.9673,
+          "Leg Bye": 0.0137,
+          "Boundary": 0.008
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -3226,7 +3565,8 @@
             1072.0,
             682.4
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -3238,7 +3578,8 @@
             1243.0,
             773.2
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 1,
@@ -3250,8 +3591,13 @@
             1863.1,
             1079.7
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        641,
+        692
       ]
     },
     {
@@ -3260,14 +3606,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9392,
+        "confidence": 0.9668,
         "probabilities": {
-          "Normal": 0.0184,
-          "Wide": 0.9392,
-          "Leg Bye": 0.0371,
-          "Boundary": 0.0052
+          "Normal": 0.0115,
+          "Wide": 0.9668,
+          "Leg Bye": 0.0139,
+          "Boundary": 0.0077
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -3281,7 +3627,8 @@
             1122.9,
             696.7
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -3293,8 +3640,13 @@
             1273.2,
             786.6
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        641,
+        692
       ]
     },
     {
@@ -3303,14 +3655,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9392,
+        "confidence": 0.9668,
         "probabilities": {
-          "Normal": 0.0184,
-          "Wide": 0.9392,
-          "Leg Bye": 0.0371,
-          "Boundary": 0.0052
+          "Normal": 0.0115,
+          "Wide": 0.9668,
+          "Leg Bye": 0.0139,
+          "Boundary": 0.0077
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -3324,7 +3676,8 @@
             1141.7,
             701.9
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -3336,8 +3689,13 @@
             1284.8,
             791.4
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        641,
+        692
       ]
     },
     {
@@ -3346,14 +3704,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9392,
+        "confidence": 0.9668,
         "probabilities": {
-          "Normal": 0.0184,
-          "Wide": 0.9392,
-          "Leg Bye": 0.0371,
-          "Boundary": 0.0052
+          "Normal": 0.0115,
+          "Wide": 0.9668,
+          "Leg Bye": 0.0139,
+          "Boundary": 0.0077
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -3367,7 +3725,8 @@
             1152.2,
             716.1
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -3379,8 +3738,13 @@
             1303.2,
             808.2
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        659,
+        725
       ]
     },
     {
@@ -3389,14 +3753,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9392,
+        "confidence": 0.9668,
         "probabilities": {
-          "Normal": 0.0184,
-          "Wide": 0.9392,
-          "Leg Bye": 0.0371,
-          "Boundary": 0.0052
+          "Normal": 0.0115,
+          "Wide": 0.9668,
+          "Leg Bye": 0.0139,
+          "Boundary": 0.0077
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -3410,7 +3774,8 @@
             1168.9,
             732.6
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -3422,7 +3787,8 @@
             1321.6,
             825.8
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 18,
@@ -3434,8 +3800,13 @@
             1320.1,
             822.4
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        788,
+        742
       ]
     },
     {
@@ -3444,14 +3815,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9442,
+        "confidence": 0.9662,
         "probabilities": {
-          "Normal": 0.0186,
-          "Wide": 0.9442,
-          "Leg Bye": 0.0314,
-          "Boundary": 0.0058
+          "Normal": 0.0118,
+          "Wide": 0.9662,
+          "Leg Bye": 0.0145,
+          "Boundary": 0.0075
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -3465,7 +3836,8 @@
             1182.3,
             749.7
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -3477,7 +3849,8 @@
             1338.4,
             842.3
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 18,
@@ -3489,8 +3862,13 @@
             1335.1,
             840.1
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        788,
+        742
       ]
     },
     {
@@ -3499,14 +3877,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9442,
+        "confidence": 0.9662,
         "probabilities": {
-          "Normal": 0.0186,
-          "Wide": 0.9442,
-          "Leg Bye": 0.0314,
-          "Boundary": 0.0058
+          "Normal": 0.0118,
+          "Wide": 0.9662,
+          "Leg Bye": 0.0145,
+          "Boundary": 0.0075
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -3520,7 +3898,8 @@
             1190.2,
             773.1
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -3532,7 +3911,8 @@
             1359.8,
             872.1
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 18,
@@ -3544,8 +3924,13 @@
             1359.8,
             870.7
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        788,
+        742
       ]
     },
     {
@@ -3554,14 +3939,14 @@
       "activity": {
         "label_id": 1,
         "label": "Wide",
-        "confidence": 0.9442,
+        "confidence": 0.9662,
         "probabilities": {
-          "Normal": 0.0186,
-          "Wide": 0.9442,
-          "Leg Bye": 0.0314,
-          "Boundary": 0.0058
+          "Normal": 0.0118,
+          "Wide": 0.9662,
+          "Leg Bye": 0.0145,
+          "Boundary": 0.0075
         },
-        "cue_source": "video",
+        "cue_source": "ensemble+audio",
         "event_triggered": true
       },
       "players": [
@@ -3575,7 +3960,8 @@
             1193.7,
             781.9
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         },
         {
           "track_id": 6,
@@ -3587,7 +3973,8 @@
             1368.9,
             881.5
           ],
-          "spatial_adjusted": true
+          "spatial_adjusted": true,
+          "reid_relinked": false
         },
         {
           "track_id": 18,
@@ -3599,8 +3986,13 @@
             1366.3,
             882.3
           ],
-          "spatial_adjusted": false
+          "spatial_adjusted": false,
+          "reid_relinked": false
         }
+      ],
+      "ball_pos": [
+        788,
+        742
       ]
     }
   ]

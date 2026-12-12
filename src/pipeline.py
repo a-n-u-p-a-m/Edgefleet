@@ -1,24 +1,30 @@
-"""Unified End-to-End Cricket Analytics Pipeline.
+"""Unified End-to-End Cricket Analytics Pipeline (v2 — Multi-Model Ensemble + ReID + Audio + Ball Trail).
 
 Combines:
-  1. Fine-tuned YOLO11s player detection + BoT-SORT/ByteTrack tracking
-  2. Spatial-Temporal Role Refiner (Striker vs Non-Striker geometric disambiguation + EMA)
-  3. Dual-Branch Activity Classifier:
-       - Branch 1: Spatio-Temporal Video Model (R(2+1)D-18 / Swin3D-T / ConvNeXt-BiGRU)
-       - Branch 2: Umpire Pose Gesture Classifier (YOLO11n-pose keypoints + MLP)
-     with Late Fusion + Temporal Hysteresis
-  4. Broadcast-style HUD Video Overlay Renderer (H.264 MP4)
-  5. Per-frame structured JSON and CSV annotation exporter
+  1. Fine-tuned YOLO11 player role detector + BoT-SORT tracker
+  2. Spatial-Temporal Role Refiner with HSV Torso Appearance ReID linking & EMA smoothing
+  3. Multi-Cue Activity Classifier:
+       - Branch 1a: Fine-tuned R(2+1)D-18 (3D CNN video sequence classifier)
+       - Branch 1b: Fine-tuned ConvNeXt-Tiny + BiGRU + Temporal Attention (ensemble partner)
+       - Branch 2: Umpire Pose Gesture Classifier (YOLO11n-pose 61-dim keypoints + MLP)
+       - Branch 3: Audio-Visual Spectral CNN (Log-Mel spectrogram when clip has audio)
+     fused via confidence-gated late fusion + EMA + hysteresis
+  4. Lightweight Ball Trajectory Trail Tracker
+  5. Responsive Broadcast-Style HUD Renderer (H.264 MP4) & Per-Frame JSON/CSV Exporter
 """
 
 from __future__ import annotations
 
 import csv
 import json
+import os
 import time
 from collections import deque
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
+
+# Prevent Ultralytics settings permission errors inside read-only user profiles
+os.environ.setdefault("YOLO_CONFIG_DIR", str((Path(__file__).resolve().parents[1] / ".ultralytics")))
 
 import cv2
 import numpy as np
@@ -26,12 +32,14 @@ import torch
 import yaml
 from ultralytics import YOLO
 
+from src.activity.audio_branch import CricketAudioCNN, extract_log_mel_from_video
 from src.activity.umpire_pose import UmpirePoseMLP, extract_umpire_pose_features
 from src.activity.video_model import (
     ACTIVITY_CLASSES,
     CricketVideoClassifier,
     DualBranchActivityFusion,
 )
+from src.detection.ball_pitch_tracker import BallTrailTracker
 from src.tracking.spatial_role_refiner import (
     UMPIRE_ID,
     SpatialTemporalRoleRefiner,
@@ -39,13 +47,11 @@ from src.tracking.spatial_role_refiner import (
 )
 from src.visualization.renderer import CricketOverlayRenderer, transcode_to_h264
 
-# Kinetics-400 normalization constants for torchvision video models
 VIDEO_MEAN = np.array([0.43216, 0.394666, 0.37645], dtype=np.float32)
 VIDEO_STD = np.array([0.22803, 0.22145, 0.216989], dtype=np.float32)
 
 
 def preprocess_video_clip(frames_bgr: List[np.ndarray], frame_size: int = 160) -> torch.Tensor:
-    """Convert list of T BGR frames into normalized (1, 3, T, H, W) float32 tensor."""
     processed = []
     for f in frames_bgr:
         rgb = cv2.cvtColor(f, cv2.COLOR_BGR2RGB)
@@ -53,13 +59,13 @@ def preprocess_video_clip(frames_bgr: List[np.ndarray], frame_size: int = 160) -
         arr = resized.astype(np.float32) / 255.0
         arr = (arr - VIDEO_MEAN) / VIDEO_STD
         processed.append(arr)
-    clip = np.stack(processed, axis=0)  # (T, H, W, 3)
-    clip = np.transpose(clip, (3, 0, 1, 2))  # (3, T, H, W)
-    return torch.from_numpy(clip).unsqueeze(0)  # (1, 3, T, H, W)
+    clip = np.stack(processed, axis=0)
+    clip = np.transpose(clip, (3, 0, 1, 2))
+    return torch.from_numpy(clip).unsqueeze(0)
 
 
 class CricketAnalyticsPipeline:
-    """End-to-end cricket video understanding, tracking, overlay & annotation pipeline."""
+    """End-to-end cricket video analytics, tracking, ensemble activity classification & export."""
 
     def __init__(
         self,
@@ -74,10 +80,11 @@ class CricketAnalyticsPipeline:
 
         self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
 
-        # 1. Player Role Detector (fine-tuned YOLO11s)
+        # 1. Player Role Detector (uses configured best checkpoint, e.g., YOLO11m @ 768 or YOLO11s @ 640)
         det_weights = Path(self.cfg["models"]["player_detector"])
         if not det_weights.exists():
             raise FileNotFoundError(f"Player detector weights not found: {det_weights}")
+        self.player_detector_name = det_weights.stem
         self.player_detector = YOLO(str(det_weights))
 
         # 2. Umpire Pose Estimator + Gesture Classifier (Branch 2)
@@ -97,7 +104,7 @@ class CricketAnalyticsPipeline:
             self.pose_classifier.load_state_dict(ckpt["model_state_dict"])
             self.pose_classifier.eval()
 
-        # 3. Spatio-Temporal Video Activity Classifier (Branch 1)
+        # 3a. Primary Video Activity Classifier (Branch 1a: R(2+1)D-18)
         self.video_classifier: Optional[CricketVideoClassifier] = None
         self.video_frame_size = int(self.act_cfg["video_branch"]["frame_size"])
         self.video_num_frames = int(self.act_cfg["video_branch"]["num_frames"])
@@ -113,10 +120,35 @@ class CricketAnalyticsPipeline:
                 pretrained=False,
                 dropout=0.0,
             ).to(self.device)
-            self.video_classifier.load_state_dict(
-                {k: v.float() for k, v in v_ckpt["model_state_dict"].items()}
-            )
+            self.video_classifier.load_state_dict({k: v.float() for k, v in v_ckpt["model_state_dict"].items()})
             self.video_classifier.eval()
+
+        # 3b. Optional Ensemble Partner Video Classifier (Branch 1b: ConvNeXt-BiGRU)
+        self.ensemble_classifier: Optional[CricketVideoClassifier] = None
+        self.ensemble_frame_size = 160
+        ens_path_str = self.cfg["models"].get("video_activity_ensemble")
+        if ens_path_str and Path(ens_path_str).exists():
+            e_ckpt = torch.load(ens_path_str, map_location=self.device, weights_only=False)
+            self.ensemble_frame_size = int(e_ckpt.get("frame_size", 160))
+            self.ensemble_classifier = CricketVideoClassifier(
+                architecture=e_ckpt.get("architecture", "convnext_bigru"),
+                num_classes=e_ckpt.get("num_classes", 4),
+                pretrained=False,
+                dropout=0.0,
+            ).to(self.device)
+            self.ensemble_classifier.load_state_dict({k: v.float() for k, v in e_ckpt["model_state_dict"].items()})
+            self.ensemble_classifier.eval()
+
+        # 3c. Optional Audio-Visual Classifier (Branch 3: Log-Mel CNN)
+        self.audio_classifier: Optional[CricketAudioCNN] = None
+        self.audio_t_len = 282
+        aud_path_str = self.cfg["models"].get("audio_activity_classifier")
+        if aud_path_str and Path(aud_path_str).exists():
+            a_ckpt = torch.load(aud_path_str, map_location=self.device, weights_only=False)
+            self.audio_t_len = int(a_ckpt.get("t_len", 282))
+            self.audio_classifier = CricketAudioCNN(num_classes=a_ckpt.get("num_classes", 4), dropout=0.0).to(self.device)
+            self.audio_classifier.load_state_dict(a_ckpt["model_state_dict"])
+            self.audio_classifier.eval()
 
         # 4. Renderer
         vis_cfg = self.cfg.get("visualization", {})
@@ -125,11 +157,36 @@ class CricketAnalyticsPipeline:
             event_colors=vis_cfg.get("event_colors"),
         )
 
+    def get_loaded_models_info(self) -> Dict[str, Any]:
+        return {
+            "device": str(self.device),
+            "gpu_name": torch.cuda.get_device_name(0) if self.device.type == "cuda" else "CPU",
+            "player_detector": self.player_detector_name,
+            "video_primary": self.video_classifier.architecture if self.video_classifier else None,
+            "video_ensemble": self.ensemble_classifier.architecture if self.ensemble_classifier else None,
+            "umpire_pose_mlp": self.pose_classifier is not None,
+            "audio_cnn": self.audio_classifier is not None,
+        }
+
+    @torch.inference_mode()
+    def _infer_audio_clip(self, video_path: Path) -> Optional[np.ndarray]:
+        if self.audio_classifier is None:
+            return None
+        mel = extract_log_mel_from_video(video_path)
+        if mel is None:
+            return None
+        if mel.shape[2] >= self.audio_t_len:
+            mel = mel[:, :, : self.audio_t_len]
+        else:
+            mel = np.pad(mel, ((0, 0), (0, 0), (0, self.audio_t_len - mel.shape[2])), mode="constant")
+        x = torch.from_numpy(mel).unsqueeze(0).to(self.device)
+        probs = torch.softmax(self.audio_classifier(x), dim=-1).squeeze(0).cpu().numpy()
+        return probs
+
     @torch.inference_mode()
     def _infer_umpire_pose(
         self, frame_bgr: np.ndarray, players: List[TrackedPlayer]
     ) -> Tuple[Optional[np.ndarray], Optional[np.ndarray]]:
-        """Extract umpire keypoints and run Branch 2 pose signal MLP if Umpire is visible."""
         if self.pose_classifier is None:
             return None, None
         conf_thresh = float(self.act_cfg["fusion"]["umpire_det_conf_threshold"])
@@ -140,12 +197,9 @@ class CricketAnalyticsPipeline:
         best_ump = max(umpires, key=lambda p: p.confidence)
         h, w = frame_bgr.shape[:2]
         x1, y1, x2, y2 = best_ump.bbox_xyxy
-        pad_x = 0.25 * (x2 - x1)
-        pad_y = 0.20 * (y2 - y1)
-        cx1 = max(0, int(x1 - pad_x))
-        cy1 = max(0, int(y1 - pad_y))
-        cx2 = min(w, int(x2 + pad_x))
-        cy2 = min(h, int(y2 + pad_y))
+        pad_x, pad_y = 0.25 * (x2 - x1), 0.20 * (y2 - y1)
+        cx1, cy1 = max(0, int(x1 - pad_x)), max(0, int(y1 - pad_y))
+        cx2, cy2 = min(w, int(x2 + pad_x)), min(h, int(y2 + pad_y))
         if cx2 - cx1 < 16 or cy2 - cy1 < 16:
             return None, None
 
@@ -154,33 +208,42 @@ class CricketAnalyticsPipeline:
         if not pose_res or pose_res[0].keypoints is None or len(pose_res[0].keypoints.data) == 0:
             return None, None
 
-        # Pick person closest to center of umpire crop
-        kps_all = pose_res[0].keypoints.data.cpu().numpy()  # (N, 17, 3)
-        kps_local = kps_all[0]
+        kps_local = pose_res[0].keypoints.data.cpu().numpy()[0]
         feats = extract_umpire_pose_features(kps_local)
         logits = self.pose_classifier(torch.from_numpy(feats).unsqueeze(0).to(self.device))
         probs = torch.softmax(logits, dim=-1).squeeze(0).cpu().numpy()
 
-        # Map keypoints back to full frame coordinates for visualization
         kps_global = kps_local.copy()
         kps_global[:, 0] += cx1
         kps_global[:, 1] += cy1
         return probs, kps_global
 
     @torch.inference_mode()
-    def _infer_video_window(self, frame_buffer: List[np.ndarray]) -> Optional[np.ndarray]:
-        """Run Branch 1 spatio-temporal video model on T sampled frames."""
+    def _infer_video_window(
+        self, frame_buffer: List[np.ndarray], enable_ensemble: bool = True
+    ) -> Tuple[Optional[np.ndarray], bool]:
         if self.video_classifier is None or len(frame_buffer) == 0:
-            return None
-        # Uniformly sample exactly video_num_frames from the temporal buffer
+            return None, False
         n = len(frame_buffer)
         idxs = np.linspace(0, n - 1, self.video_num_frames).round().astype(int)
         sampled = [frame_buffer[i] for i in idxs]
+
         tensor = preprocess_video_clip(sampled, frame_size=self.video_frame_size).to(self.device)
         with torch.amp.autocast("cuda", enabled=(self.device.type == "cuda")):
-            logits = self.video_classifier(tensor)
-            probs = torch.softmax(logits.float(), dim=-1).squeeze(0).cpu().numpy()
-        return probs
+            p1 = torch.softmax(self.video_classifier(tensor).float(), dim=-1).squeeze(0).cpu().numpy()
+
+        used_ens = False
+        if enable_ensemble and self.ensemble_classifier is not None:
+            if self.ensemble_frame_size == self.video_frame_size:
+                t2 = tensor
+            else:
+                t2 = preprocess_video_clip(sampled, frame_size=self.ensemble_frame_size).to(self.device)
+            with torch.amp.autocast("cuda", enabled=(self.device.type == "cuda")):
+                p2 = torch.softmax(self.ensemble_classifier(t2).float(), dim=-1).squeeze(0).cpu().numpy()
+            # Weighted ensemble favoring primary R(2+1)D-18 (0.60) + ConvNeXt-BiGRU (0.40)
+            p1 = 0.60 * p1 + 0.40 * p2
+            used_ens = True
+        return p1, used_ens
 
     def process_video(
         self,
@@ -189,8 +252,11 @@ class CricketAnalyticsPipeline:
         output_json: Optional[str | Path] = None,
         output_csv: Optional[str | Path] = None,
         max_frames: Optional[int] = None,
+        overrides: Optional[Dict[str, Any]] = None,
+        progress_cb: Optional[Callable[[int, int], None]] = None,
     ) -> Dict[str, Any]:
-        """Run full detection, tracking, activity classification, visualization & export."""
+        """Run full detection, tracking, multi-cue activity classification, visualization & export."""
+        overrides = overrides or {}
         input_video = Path(input_video)
         output_video = Path(output_video)
         output_video.parent.mkdir(parents=True, exist_ok=True)
@@ -203,42 +269,51 @@ class CricketAnalyticsPipeline:
         width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
         height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
         total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        if max_frames is not None and total_frames > 0:
+            total_frames = min(total_frames, max_frames)
 
         raw_temp_mp4 = output_video.with_name(f"{output_video.stem}_raw_tmp.mp4")
-        writer = cv2.VideoWriter(
-            str(raw_temp_mp4),
-            cv2.VideoWriter_fourcc(*"mp4v"),
-            fps,
-            (width, height),
-        )
+        writer = cv2.VideoWriter(str(raw_temp_mp4), cv2.VideoWriter_fourcc(*"mp4v"), fps, (width, height))
 
-        # Fresh per-video tracker refiner & activity fusion state
         trk_cfg = self.cfg["tracking"]
+        enable_spatial = bool(overrides.get("enable_spatial_refiner", trk_cfg["enable_spatial_role_refiner"]))
+        enable_reid = bool(overrides.get("enable_reid", trk_cfg.get("enable_reid", True)))
+        enable_ensemble = bool(overrides.get("enable_ensemble", True))
+        enable_audio = bool(overrides.get("enable_audio", True))
+        enable_ball_trail = bool(overrides.get("enable_ball_trail", True))
+
         refiner = SpatialTemporalRoleRefiner(
             ema_alpha=float(trk_cfg["ema_role_alpha"]),
             history_len=int(trk_cfg["track_history_len"]),
-            enable_spatial=bool(trk_cfg["enable_spatial_role_refiner"]),
+            enable_spatial=enable_spatial,
+            enable_reid=enable_reid,
             wk_striker_boost=float(trk_cfg["wk_striker_boost"]),
             umpire_nonstriker_boost=float(trk_cfg["umpire_nonstriker_boost"]),
         )
+        ball_tracker = BallTrailTracker(max_trail=12)
+
         fus_cfg = self.act_cfg["fusion"]
+        pose_weight = float(overrides.get("pose_fusion_weight", fus_cfg["pose_fusion_weight"]))
         fusion = DualBranchActivityFusion(
-            pose_fusion_weight=float(fus_cfg["pose_fusion_weight"]),
+            pose_fusion_weight=pose_weight,
             pose_signal_conf_threshold=float(fus_cfg["pose_signal_conf_threshold"]),
             ema_alpha=float(fus_cfg["ema_alpha"]),
             event_conf_threshold=float(fus_cfg["event_conf_threshold"]),
             min_persistence=int(fus_cfg["min_event_persistence_windows"]),
         )
 
-        # Buffer ~2.5-3.5 seconds of frames for sliding-window video classification
+        # Optional clip-level audio spectral cue (Branch 3)
+        audio_probs = self._infer_audio_clip(input_video) if enable_audio else None
+
         buf_len = max(self.video_num_frames, int(round(fps * 3.0)))
         frame_buffer: deque = deque(maxlen=buf_len)
         stride = max(1, int(fus_cfg["window_stride"]))
 
         det_cfg = self.cfg["detection"]
+        det_conf = float(overrides.get("conf_threshold", det_cfg["conf_threshold"]))
+        det_imgsz = int(det_cfg["imgsz"])
         tracker_yaml = f"{trk_cfg['tracker_type']}.yaml"
 
-        # Reset Ultralytics internal tracker between videos
         if hasattr(self.player_detector, "predictor") and self.player_detector.predictor is not None:
             self.player_detector.predictor.trackers = []
 
@@ -268,15 +343,15 @@ class CricketAnalyticsPipeline:
             timestamp_sec = frame_idx / fps
             frame_buffer.append(frame_bgr)
 
-            # 1. Detect + Track Players
+            # 1. Detect + Track Players + Appearance ReID + Spatial Role Refiner
             t0 = time.perf_counter()
             results = self.player_detector.track(
                 frame_bgr,
                 persist=True,
                 tracker=tracker_yaml,
-                conf=float(det_cfg["conf_threshold"]),
+                conf=det_conf,
                 iou=float(det_cfg["iou_threshold"]),
-                imgsz=int(det_cfg["imgsz"]),
+                imgsz=det_imgsz,
                 verbose=False,
             )
             raw_dets = []
@@ -291,29 +366,35 @@ class CricketAnalyticsPipeline:
                     else np.full(len(cls_arr), -1, dtype=int)
                 )
                 for box, cid, cf, tid in zip(xyxy_arr, cls_arr, conf_arr, id_arr):
-                    raw_dets.append(
-                        {
-                            "track_id": int(tid),
-                            "class_id": int(cid),
-                            "confidence": float(cf),
-                            "bbox_xyxy": tuple(float(v) for v in box),
-                        }
-                    )
-            players = refiner.update(raw_dets, frame_shape=(height, width))
+                    raw_dets.append({
+                        "track_id": int(tid),
+                        "class_id": int(cid),
+                        "confidence": float(cf),
+                        "bbox_xyxy": tuple(float(v) for v in box),
+                    })
+            players = refiner.update(raw_dets, frame_shape=(height, width), frame_bgr=frame_bgr)
+            ball_trail = ball_tracker.update(frame_bgr, players) if enable_ball_trail else []
             timings["detect_track"] += time.perf_counter() - t0
 
-            # 2. Umpire Pose Branch (every 2 frames or when umpire detected)
+            # 2. Umpire Pose Branch
             t1 = time.perf_counter()
             pose_probs, umpire_kps = self._infer_umpire_pose(frame_bgr, players)
             timings["pose"] += time.perf_counter() - t1
 
-            # 3. Video Sequence Activity Branch (every `stride` frames once buffer warms up)
+            # 3. Video Sequence Ensemble (+ optional Audio cue) + Late Pose Fusion
             t2 = time.perf_counter()
             if frame_idx % stride == 0 and len(frame_buffer) >= min(8, self.video_num_frames):
-                last_video_probs = self._infer_video_window(list(frame_buffer))
+                v_probs, used_ens = self._infer_video_window(list(frame_buffer), enable_ensemble=enable_ensemble)
+                if v_probs is not None and audio_probs is not None:
+                    # Subtle 15% audio-spectral fusion when audio track is present
+                    v_probs = 0.85 * v_probs + 0.15 * audio_probs
+                last_video_probs = v_probs
                 last_activity = fusion.update(last_video_probs, pose_probs)
+                if used_ens:
+                    last_activity["cue_source"] = last_activity["cue_source"].replace("video", "ensemble")
+                if audio_probs is not None:
+                    last_activity["cue_source"] += "+audio"
             elif last_video_probs is not None and pose_probs is not None:
-                # Only allow umpire pose updates after video context has warmed up
                 last_activity = fusion.update(last_video_probs, pose_probs)
             timings["video_act"] += time.perf_counter() - t2
 
@@ -329,11 +410,12 @@ class CricketAnalyticsPipeline:
                 timestamp_sec=timestamp_sec,
                 fps_proc=proc_fps,
                 umpire_keypoints=umpire_kps,
+                ball_trail=ball_trail,
             )
             writer.write(vis_frame)
             timings["render"] += time.perf_counter() - t3
 
-            # 5. Record per-frame structured annotations
+            # 5. Structured per-frame records
             players_json = [
                 {
                     "track_id": p.track_id,
@@ -341,68 +423,64 @@ class CricketAnalyticsPipeline:
                     "confidence": round(p.confidence, 4),
                     "bbox_xyxy": [round(v, 1) for v in p.bbox_xyxy],
                     "spatial_adjusted": p.spatial_adjusted,
+                    "reid_relinked": p.reid_relinked,
                 }
                 for p in players
             ]
-            frame_records.append(
-                {
-                    "frame_idx": frame_idx,
-                    "timestamp_sec": round(timestamp_sec, 3),
-                    "activity": last_activity,
-                    "players": players_json,
-                }
-            )
+            frame_records.append({
+                "frame_idx": frame_idx,
+                "timestamp_sec": round(timestamp_sec, 3),
+                "activity": dict(last_activity),
+                "players": players_json,
+                "ball_pos": list(ball_trail[-1]) if ball_trail else None,
+            })
 
             if players:
                 for p in players:
-                    csv_rows.append(
-                        {
-                            "frame_idx": frame_idx,
-                            "timestamp_sec": round(timestamp_sec, 3),
-                            "activity_label": last_activity["label"],
-                            "activity_conf": last_activity["confidence"],
-                            "event_triggered": last_activity["event_triggered"],
-                            "cue_source": last_activity["cue_source"],
-                            "track_id": p.track_id,
-                            "player_role": p.role_name,
-                            "role_conf": round(p.confidence, 4),
-                            "x1": round(p.bbox_xyxy[0], 1),
-                            "y1": round(p.bbox_xyxy[1], 1),
-                            "x2": round(p.bbox_xyxy[2], 1),
-                            "y2": round(p.bbox_xyxy[3], 1),
-                        }
-                    )
-            else:
-                csv_rows.append(
-                    {
+                    csv_rows.append({
                         "frame_idx": frame_idx,
                         "timestamp_sec": round(timestamp_sec, 3),
                         "activity_label": last_activity["label"],
                         "activity_conf": last_activity["confidence"],
                         "event_triggered": last_activity["event_triggered"],
                         "cue_source": last_activity["cue_source"],
-                        "track_id": -1,
-                        "player_role": "",
-                        "role_conf": "",
-                        "x1": "",
-                        "y1": "",
-                        "x2": "",
-                        "y2": "",
-                    }
-                )
+                        "track_id": p.track_id,
+                        "player_role": p.role_name,
+                        "role_conf": round(p.confidence, 4),
+                        "x1": round(p.bbox_xyxy[0], 1),
+                        "y1": round(p.bbox_xyxy[1], 1),
+                        "x2": round(p.bbox_xyxy[2], 1),
+                        "y2": round(p.bbox_xyxy[3], 1),
+                    })
+            else:
+                csv_rows.append({
+                    "frame_idx": frame_idx,
+                    "timestamp_sec": round(timestamp_sec, 3),
+                    "activity_label": last_activity["label"],
+                    "activity_conf": last_activity["confidence"],
+                    "event_triggered": last_activity["event_triggered"],
+                    "cue_source": last_activity["cue_source"],
+                    "track_id": -1,
+                    "player_role": "",
+                    "role_conf": "",
+                    "x1": "",
+                    "y1": "",
+                    "x2": "",
+                    "y2": "",
+                })
 
             frame_idx += 1
+            if progress_cb is not None and (frame_idx % 5 == 0 or frame_idx == total_frames):
+                progress_cb(frame_idx, max(total_frames, frame_idx))
 
         cap.release()
         writer.release()
 
-        # Transcode to H.264 for universal playback
         crf = int(self.cfg.get("visualization", {}).get("output_crf", 23))
         transcode_to_h264(raw_temp_mp4, output_video, crf=crf)
         if raw_temp_mp4.exists():
             raw_temp_mp4.unlink()
 
-        # Summarize dominant video-level event
         non_normal = [fr for fr in frame_records if fr["activity"]["label"] != "Normal"]
         if non_normal:
             best_fr = max(non_normal, key=lambda fr: fr["activity"]["confidence"])
@@ -422,9 +500,9 @@ class CricketAnalyticsPipeline:
             "resolution": [width, height],
             "total_frames_processed": frame_idx,
             "processing_fps": round(frame_idx / total_elapsed, 2),
-            "stage_ms_per_frame": {
-                k: round((v / max(frame_idx, 1)) * 1000.0, 2) for k, v in timings.items()
-            },
+            "reid_relinks": refiner.reid_relink_count,
+            "models_active": self.get_loaded_models_info(),
+            "stage_ms_per_frame": {k: round((v / max(frame_idx, 1)) * 1000.0, 2) for k, v in timings.items()},
             "video_summary": {
                 "predicted_outcome": dom_label,
                 "peak_confidence": round(dom_conf, 4),

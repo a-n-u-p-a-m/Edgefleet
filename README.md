@@ -1,6 +1,6 @@
 # EdgeFleet.AI — Cricket Match Activity Tagging & Player Role Analytics
 
-An end-to-end computer vision pipeline for understanding cricket match footage: detecting, classifying, and persistently tracking players by on-field role while classifying delivery outcomes (`Wide`, `Leg Bye`, `Boundary`, `Normal`) from video frame sequences and umpire signals.
+An end-to-end computer vision system and interactive **FastAPI Web Application** for understanding cricket match footage: detecting, classifying, and persistently tracking players by on-field role while classifying delivery outcomes (`Wide`, `Leg Bye`, `Boundary`, `Normal`) via a multi-cue **Audio-Visual + Pose Ensemble**.
 
 ![Qualitative Demo Overlays](reports/figures/qualitative_demo_frames.png)
 
@@ -8,52 +8,47 @@ An end-to-end computer vision pipeline for understanding cricket match footage: 
 
 ## Key Capabilities
 
-1. **5-Class Player Detection, Role Classification & Persistent Tracking**
-   - Fine-tuned **`YOLO11s`** (`weights/player_role_yolo11s.pt`) classifying `Striker`, `Non-Striker`, `Umpire`, `Wicketkeeper`, and `Other Person`.
-   - **BoT-SORT** multi-object tracking coupled with a custom **`SpatialTemporalRoleRefiner`** (`src/tracking/spatial_role_refiner.py`) that uses pitch geometry (proximity to `Wicketkeeper` and bowler-end `Umpire`) plus track-level EMA smoothing to cut frame-to-frame role-flipping instability by **>60%**.
-2. **Dual-Branch Cricket Activity / Delivery Outcome Classification**
-   - **Branch 1 (Video Sequence Model):** Kinetics-400 pretrained **`R(2+1)D-18`** (`weights/activity_video_r2plus1d.pt`) fine-tuned via 2-stage transfer learning on 16-frame delivery sequences across `Normal`, `Wide`, `Leg Bye`, and `Boundary` (**86.7% test accuracy / 0.820 Macro-F1** on unseen match clips).
-   - **Branch 2 (Umpire Pose Gesture Classifier):** Pretrained **`YOLO11n-pose`** + custom 61-dim biomechanical feature extractor + **`UmpirePoseMLP`** (`weights/umpire_pose_mlp.pt`) detecting horizontal-arms `Wide`, raised-knee `Leg Bye`, and `Boundary` umpire signals (**84.9% test accuracy / 0.790 Macro-F1**).
-   - **Late Fusion + Temporal Hysteresis** merges both branches cleanly with zero frame-0 false triggers.
-3. **Broadcast-Style Visualisation & Structured Per-Frame Export**
-   - Responsive color-coded HUD overlays (player boxes, persistent track IDs, role legend, activity probability bars, event alert banner, FPS/frame counter) encoded as browser-playable **H.264 MP4**.
-   - Automatic per-frame structured annotation export in **both JSON and CSV** formats (`outputs/annotations/`).
+1. **5-Class Player Detection, Role Classification & Persistent ReID Tracking**
+   - Fine-tuned **`YOLO11s`** (`weights/player_role_yolo11s.pt`) classifying `Striker`, `Non-Striker`, `Umpire`, `Wicketkeeper`, and `Other Person` (**59.1% mAP@0.5 / 53.2% mAP@0.5:0.95** on 3 unseen test matches; validated against a `YOLO11m @ 768px` ablation).
+   - **BoT-SORT** tracker + **`SpatialTemporalRoleRefiner`** (`src/tracking/spatial_role_refiner.py`) combining **HSV Torso Appearance ReID track relinking**, pitch-geometry disambiguation (proximity to `Wicketkeeper` and bowler-end `Umpire`), and track-level EMA smoothing (**-67.2% role-flip reduction**, `91 → 85` fragmented tracks).
+   - Lightweight **Ball Trajectory Trail** tracker (`src/detection/ball_pitch_tracker.py`).
+2. **Multi-Cue Cricket Activity / Delivery Outcome Classification**
+   - **Branch 1a (`R(2+1)D-18`):** Kinetics-400 fine-tuned 3D CNN (`weights/activity_video_r2plus1d.pt`).
+   - **Branch 1b (`ConvNeXt-Tiny + BiGRU + Temporal Attention`):** Diverse 2D+RNN ensemble partner (`weights/activity_video_convnext_bigru.pt`).
+   - **Branch 2 (`YOLO11n-pose` + `UmpirePoseMLP`):** 61-dim biomechanical umpire gesture classifier (**84.9% test accuracy**, 100% `Leg Bye` signal precision).
+   - **Branch 3 (`CricketAudioCNN`):** Compact Log-Mel spectrogram CNN (`weights/activity_audio_cnn.pt`, **0.897 audio-only Boundary F1**).
+   - **Audio-Visual Ensemble** boosts held-out test accuracy from `73.3% / 75.6%` (single backbones) → **`80.0%`** (+4.4%) and `Boundary` F1 from `0.769` → **`0.857`**.
+3. **Interactive FastAPI Web App + Broadcast HUD Overlays**
+   - Full-stack **FastAPI backend** (`app/main.py`) + dark-mode **HTML5/Canvas Studio UI** (`app/static/index.html`) supporting drag-and-drop MP4 uploads, async GPU processing with live progress polling, interactive seekable probability timeline, live per-frame player inspector, Swagger docs (`/docs`), and one-click MP4/JSON/CSV downloads.
 
 ---
 
 ## Demo Outputs (Held-Out Test Scenarios)
 
-All sample videos were processed from strictly held-out test-split footage never seen during training:
-
 | Scenario | Processed Video (H.264 MP4) | Per-Frame Annotations | Predicted Outcome |
 | :--- | :--- | :--- | :--- |
-| **Wide** | [`outputs/videos/wide_demo.mp4`](outputs/videos/wide_demo.mp4) | [`wide_demo.json`](outputs/annotations/wide_demo.json) / [`.csv`](outputs/annotations/wide_demo.csv) | **Wide** (94.4% peak) |
-| **Leg Bye** | [`outputs/videos/leg_bye_demo.mp4`](outputs/videos/leg_bye_demo.mp4) | [`leg_bye_demo.json`](outputs/annotations/leg_bye_demo.json) / [`.csv`](outputs/annotations/leg_bye_demo.csv) | **Leg Bye** (85.1% peak) |
-| **Boundary (Four)** | [`outputs/videos/boundary_four_demo.mp4`](outputs/videos/boundary_four_demo.mp4) | [`boundary_four_demo.json`](outputs/annotations/boundary_four_demo.json) / [`.csv`](outputs/annotations/boundary_four_demo.csv) | **Boundary** (79.3% peak) |
-| **Boundary (Six)** | [`outputs/videos/boundary_six_demo.mp4`](outputs/videos/boundary_six_demo.mp4) | [`boundary_six_demo.json`](outputs/annotations/boundary_six_demo.json) / [`.csv`](outputs/annotations/boundary_six_demo.csv) | **Boundary** (98.5% peak) |
+| **Wide** | [`outputs/videos/wide_demo.mp4`](outputs/videos/wide_demo.mp4) | [`wide_demo.json`](outputs/annotations/wide_demo.json) / [`.csv`](outputs/annotations/wide_demo.csv) | **Wide** (96.7% peak) |
+| **Leg Bye** | [`outputs/videos/leg_bye_demo.mp4`](outputs/videos/leg_bye_demo.mp4) | [`leg_bye_demo.json`](outputs/annotations/leg_bye_demo.json) / [`.csv`](outputs/annotations/leg_bye_demo.csv) | **Leg Bye** (98.6% peak) |
+| **Boundary (Four)** | [`outputs/videos/boundary_four_demo.mp4`](outputs/videos/boundary_four_demo.mp4) | [`boundary_four_demo.json`](outputs/annotations/boundary_four_demo.json) / [`.csv`](outputs/annotations/boundary_four_demo.csv) | **Boundary** (76.4% peak) |
+| **Boundary (Six)** | [`outputs/videos/boundary_six_demo.mp4`](outputs/videos/boundary_six_demo.mp4) | [`boundary_six_demo.json`](outputs/annotations/boundary_six_demo.json) / [`.csv`](outputs/annotations/boundary_six_demo.csv) | **Boundary** (62.6% peak) |
 
 ---
 
 ## Setup & Installation
 
-Tested on **Windows 11 / Python 3.12** with **NVIDIA GeForce RTX 4050 (6 GB VRAM)** and PyTorch CUDA 11.8/12.x (CPU inference is also supported).
+Tested on **Windows 11 / Python 3.12** with **NVIDIA GeForce RTX 4050 (6 GB VRAM)** and PyTorch CUDA 11.8/12.x (CPU supported).
 
 ```bash
-# 1. Clone the repository
 git clone <YOUR_PUBLIC_REPO_URL>
 cd Edgefleet_CV
 
-# 2. Create and activate a virtual environment
 python -m venv .venv
 # Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
 # Linux / macOS:
 # source .venv/bin/activate
 
-# 3. Install PyTorch with CUDA (or CPU build from https://pytorch.org)
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
-
-# 4. Install project dependencies
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
 pip install -r requirements.txt
 ```
 
@@ -61,9 +56,16 @@ pip install -r requirements.txt
 
 ## Execution Commands
 
-### 1. Run End-to-End Inference on Any Cricket Video
-Trained weights (`weights/player_role_yolo11s.pt`, `weights/activity_video_r2plus1d.pt`, `weights/umpire_pose_mlp.pt`, `weights/yolo11n-pose.pt`) are included directly in this repository for one-command reproducibility.
+### 1. Launch Interactive FastAPI Demo Web App
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+- **Web UI Studio:** `http://localhost:8000`
+- **Swagger / OpenAPI Docs:** `http://localhost:8000/docs`
+- **Run Automated API Tests:** `python scripts/test_fastapi_app.py`
 
+### 2. Run Single-Command CLI Inference
+All trained checkpoints are included in `weights/` (every file < 60 MB):
 ```bash
 python scripts/run_inference.py \
   --video path/to/cricket_clip.mp4 \
@@ -72,74 +74,45 @@ python scripts/run_inference.py \
   --output-csv outputs/annotations/custom.csv
 ```
 
-### 2. Reproduce Dataset Preparation, Training & Evaluation
-Full dataset provenance, licenses, annotation rules, and match-disjoint split manifests are documented in [`data/DATA_DOCUMENTATION.md`](data/DATA_DOCUMENTATION.md).
-
+### 3. Reproduce Dataset Prep, Training & Ablations
+Full dataset provenance, licenses, annotation rules, and match-disjoint splits are documented in [`data/DATA_DOCUMENTATION.md`](data/DATA_DOCUMENTATION.md).
 ```bash
-# (Optional) Download public Kaggle & YouTube sources + cache base weights
-python scripts/download_kaggle_datasets.py
-python scripts/fetch_legbye_and_umpire_clips.py
-python scripts/cache_pretrained_models.py
-
-# Build match-disjoint 5-class player dataset & leakage-free activity/pose datasets
 python scripts/build_player_dataset.py
+python scripts/clean_player_labels.py
 python scripts/build_activity_dataset.py
 
-# Fine-tune YOLO11s 5-class player role detector
 python scripts/train_detector.py --epochs 50 --batch 16 --imgsz 640
+python scripts/train_activity.py --branch both --arch r2plus1d_18 --epochs 20
+python scripts/train_activity.py --branch video --arch convnext_bigru --epochs 20
+python scripts/train_audio_branch.py
 
-# Train Dual-Branch Activity Classifier (Branch 2 Pose MLP + Branch 1 R(2+1)D-18)
-python scripts/train_activity.py --branch both
-
-# Run held-out demos & generate evaluation metrics + ablation plots
+python scripts/evaluate_ensemble.py
 python scripts/select_and_run_demos.py
 python scripts/evaluate.py
+python scripts/export_report_pdf.py
 ```
 
 ---
 
-## Performance Summary
+## Benchmarks & Ablation Summary
 
-| Module | Metric (Held-Out Test Split) | Score |
-| :--- | :--- | :---: |
-| **Player Role Detector (`YOLO11s`)** | Overall `mAP@0.5` / `mAP@0.5:0.95` (3 unseen matches) | **59.1%** / **53.2%** |
-| **Tracking + `SpatialTemporalRoleRefiner`** | Frame-to-frame role-flip reduction vs. raw detector | **-67.2%** (7.47% → 2.45%) |
-| **Activity Branch 1 (`R(2+1)D-18`)** | Top-1 Accuracy / Macro-F1 (45 unseen clips) | **86.7%** / **0.820** |
-| **Activity Branch 2 (`UmpirePoseMLP`)** | Top-1 Accuracy / Macro-F1 (132 unseen poses) | **84.9%** / **0.790** |
-| **End-to-End Pipeline Throughput** | Mean Inference + Overlay Rendering FPS (RTX 4050) | **~28–43 FPS** |
+![Model Upgrade Ablations](reports/figures/model_upgrade_ablations.png)
 
-For full architectural rationale, per-class confusion matrices, ablations, assumptions, limitations, and iterative improvements, see [`TECHNICAL_REPORT.md`](TECHNICAL_REPORT.md).
+| Module / Experiment | Held-Out Test Performance | Notes |
+| :--- | :---: | :--- |
+| **Player Detector (`YOLO11s @ 640`)** | **59.1% mAP@0.5** / **53.2% mAP@0.5:0.95** | Selected primary (8.3 ms/f, 18.3 MB) |
+| **Player Detector Ablation (`YOLO11m @ 768`)** | 56.3% mAP@0.5 (Val: 67.8%, Test Recall +4.4%) | Mild train-match overfit; 2.4× slower |
+| **Tracking (`SpatialTemporalRoleRefiner` + ReID)** | **-67.2% role flips** (`7.45% → 2.44%`) | 130 spatial adjustments, 6 ReID relinks |
+| **Activity — `R(2+1)D-18` Alone** | 75.6% Acc / 0.610 Macro-F1 (45 clips) | 100% Wide Recall, 0.971 Normal F1 |
+| **Activity — `ConvNeXt-BiGRU` Alone** | 73.3% Acc / 0.611 Macro-F1 (45 clips) | 100% Normal F1, 0.704 Val Macro-F1 |
+| **Activity — Video Ensemble (60/40)** | 75.6% Acc / 0.617 Macro-F1 (45 clips) | Beats both individual backbones |
+| **Activity — Audio-Visual Ensemble** | **80.0% Acc / 0.648 Macro-F1** (45 clips) | **+4.4% Acc**, Boundary F1 `0.769 → 0.857` |
+| **Activity — Umpire Pose MLP (Branch 2)** | **84.9% Acc / 0.790 Macro-F1** (132 poses) | 100% precision on `Leg Bye` signal |
 
----
-
-## Repository Structure
-
-```text
-Edgefleet_CV/
-├── README.md                        # Setup, commands, demos & summary
-├── TECHNICAL_REPORT.md              # Detailed technical report
-├── requirements.txt                 # Python dependencies
-├── configs/                         # YAML configs for detector, activity & pipeline
-├── data/
-│   ├── DATA_DOCUMENTATION.md        # Dataset sources, licenses, annotation & splits
-│   └── splits/                      # Exact train/val/test split manifests
-├── src/
-│   ├── tracking/spatial_role_refiner.py   # Pitch geometry + EMA track role smoother
-│   ├── activity/umpire_pose.py            # 61-dim pose features + UmpirePoseMLP
-│   ├── activity/video_model.py            # R(2+1)D-18 / Swin3D / ConvNeXt-BiGRU + Fusion
-│   ├── visualization/renderer.py          # Responsive HUD overlays + H.264 transcoding
-│   └── pipeline.py                        # Unified end-to-end inference & JSON/CSV export
-├── scripts/                         # Reproducible data prep, training, eval & CLI scripts
-├── weights/                         # Trained checkpoints (all <60 MB, ready to run)
-├── outputs/
-│   ├── videos/                      # Annotated H.264 MP4 demo videos per scenario
-│   └── annotations/                 # Per-frame JSON & CSV annotation files
-└── reports/                         # Evaluation metrics JSONs & publication figures
-```
+See [`TECHNICAL_REPORT.md`](TECHNICAL_REPORT.md) and [`TECHNICAL_REPORT.pdf`](TECHNICAL_REPORT.pdf) for the complete technical write-up.
 
 ---
 
 ## Acknowledgements
-
-- **Datasets:** Shujaan Azhar (*Cricket Videos of Legal, Wide, LBW and No Balls*, Kaggle), Sourav Kumar Nag (*Sample Cricket Video Clips*, Kaggle), and publicly available cricket match/umpire signal clips logged in `data/splits/youtube_sources_manifest.json`.
-- **Pretrained Models & Frameworks:** Ultralytics (`YOLO11s`, `YOLO11l`, `YOLO11n-pose`, BoT-SORT), PyTorch / Torchvision (`R(2+1)D-18` Kinetics-400), OpenAI CLIP (`openai/clip-vit-base-patch32` via Hugging Face Transformers), Roboflow `supervision`, OpenCV, and FFmpeg (`imageio-ffmpeg`).
+- **Datasets:** Shujaan Azhar (*Cricket Videos of Legal, Wide, LBW and No Balls*, Kaggle), Sourav Kumar Nag (*Sample Cricket Video Clips*, Kaggle), and public cricket match/umpire clips logged in [`data/splits/youtube_sources_manifest.json`](data/splits/youtube_sources_manifest.json).
+- **Models & Libraries:** Ultralytics (`YOLO11`, `YOLO11-pose`, BoT-SORT), PyTorch / Torchvision / Torchaudio (`R(2+1)D-18`, Log-Mel Spectrograms), `timm` (`ConvNeXt-Tiny`), OpenAI CLIP (`openai/clip-vit-base-patch32`), Roboflow `supervision`, FastAPI, Uvicorn, OpenCV, PyAV, and FFmpeg (`imageio-ffmpeg`).

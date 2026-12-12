@@ -20,8 +20,11 @@ from ultralytics import YOLO
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Train YOLO11s player role detector.")
+    parser = argparse.ArgumentParser(description="Train YOLO11 player role detector.")
     parser.add_argument("--config", default="configs/player_detection.yaml")
+    parser.add_argument("--model", default=None, help="Override pretrained model path (e.g. weights/pretrained/yolo11m.pt)")
+    parser.add_argument("--name", default="player_role_yolo11s", help="Run & weight name")
+    parser.add_argument("--metrics-out", default="reports/detector_test_metrics.json")
     parser.add_argument("--epochs", type=int, default=None)
     parser.add_argument("--batch", type=int, default=None)
     parser.add_argument("--imgsz", type=int, default=None)
@@ -50,7 +53,8 @@ def main() -> None:
     }
     resolved_yaml.write_text(yaml.safe_dump(resolved_cfg, sort_keys=False), encoding="utf-8")
 
-    model = YOLO(tcfg["model"])
+    model_path = args.model or tcfg["model"]
+    model = YOLO(model_path)
     results = model.train(
         data=str(resolved_yaml),
         epochs=epochs,
@@ -68,13 +72,13 @@ def main() -> None:
         patience=int(tcfg.get("patience", 15)),
         seed=int(tcfg.get("seed", 42)),
         project="runs/detect",
-        name="player_role_yolo11s",
+        name=args.name,
         exist_ok=True,
         plots=True,
     )
 
     best_pt = Path(results.save_dir) / "weights" / "best.pt"
-    out_pt = Path("weights/player_role_yolo11s.pt")
+    out_pt = Path("weights") / f"{args.name}.pt"
     out_pt.parent.mkdir(parents=True, exist_ok=True)
     if best_pt.exists():
         shutil.copy2(best_pt, out_pt)
@@ -84,6 +88,8 @@ def main() -> None:
     best_model = YOLO(str(out_pt))
     test_metrics = best_model.val(data=str(resolved_yaml), split="test", imgsz=imgsz, device=args.device, plots=True)
     summary = {
+        "model": Path(model_path).stem,
+        "imgsz": imgsz,
         "map50": round(float(test_metrics.box.map50), 4),
         "map50_95": round(float(test_metrics.box.map), 4),
         "precision": round(float(test_metrics.box.mp), 4),
@@ -93,8 +99,8 @@ def main() -> None:
             for i, ap in enumerate(test_metrics.box.ap50)
         },
     }
-    Path("reports").mkdir(exist_ok=True)
-    with open("reports/detector_test_metrics.json", "w", encoding="utf-8") as f:
+    Path(args.metrics_out).parent.mkdir(parents=True, exist_ok=True)
+    with open(args.metrics_out, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
     print("[TEST METRICS]", json.dumps(summary, indent=2))
 

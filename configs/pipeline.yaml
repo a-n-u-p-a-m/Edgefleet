@@ -4,6 +4,8 @@ models:
   umpire_pose_detector: weights/yolo11n-pose.pt
   umpire_signal_classifier: weights/umpire_pose_mlp.pt
   video_activity_classifier: weights/activity_video_r2plus1d.pt
+  video_activity_ensemble: weights/activity_video_convnext_bigru.pt
+  audio_activity_classifier: weights/activity_audio_cnn.pt
 
 detection:
   conf_threshold: 0.30
@@ -15,6 +17,7 @@ tracking:
   track_history_len: 20
   ema_role_alpha: 0.30
   enable_spatial_role_refiner: true
+  enable_reid: true
   wk_striker_boost: 0.35
   umpire_nonstriker_boost: 0.25
 

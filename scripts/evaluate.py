@@ -126,6 +126,7 @@ def run_tracking_stability_ablation(demo_videos: List[Path], weights_path: Path)
     raw_flips_total, refined_flips_total = 0, 0
     total_transitions = 0
     spatial_adjustments = 0
+    total_reid_relinks = 0
     unique_tracks_total = 0
     track_lengths: List[int] = []
 
@@ -156,7 +157,7 @@ def run_tracking_stability_ablation(demo_videos: List[Path], weights_path: Path)
                 for b, c, cf, tid in zip(xyxy, cls, conf, ids):
                     raw_dets.append({"track_id": int(tid), "class_id": int(c), "confidence": float(cf), "bbox_xyxy": tuple(float(v) for v in b)})
 
-            refined = refiner.update(raw_dets, frame.shape[:2])
+            refined = refiner.update(raw_dets, frame.shape[:2], frame_bgr=frame)
             for p in refined:
                 tid = p.track_id
                 if tid < 0:
@@ -174,6 +175,7 @@ def run_tracking_stability_ablation(demo_videos: List[Path], weights_path: Path)
                 last_ref[tid] = p.role_id
             fidx += 1
         cap.release()
+        total_reid_relinks += refiner.reid_relink_count
         unique_tracks_total += len(t_counts)
         track_lengths.extend(list(t_counts.values()))
 
@@ -191,6 +193,7 @@ def run_tracking_stability_ablation(demo_videos: List[Path], weights_path: Path)
         "refined_flip_rate_pct": round(ref_rate, 2),
         "flip_reduction_pct": round(reduction, 1),
         "spatial_context_adjustments": spatial_adjustments,
+        "reid_relinks": total_reid_relinks,
     }
     Path("reports/tracking_ablation.json").write_text(json.dumps(ablation, indent=2), encoding="utf-8")
 
@@ -240,10 +243,85 @@ def plot_latency_breakdown(annotation_jsons: List[Path]) -> None:
     plt.close(fig)
 
 
+def plot_upgrade_ablations() -> None:
+    """Side-by-side figure comparing Detector v1 vs v2 and Activity Single vs Ensemble."""
+    panels = []
+    d1_p, d2_p = Path("reports/detector_yolo11s_metrics.json"), Path("reports/detector_yolo11m_metrics.json")
+    if d1_p.exists() and d2_p.exists():
+        d1 = json.loads(d1_p.read_text(encoding="utf-8"))
+        d2 = json.loads(d2_p.read_text(encoding="utf-8"))
+        panels.append(("detector", d1, d2))
+
+    ens_p = Path("reports/activity_ensemble_ablation.json")
+    if ens_p.exists():
+        ens = json.loads(ens_p.read_text(encoding="utf-8"))
+        panels.append(("ensemble", ens, None))
+
+    if not panels:
+        return
+
+    fig, axes = plt.subplots(1, len(panels), figsize=(6.8 * len(panels), 4.6))
+    if len(panels) == 1:
+        axes = [axes]
+
+    for ax, item in zip(axes, panels):
+        kind = item[0]
+        if kind == "detector":
+            d1, d2 = item[1], item[2]
+            metrics = ["mAP@0.5", "mAP@0.5:0.95", "Precision", "Recall"]
+            v1 = [d1["map50"] * 100, d1["map50_95"] * 100, d1["precision"] * 100, d1["recall"] * 100]
+            v2 = [d2["map50"] * 100, d2["map50_95"] * 100, d2["precision"] * 100, d2["recall"] * 100]
+            x = np.arange(len(metrics))
+            w = 0.36
+            b1 = ax.bar(x - w / 2, v1, w, label="YOLO11s @ 640 (Baseline)", color="#64748B", edgecolor="#0F172A")
+            b2 = ax.bar(x + w / 2, v2, w, label="YOLO11m @ 768 (Cleaned + Hi-Res)", color="#10B981", edgecolor="#0F172A")
+            for b in list(b1) + list(b2):
+                ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.0, f"{b.get_height():.1f}%", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+            ax.set_xticks(x)
+            ax.set_xticklabels(metrics)
+            ax.set_ylim(0, 88)
+            ax.set_ylabel("Score (%)")
+            ax.set_title("Player Detector Upgrade (3 Unseen Test Matches)")
+            ax.legend(loc="upper right", fontsize=8.5)
+        else:
+            ens = item[1]
+            names = ["R(2+1)D-18\nAlone"]
+            accs = [ens["r2plus1d_18"]["accuracy"] * 100]
+            f1s = [ens["r2plus1d_18"]["macro_f1"] * 100]
+            if ens.get("convnext_bigru"):
+                names.append("ConvNeXt-BiGRU\nAlone")
+                accs.append(ens["convnext_bigru"]["accuracy"] * 100)
+                f1s.append(ens["convnext_bigru"]["macro_f1"] * 100)
+            names.append("Video Ensemble\n(60/40)")
+            accs.append(ens["video_ensemble"]["accuracy"] * 100)
+            f1s.append(ens["video_ensemble"]["macro_f1"] * 100)
+            names.append("Audio-Visual\nEnsemble")
+            accs.append(ens["audio_visual_ensemble"]["accuracy"] * 100)
+            f1s.append(ens["audio_visual_ensemble"]["macro_f1"] * 100)
+
+            x = np.arange(len(names))
+            w = 0.36
+            b1 = ax.bar(x - w / 2, accs, w, label="Test Accuracy (%)", color="#3B82F6", edgecolor="#0F172A")
+            b2 = ax.bar(x + w / 2, f1s, w, label="Test Macro-F1 (%)", color="#8B5CF6", edgecolor="#0F172A")
+            for b in list(b1) + list(b2):
+                ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.0, f"{b.get_height():.1f}", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+            ax.set_xticks(x)
+            ax.set_xticklabels(names, fontsize=8.5)
+            ax.set_ylim(0, 106)
+            ax.set_ylabel("Score (%)")
+            ax.set_title(f"Activity Classifier Ablation (n={ens['test_support']} Held-Out Clips)")
+            ax.legend(loc="lower right", fontsize=8.5)
+
+    plt.tight_layout()
+    plt.savefig(FIG_DIR / "model_upgrade_ablations.png", dpi=160)
+    plt.close(fig)
+
+
 def main() -> None:
     plot_detector_ap(Path("reports/detector_test_metrics.json"))
     plot_activity_cms(Path("reports/activity_video_metrics.json"), Path("reports/activity_pose_metrics.json"))
     plot_training_curves(Path("reports/activity_video_metrics.json"))
+    plot_upgrade_ablations()
 
     demo_jsons = sorted(Path("outputs/annotations").glob("*.json"))
     plot_latency_breakdown(demo_jsons)
@@ -251,7 +329,9 @@ def main() -> None:
     demo_sources_file = Path("reports/demo_video_sources.json")
     if demo_sources_file.exists():
         srcs = [Path(p) for p in json.loads(demo_sources_file.read_text(encoding="utf-8")).values()]
-        ab = run_tracking_stability_ablation(srcs, Path("weights/player_role_yolo11s.pt"))
+        with open("configs/pipeline.yaml", "r", encoding="utf-8") as f:
+            det_w = Path(yaml.safe_load(f)["models"]["player_detector"])
+        ab = run_tracking_stability_ablation(srcs, det_w)
         print("[TRACKING ABLATION]", json.dumps(ab, indent=2))
     print("[DONE] All evaluation figures saved in reports/figures/")
 

@@ -87,9 +87,20 @@ class CricketOverlayRenderer:
         timestamp_sec: float,
         fps_proc: float = 0.0,
         umpire_keypoints: Optional[np.ndarray] = None,
+        ball_trail: Optional[List[Tuple[int, int]]] = None,
     ) -> np.ndarray:
         canvas = frame_bgr.copy()
         h, w = canvas.shape[:2]
+
+        # 0. Draw subtle glowing ball trajectory tail when tracked
+        if ball_trail and len(ball_trail) >= 2:
+            for i in range(1, len(ball_trail)):
+                alpha_i = i / float(len(ball_trail))
+                thickness = max(1, int(round(1 + 3 * alpha_i)))
+                color = (0, int(180 + 75 * alpha_i), 255)  # Warm gold-yellow trail
+                cv2.line(canvas, ball_trail[i - 1], ball_trail[i], color, thickness, cv2.LINE_AA)
+            cv2.circle(canvas, ball_trail[-1], 5, (0, 255, 255), -1, cv2.LINE_AA)
+            cv2.circle(canvas, ball_trail[-1], 7, (0, 140, 255), 1, cv2.LINE_AA)
 
         # 1. Draw player bounding boxes & labels via Supervision
         if players:

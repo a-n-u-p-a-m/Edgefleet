@@ -236,7 +236,12 @@ def train_video_branch(cfg: Dict, splits_csv: Path, arch_override: str | None = 
 
     history: List[Dict] = []
     best_val_f1 = -1.0
-    out_ckpt = Path("weights/activity_video_r2plus1d.pt")
+    if arch == "r2plus1d_18":
+        out_ckpt = Path("weights/activity_video_r2plus1d.pt")
+        metrics_path = Path("reports/activity_video_metrics.json")
+    else:
+        out_ckpt = Path(f"weights/activity_video_{arch}.pt")
+        metrics_path = Path(f"reports/activity_{arch}_metrics.json")
     out_ckpt.parent.mkdir(parents=True, exist_ok=True)
 
     total_epochs = warmup_epochs + finetune_epochs
@@ -321,9 +326,9 @@ def train_video_branch(cfg: Dict, splits_csv: Path, arch_override: str | None = 
         "history": history,
     }
     Path("reports").mkdir(exist_ok=True)
-    with open("reports/activity_video_metrics.json", "w", encoding="utf-8") as f:
+    with open(metrics_path, "w", encoding="utf-8") as f:
         json.dump(metrics_out, f, indent=2)
-    print(f"[VIDEO TEST] acc={test_acc:.3f}, macro_f1={test_f1:.3f} | weights -> {out_ckpt}")
+    print(f"[VIDEO TEST ({arch})] acc={test_acc:.3f}, macro_f1={test_f1:.3f} | weights -> {out_ckpt}")
 
 
 def train_pose_branch(cfg: Dict, pose_npz: Path) -> None:

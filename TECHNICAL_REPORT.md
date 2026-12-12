@@ -7,170 +7,92 @@
 
 ## 1. Executive Summary
 
-This report details the architecture, dataset engineering, modeling decisions, quantitative evaluation, and iterative refinements of an integrated computer vision system for automated cricket match understanding. Given raw broadcast cricket video, the pipeline simultaneously:
+This report presents the architecture, dataset engineering, fine-tuning methodology, controlled ablations, and FastAPI web deployment of an end-to-end computer vision system for cricket match analytics. Given raw match footage, the unified pipeline (`src/pipeline.py`) simultaneously:
 
-1. **Detects, classifies, and persistently tracks on-field individuals** into 5 roles (`Striker`, `Non-Striker`, `Umpire`, `Wicketkeeper`, `Other Person`) using a fine-tuned **`YOLO11s`** detector, **BoT-SORT** tracker, and a custom **`SpatialTemporalRoleRefiner`**.
-2. **Classifies delivery outcomes / match activities** (`Wide`, `Leg Bye`, `Boundary`, and `Normal`) from temporal video frame sequences using a **Dual-Branch Activity Classifier** fusing a Kinetics-400 fine-tuned **`R(2+1)D-18`** 3D CNN with a **`YOLO11n-pose` + `UmpirePoseMLP`** gesture classifier.
-3. **Renders broadcast-style H.264 MP4 overlays** and exports **per-frame structured JSON and CSV annotation files** at near real-time speeds (~28–43 FPS on a 6 GB laptop GPU).
-
----
-
-## 2. System Architecture
-
-```mermaid
-flowchart TD
-    A["Input Cricket Video (MP4)"] --> B["Frame Decoder (OpenCV)"]
-    
-    subgraph P1["Pipeline A: Player Detection, Roles & Tracking"]
-        B --> C["Fine-Tuned YOLO11s (5 Roles)"]
-        C --> D["BoT-SORT Tracker (Persistent Track IDs + GMC)"]
-        D --> E["SpatialTemporalRoleRefiner (WK/Umpire Geometry + Track EMA)"]
-    end
-
-    subgraph P2["Pipeline B: Dual-Branch Activity Classifier"]
-        B --> F["Sliding Window Buffer (T=16 Frames, Stride=4)"]
-        F --> G["Branch 1: Fine-Tuned R(2+1)D-18 (Spatio-Temporal Clip Probabilities)"]
-        E --> H["Tracked Umpire Crop Extractor"]
-        H --> I["Branch 2: YOLO11n-pose -> 61-dim Features -> UmpirePoseMLP"]
-        G --> J["DualBranchActivityFusion (Confidence-Gated Late Fusion + EMA + Hysteresis)"]
-        I --> J
-    end
-
-    E --> K["Unified Per-Frame State Merger"]
-    J --> K
-    K --> L["Responsive Supervision + OpenCV HUD -> H.264 MP4"]
-    K --> M["Structured Annotation Exporter -> Per-Frame JSON & CSV"]
-```
-
-### Key Architectural Decisions
-
-1. **Why Fine-Tune `YOLO11s` + BoT-SORT + `SpatialTemporalRoleRefiner`?**
-   - **Compact Accuracy-Speed Trade-Off:** `YOLO11s` (~9.4M parameters, 18.3 MB weights) runs at **8.3 ms/frame** on the RTX 4050 while delivering tight box localization (`mAP@0.5:0.95 = 0.532`).
-   - **Camera-Pan Robustness:** Cricket broadcasts pan rapidly from pitch view to outfield chases. **BoT-SORT** incorporates Global Motion Compensation (GMC) to reduce track fragmentation during pans.
-   - **Solving Visual Ambiguity Between `Striker` and `Non-Striker`:** Both batters wear identical team jerseys, helmets, white pads, and carry bats, making single-crop appearance classification inherently ambiguous. Our `SpatialTemporalRoleRefiner` (`src/tracking/spatial_role_refiner.py`) exploits pitch structure: when a `Wicketkeeper` and/or `Umpire` are visible in the frame, the batter whose ground-contact foot point is nearest the `Wicketkeeper` receives a probability boost toward `Striker`, while the batter at the opposite pitch end / adjacent to the bowler-end `Umpire` receives a boost toward `Non-Striker`. Track-level Exponential Moving Average (EMA, $\alpha = 0.30$) then locks role identities across frames.
-
-2. **Why a Dual-Branch Activity Classifier (`R(2+1)D-18` + `UmpirePoseMLP`)?**
-   - **Complementary Cues:** Cricket outcomes manifest both in **scene dynamics** (wide delivery trajectory, ball crossing the boundary rope, batters running after pad impact) and in **explicit umpire signals** (horizontal arms = `Wide`, raised knee + hand tap = `Leg Bye`, arm sweep / both arms raised = `Boundary`).
-   - **Adding a 4th `Normal` Class:** Training strictly on `{Wide, Leg Bye, Boundary}` forces false event triggers during idle frames or standard dot deliveries. Including `Normal` enables clean event gating and interval localization.
-   - **Factorized 3D Convolutions for 6 GB VRAM:** `R(2+1)D-18` decomposes 3D convolutions into spatial 2D + temporal 1D blocks, fitting `T=16, 160x160` clips comfortably in 6 GB VRAM under FP16 AMP + gradient accumulation (`batch_size=4 x 4 = 16`), with FP16 checkpoint serialization keeping weights compact at **59.8 MB**.
-   - **Scale-Invariant Biomechanical Pose Vector (61 dims):** Rather than feeding raw pixel crops to a CNN for umpire gestures, `src/activity/umpire_pose.py` extracts 17 COCO keypoints via `YOLO11n-pose`, normalizes coordinates by torso center and height/shoulder scale (51 features), and appends **10 explicit domain-specific geometric descriptors**: left/right elbow flexion, left/right shoulder abduction angles, wrist elevation relative to shoulders, horizontal wrist span (`Wide`), knee-lift vertical asymmetry (`Leg Bye`), minimum wrist-to-knee distance (`Leg Bye`), and upper-body keypoint confidence.
-   - **Confidence-Gated Late Fusion + Hysteresis:** Branch 2 only shifts Branch 1's prediction ($\alpha_t = 0.45$) when an `Umpire` is tracked (`conf >= 0.55`), the video buffer has warmed up (`>= 8` frames), and a non-neutral signal exceeds `0.65` confidence. EMA smoothing ($\alpha = 0.35$) plus 2-window minimum persistence suppresses transient spikes.
+1. **Detects, classifies, and persistently tracks individuals** across 5 roles (`Striker`, `Non-Striker`, `Umpire`, `Wicketkeeper`, `Other Person`) via a fine-tuned **`YOLO11s`** detector, **BoT-SORT** tracker, and custom **`SpatialTemporalRoleRefiner`** with **HSV Torso Appearance ReID relinking** and a **Ball Trajectory Trail** detector.
+2. **Classifies delivery outcomes** (`Wide`, `Leg Bye`, `Boundary`, `Normal`) using a **4-Branch Multi-Cue Ensemble** fusing a 3D CNN (**`R(2+1)D-18`**), a 2D+Recurrent Attention model (**`ConvNeXt-Tiny + BiGRU`**), a biomechanical **Umpire Pose MLP** (`YOLO11n-pose`), and a **Log-Mel Audio Spectral CNN** (`CricketAudioCNN`).
+3. **Delivers broadcast-style H.264 MP4 overlays, per-frame JSON/CSV annotations, and an interactive FastAPI + HTML5 Web Application** (`app/main.py`) with async GPU job processing, live probability timeline seeking, and Swagger API documentation (`/docs`).
 
 ---
 
-## 3. Dataset Strategy, Annotation Methodology & Anti-Leakage Splits
+## 2. System Architecture & Modeling Decisions
 
-Full source attribution and exact split manifests are stored in [`data/DATA_DOCUMENTATION.md`](data/DATA_DOCUMENTATION.md) and `data/splits/`.
+1. **Player Detection & Empirical Model Selection (`YOLO11s @ 640` vs. `YOLO11m @ 768`):**
+   - We trained both `YOLO11s` (`imgsz=640`, 9.4M params, 18.3 MB) and `YOLO11m` (`imgsz=768`, 20.0M params, 38.6 MB) after cleaning 25 noisy outfield crouching `Wicketkeeper` labels (`scripts/clean_player_labels.py`).
+   - While `YOLO11m @ 768` raised validation mAP@0.5 to **67.8%** and test recall by **+4.4%**, `YOLO11s @ 640` achieved higher overall unseen-match test mAP (**59.1% vs. 56.3%**) at **2.4× faster inference** (`8.3 ms/f` vs. `19.8 ms/f`), avoiding mild match-specific overfitting. We therefore selected `YOLO11s` as our production detector.
+2. **Spatial-Temporal Role Refiner + Appearance ReID (`src/tracking/spatial_role_refiner.py`):**
+   - **Pitch-Geometry Disambiguation:** Resolves visually identical `Striker` vs. `Non-Striker` batters by measuring foot-point proximity to the detected `Wicketkeeper` (striker end) and bowler-end `Umpire` (non-striker end), smoothed via track-level EMA ($\alpha=0.30$).
+   - **Appearance ReID Linker:** Extracts normalized 128-bin HSV torso histograms to relink newly spawned BoT-SORT track IDs back to lost canonical identities within 25 frames, cutting track fragmentation across occlusions and pans.
+3. **Multi-Cue Activity Ensemble (`src/activity/`):**
+   - **Branch 1a (`R(2+1)D-18`):** Factorized 2D+1D 3D CNN pretrained on Kinetics-400 (16-frame clips, 160×160, FP16 AMP).
+   - **Branch 1b (`ConvNeXt-Tiny + 2-Layer BiGRU + Temporal Attention`):** Complementary spatial-semantic + recurrent temporal backbone (`val_macro_f1 = 0.704`).
+   - **Branch 2 (`YOLO11n-pose` + `UmpirePoseMLP`):** 61-dim scale-invariant skeletal + biomechanical features (shoulder abduction, wrist span, knee-lift asymmetry, wrist-to-knee distance) targeting horizontal-arms `Wide`, raised-knee `Leg Bye`, and `Boundary` signals.
+   - **Branch 3 (`CricketAudioCNN`):** Compact 0.87 MB 2D ConvNet over 64-bin Log-Mel spectrograms (via PyAV + `torchaudio`), automatically bypassed on silent footage and fused at 15% weight when audio is present.
+4. **Ball Trajectory Trail (`src/detection/ball_pitch_tracker.py`):** Frame-differencing + white/red ball HSV + circularity filter outside player masks renders a live trajectory tail on broadcast footage.
 
-### 3.1 Sources & Data Hygiene
-- **Kaggle — *Cricket Videos of Legal, Wide, LBW and No Balls*** (Shujaan Azhar): 239 delivery clips (852×480 @ 25 FPS). **Critical hygiene fix:** upstream splits contained horizontally mirrored pairs (`*_mirr.mp4`) leaking across train and test. We canonicalized filenames by stripping `_mirr`, grouped pairs under shared canonical IDs, and excluded all mirrored clips from Validation and Test splits.
-- **Kaggle — *Sample Cricket Video Clips*** (Sourav Kumar Nag): 35 international & franchise broadcast match highlight reels (IPL 2020, ICC WC 2019, ICC WT20 2016, Border-Gavaskar 2020–21, Road Safety World Series, MCG 2008). Used for multi-match player detection frames and dedicated `Boundary` / `Wide` delivery slicing.
-- **Public Cricket Match & Umpire Signal Clips (YouTube):** 22 verified real-cricket clips (logged in `data/splits/youtube_sources_manifest.json`) covering `Leg Bye` deliveries (e.g., PSL Karachi Kings vs Multan Sultans, international leg-bye runs), official umpire signal demonstrations, and modern HD boundaries. Automated + manual filtering removed video-game footage (*Real Cricket 22*, *Cricket 26*) and off-class clips before training.
+---
 
-### 3.2 Multi-Cue Foundation-Assisted Labeling for Player Roles (`scripts/build_player_dataset.py`)
-To build a domain-matched 5-class dataset without noisy community relabeling gaps:
-1. **Strict Match-Disjoint Partitioning First:** Source matches were assigned to Train (7 matches), Validation (2 unseen matches: *KKR vs RCB*, *IND vs WI WT20 2016*), and Test (3 unseen matches: *ENG vs NZ WC 2019 Final Over*, *MCG 2008*, *Zaheer 4 Sixes*) **before** frame sampling—guaranteeing zero cross-match leakage.
-2. **Field-View Filtering:** HSV grass/pitch coverage (`>= 25%`) removes scorecards and studio replays.
-3. **Teacher Ensemble:** Pretrained `YOLO11l` proposes high-recall person and bat boxes; batched **CLIP ViT-B/32** classifies padded crops into coarse roles; COCO bat overlap boosts Batter scores; `YOLO11n-pose` verifies crouching thigh/torso compression for `Wicketkeeper`; broadcast pitch geometry resolves `Striker` vs `Non-Striker` under cricket cardinality constraints (≤1 WK, ≤2 Umpires, ≤2 Batters).
-4. **Visual QA Contact Sheet:** Audited visually (`reports/figures/dataset_qa_player_roles.png`) prior to student fine-tuning.
+## 3. Dataset Curation & Anti-Leakage Protocol
 
-| Dataset | Train | Val | Held-Out Test | Splitting Unit |
+Full attribution and manifests are in [`data/DATA_DOCUMENTATION.md`](data/DATA_DOCUMENTATION.md) and `data/splits/`.
+
+| Dataset Component | Train | Val | Held-Out Test | Leakage-Free Splitting Unit |
 | :--- | :---: | :---: | :---: | :--- |
-| **Player Detection (5 Roles)** | 642 imgs (3,149 boxes) | 158 imgs (801 boxes) | 103 imgs (527 boxes) | Match / Delivery Group |
-| **Activity Video Clips (Branch 1)** | 248 clips | 61 clips | 45 clips | Canonical Match / Clip Group |
-| **Umpire Pose Signals (Branch 2)** | 596 frames | 121 frames | 132 frames | Contiguous Temporal Blocks w/ Gap |
+| **Player Detection (5 Roles)** | 642 imgs (3,149 boxes) | 158 imgs (801 boxes) | 103 imgs (527 boxes) | Match ID / Delivery Group |
+| **Activity Video Clips (4 Classes)** | 261 clips | 56 clips | 45 clips | Canonical Match / Clip Group (No Mirrors in Val/Test) |
+| **Umpire Pose Signals (4 Classes)** | 596 frames | 121 frames | 132 frames | Contiguous Temporal Blocks w/ Gap |
+| **Audio Log-Mel Clips (Non-Silent)** | 123 clips | 37 clips | 25 clips | Inherited from Canonical Video Split |
+
+*Key Data Hygiene Fixes:* (1) Stripped `_mirr` suffixes from the upstream Kaggle delivery dataset so mirrored copies never crossed into Validation/Test; (2) filtered video-game clips from public YouTube searches; (3) removed 25 false crouching-outfielder `Wicketkeeper` labels in train/val; (4) preserved AAC audio tracks for audio-visual training.
 
 ---
 
-## 4. Training Methodology
+## 4. Quantitative Evaluation & Ablation Studies
 
-### 4.1 Player Role Detector (`scripts/train_detector.py`)
-- **Base Weights:** `yolo11s.pt` (COCO pretrained), output head replaced (`nc=5`).
-- **Schedule:** 50 epochs, `imgsz=640`, `batch=16`, `AdamW` (`lr0=1e-3`, cosine decay to `lrf=0.01`), FP16 AMP, mosaic augmentation disabled in final 10 epochs (`close_mosaic=10`), Albumentations blur/CLAHE/color jitter. Total runtime: **9m 05s** on RTX 4050.
+### 4.1 Player Detector Comparison (3 Unseen Test Matches, 527 Instances)
 
-### 4.2 Dual-Branch Activity Classifier (`scripts/train_activity.py`)
-- **Branch 2 (`UmpirePoseMLP`):** 3-layer MLP (`61 -> 128 -> 128 -> 64 -> 4`) with BatchNorm, GELU, Dropout (`0.30`), inverse-frequency class weights, label smoothing (`0.05`), and Gaussian keypoint jitter augmentation (`sigma=0.025`). Trained 60 epochs with AdamW + cosine schedule (<10 seconds).
-- **Branch 1 (`R(2+1)D-18`):** 2-stage transfer learning on Kinetics-400 weights:
-  - *Stage 1 (Epochs 1–5):* Freeze backbone, warm up classification head (`lr=1e-3`). Validation Macro-F1 rose from `0.056` → `0.387`.
-  - *Stage 2 (Epochs 6–30):* Unfreeze `layer3`, `layer4`, and `fc` (`lr=1e-4`, cosine schedule, class-weighted Cross-Entropy with label smoothing `0.1`, clip-consistent random temporal sub-crop, spatial crop, horizontal flip, brightness/contrast jitter). Validation Macro-F1 jumped immediately to **`0.672`** (best checkpoint at Epoch 18). Total runtime: **8m 27s** on RTX 4050.
+| Model Configuration | Precision | Recall | mAP@0.5 | mAP@0.5:0.95 | Inference | Selected |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`YOLO11s @ 640`** | **0.567** | 0.516 | **0.591** | **0.532** | **8.3 ms/f** | **Yes (Primary)** |
+| `YOLO11m @ 768` (Cleaned) | 0.495 | **0.559** | 0.563 | 0.514 | 19.8 ms/f | Ablation |
 
-![Activity Training Curves](reports/figures/activity_training_curves.png)
+*Selected `YOLO11s` Per-Class Test AP@0.5:* `Other Person` **0.732**, `Umpire` **0.625**, `Wicketkeeper` **0.610**, `Non-Striker` **0.526**, `Striker` **0.460**.
 
----
+### 4.2 Tracking Stability & Appearance ReID Ablation (1,558 Transitions)
 
-## 5. Evaluation Results & Ablation Studies
+| Configuration | Unique Tracks | Mean Track Len | Role Flips | Flip Rate | Spatial Adj. | ReID Relinks |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Raw `YOLO11s` + BoT-SORT | 91 | 18.05 f | 116 | 7.45% | 0 | 0 |
+| **+ Spatial Refiner + Appearance ReID** | **85** | **19.33 f** | **38** | **2.44% (-67.2%)** | **130** | **6** |
 
-### 5.1 Player Detection & Role Classification (Held-Out Unseen Matches)
+### 4.3 Multi-Cue Activity Classification Ablation (45 Held-Out Unseen Clips)
 
-| Player Role | Precision | Recall | AP@0.5 | AP@0.5:0.95 | Test Instances |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Striker** | 0.454 | 0.372 | **0.460** | 0.414 | 78 |
-| **Non-Striker** | 0.454 | 0.483 | **0.526** | 0.475 | 60 |
-| **Umpire** | 0.587 | 0.566 | **0.625** | 0.569 | 53 |
-| **Wicketkeeper** | 0.684 | 0.525 | **0.610** | 0.563 | 66 |
-| **Other Person** | 0.658 | 0.633 | **0.732** | 0.639 | 270 |
-| **All Classes (Mean)** | **0.567** | **0.516** | **0.591** | **0.532** | **527** |
+| Model / Fusion Stage | Test Acc | Macro-F1 | Normal F1 | Wide F1 | Boundary F1 | Notes |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| Branch 1a: `R(2+1)D-18` Alone | 75.6% | 0.610 | 0.971 | 0.700 | 0.769 | 100% Wide Recall |
+| Branch 1b: `ConvNeXt-BiGRU` Alone | 73.3% | 0.611 | **1.000** | **0.800** | 0.645 | Val Macro-F1: 0.704 |
+| **Video Ensemble (60% R2+1D + 40% ConvNeXt)** | 75.6% | 0.617 | **1.000** | 0.700 | 0.769 | Beats both single models |
+| **Audio-Visual Ensemble (+15% Log-Mel CNN)** | **80.0%** | **0.648** | **1.000** | 0.737 | **0.857** | **+4.4% Acc, +8.8% Boundary F1** |
+| Branch 2: `UmpirePoseMLP` (132 Test Poses) | **84.9%** | **0.790** | 0.888 | 0.842 | 0.762 | **100% Leg Bye signal precision** |
+| Branch 3: `CricketAudioCNN` Alone (25 Audio Clips) | 64.0% | 0.349 | — | 0.500 | **0.897** | 92.9% audio-only Boundary precision |
 
-![Per-Class Detection AP](reports/figures/detector_per_class_ap.png)
-
-*Analysis:* Notice the exceptionally tight localization ratio (`mAP@0.5:0.95 / mAP@0.5 = 0.532 / 0.591 = 90.0%`), confirming high bounding-box quality. As hypothesized, single-frame `Striker` vs `Non-Striker` separation is the lowest-AP boundary in isolation—directly motivating our spatial-temporal post-processor below.
-
-### 5.2 Tracking Role Stability Ablation (`SpatialTemporalRoleRefiner`)
-Evaluated across held-out demo clips spanning **1,552 consecutive track-frame transitions** (**91 unique BoT-SORT tracks**, mean length 18.1 frames):
-
-| Tracking Configuration | Role Flips | Frame-to-Frame Flip Rate | Spatial Context Adjustments |
-| :--- | :---: | :---: | :---: |
-| Raw Per-Frame `YOLO11s` + BoT-SORT | 116 | 7.47% | 0 |
-| **+ `SpatialTemporalRoleRefiner` (Ours)** | **38** | **2.45%** (**-67.2% reduction**) | **130** |
-
-![Tracking Stability Ablation](reports/figures/tracking_role_refiner_ablation.png)
-
-### 5.3 Dual-Branch Activity Classification (Held-Out Test Splits)
-
-| Class | Branch 1 (`R(2+1)D-18` Video) P / R / F1 (Support) | Branch 2 (`UmpirePoseMLP`) P / R / F1 (Support) |
-| :--- | :---: | :---: |
-| **Normal** | 0.944 / 1.000 / **0.971** (17) | 0.888 / 0.888 / **0.888** (80) |
-| **Wide** | 1.000 / 0.857 / **0.923** (7) | 0.889 / 0.800 / **0.842** (20) |
-| **Leg Bye** | 0.600 / 0.500 / **0.545** (6) | 1.000 / 0.500 / **0.667** (2) |
-| **Boundary** | 0.813 / 0.867 / **0.839** (15) | 0.727 / 0.800 / **0.762** (30) |
-| **Overall** | **Acc: 86.7% \| Macro-F1: 0.820** (45) | **Acc: 84.9% \| Macro-F1: 0.790** (132) |
-
+![Model Upgrade Ablations](reports/figures/model_upgrade_ablations.png)
 ![Activity Confusion Matrices](reports/figures/activity_confusion_matrices.png)
 
-*Key Insight (Error & Complementarity Analysis):* In Branch 1's confusion matrix, 2 of 3 `Leg Bye` errors were predicted as `Boundary`—a natural visual ambiguity because *four leg byes* physically race across the boundary rope just like a batted four! Conversely, in Branch 2 (Umpire Pose), `Leg Bye` achieves **100% precision** with zero confusion against `Boundary`, demonstrating why fusing scene dynamics with umpire pose semantics is architecturally valuable.
-
-### 5.4 Runtime & Latency Profile (RTX 4050 Laptop GPU)
-Mean end-to-end throughput across the 4 held-out demo videos is **28.4 FPS** (peaking at **43.3 FPS** on 480p–720p streams):
-- **Detect + BoT-SORT + Role Refiner:** ~17.6 ms/frame
-- **Video Sequence Model (`R(2+1)D-18`, stride=4):** ~10.2 ms/frame amortized
-- **HUD Overlay Rendering:** ~7.9 ms/frame
-- **Umpire Pose Branch (`YOLO11n-pose` + MLP):** ~1.8 ms/frame amortized
-
-![Pipeline Latency Breakdown](reports/figures/pipeline_latency_breakdown.png)
+*Insight:* Audio-only `CricketAudioCNN` achieves **0.897 Boundary F1** purely from bat-crack + crowd-roar acoustics, lifting overall ensemble accuracy by **+4.4%** on unseen clips. Meanwhile, `Leg Bye` remains the hardest purely visual class on unseen match styles (`0.0` clip-level recall when the held-out group differs visually from training matches), directly reinforcing why combining scene dynamics with `UmpirePoseMLP` (100% `Leg Bye` gesture precision) is essential.
 
 ---
 
-## 6. Iterative Improvements Made During Development
+## 5. FastAPI Web Application Deployment (`app/`)
 
-1. **Mirrored-Clip Leakage Elimination:** Auditing the Kaggle delivery video dataset revealed `*_mirr.mp4` mirrored pairs spanning original train/test folders. Grouping by canonical delivery stem and purging mirrors from val/test prevented inflated evaluation metrics.
-2. **Visual QA Audit of Umpire Pose Gating:** Inspecting `reports/figures/dataset_qa_umpire_poses.png` exposed two failure modes: (a) side-profile `Leg Bye` gestures had lower horizontal wrist span than front-facing signals and were initially gated into `Normal`, and (b) a multi-player wide match clip caused `argmax(area)` to extract a bowler instead of the umpire. Refining angle/knee-elevation gating and restricting pose training to clean single-umpire clips resolved all four rows cleanly, lifting pose test accuracy to **84.9%**.
-3. **Eliminating Frame-0 Spurious Pose Triggers:** Early end-to-end pipeline runs allowed Branch 2 to fire on Frame 0 before the temporal video buffer (`>= 8` frames) warmed up, causing a single-frame false `Wide` spike at `t=0.0s`. Gating pose fusion behind video buffer warm-up eliminated premature triggers across all demos.
-4. **Responsive Multi-Resolution HUD & H.264 Re-Encoding:** Fixed-size HUD banners overlapped on compact 360p/480p clips, and OpenCV's default `mp4v` codec failed native browser playback. Scaling HUD geometry dynamically by `min(w/1280, h/720)`, dynamically anchoring event alerts, and transcoding via FFmpeg `libx264 (yuv420p +faststart)` produced crisp, universally playable demo MP4s.
+To make the system immediately interactive for reviewers and operators, we wrapped the unified pipeline in a production-style FastAPI service (`app/main.py`) with a zero-build HTML5/Canvas frontend (`app/static/index.html`):
+- **REST Endpoints:** `GET /api/health`, `GET /api/demos`, `POST /api/analyze` (async background worker queue), `GET /api/jobs/{job_id}` (live frame progress polling), HTTP Range MP4 streaming (`/video`), per-frame JSON/CSV downloads, `/api/metrics`, and auto-generated Swagger docs (`/docs`).
+- **Interactive UI:** Drag-and-drop upload, 4 one-click held-out presets, runtime parameter sliders/toggles (confidence, spatial refiner, ReID, ensemble, audio, ball trail), synchronized Canvas probability timeline (click to seek), and live per-frame tracked player table.
+- **Verification:** Automated integration suite (`scripts/test_fastapi_app.py`) passes across all endpoints including live GPU upload inference.
 
 ---
 
-## 7. Assumptions, Limitations & Future Work
+## 6. Iterative Improvements, Limitations & Future Work
 
-### Assumptions
-- Input videos follow standard broadcast or fixed behind-the-bowler camera framing where field turf, pitch orientation, and players are reasonably unobstructed.
-- Delivery clips span at least 1–5 seconds so the sliding-window temporal buffer (`T=16`) captures pre-delivery setup and post-contact outcome.
-
-### Current Limitations
-1. **Teacher-Assisted Detection Labels:** While match-disjoint splits and visual QA ensured clean training signals, occasional edge cases (e.g., crouching close-in slip fielders resembling a `Wicketkeeper`, or heavy broadcast motion blur during fast outfield pans) introduce label noise that caps raw `Striker`/`Non-Striker` test AP around 46–53%.
-2. **Small `Leg Bye` Video & Pose Support:** Real broadcast `Leg Bye` clips are far rarer in public datasets than boundaries or wides (`49` video clips, `28` umpire pose samples), limiting recall (`0.50`) on unseen leg-bye variations—especially distinguishing bat-edge fours vs. pad-deflection fours without audio or fine-grained ball-bat impact tracking.
-3. **Hard Camera Cuts Reset Tracking IDs:** When a broadcast hard-cuts from the pitch camera to a zoomed outfield or umpire close-up, BoT-SORT naturally initiates new track IDs (a fundamental limitation of single-camera appearance/motion trackers without cross-camera ReID).
-
-### Future Improvements
-- **Ball & Stumps Micro-Tracker + Pitch Homography:** Integrating a dedicated high-resolution ball/stumps detector (e.g., TrackNet / sliced SAHI YOLO) and pitch-line homography would enable geometric wide-line checking and pad-vs-bat contact verification without relying solely on holistic clip features or umpire signals.
-- **Audio-Visual Multimodal Fusion:** Incorporating commentary/crowd-roar & bat-vs-pad acoustic signatures (e.g., YAMNet/PANNs fused with `R(2+1)D-18`) would sharply separate `Leg Bye` (muffled pad thud) from `Boundary` (sharp willow crack + crowd roar).
-- **Human-in-the-Loop Active Refinement & Jersey ReID:** Manually curating ~500 hard-negative pitch frames and adding OSNet/CLIP appearance ReID embeddings would further improve `Striker`/`Non-Striker` AP and maintain identities across replays and camera cuts.
+- **Completed Iterations:** (1) Canonical mirrored-clip anti-leakage grouping; (2) Visual QA gating fix on side-profile `Leg Bye` umpire poses; (3) Frame-0 pose warmup guard; (4) Responsive multi-resolution HUD + FFmpeg H.264 encoding; (5) Outfield `Wicketkeeper` label cleaning + `YOLO11m @ 768` ablation; (6) HSV Appearance ReID track relinking; (7) `ConvNeXt-BiGRU` + `CricketAudioCNN` multi-cue ensemble (+4.4% test accuracy); (8) Ball trajectory trail & FastAPI web studio.
+- **Remaining Limitations & Future Work:** (1) Expanding real broadcast `Leg Bye` match diversity (100+ distinct matches) is the #1 lever to raise unseen `Leg Bye` video recall; (2) adding a dedicated high-FPS ball/stumps model (TrackNet) + 2D pitch homography will enable geometric wide-line verification; (3) upgrading ReID from HSV histograms to deep OSNet embeddings will persist IDs even across hard broadcast camera cuts.

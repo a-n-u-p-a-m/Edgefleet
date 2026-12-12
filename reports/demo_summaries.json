@@ -6,18 +6,18 @@
     "output_csv": "outputs\\annotations\\wide_demo.csv",
     "video_summary": {
       "predicted_outcome": "Wide",
-      "peak_confidence": 0.9442,
+      "peak_confidence": 0.9673,
       "event_interval_sec": [
         0.267,
         1.533
       ]
     },
-    "processing_fps": 11.35,
+    "processing_fps": 9.31,
     "stage_ms_per_frame": {
-      "detect_track": 30.71,
-      "pose": 3.18,
-      "video_act": 14.05,
-      "render": 19.84
+      "detect_track": 44.9,
+      "pose": 3.65,
+      "video_act": 16.99,
+      "render": 20.82
     },
     "total_frames_processed": 47
   },
@@ -28,18 +28,18 @@
     "output_csv": "outputs\\annotations\\leg_bye_demo.csv",
     "video_summary": {
       "predicted_outcome": "Leg Bye",
-      "peak_confidence": 0.851,
+      "peak_confidence": 0.9863,
       "event_interval_sec": [
         0.267,
         8.451
       ]
     },
-    "processing_fps": 30.47,
+    "processing_fps": 26.65,
     "stage_ms_per_frame": {
-      "detect_track": 14.08,
-      "pose": 1.2,
-      "video_act": 9.38,
-      "render": 4.74
+      "detect_track": 16.09,
+      "pose": 1.27,
+      "video_act": 12.14,
+      "render": 4.65
     },
     "total_frames_processed": 254
   },
@@ -50,18 +50,18 @@
     "output_csv": "outputs\\annotations\\boundary_four_demo.csv",
     "video_summary": {
       "predicted_outcome": "Boundary",
-      "peak_confidence": 0.793,
+      "peak_confidence": 0.7644,
       "event_interval_sec": [
         0.267,
         8.475
       ]
     },
-    "processing_fps": 43.78,
+    "processing_fps": 37.77,
     "stage_ms_per_frame": {
-      "detect_track": 11.82,
-      "pose": 0.05,
-      "video_act": 7.69,
-      "render": 1.66
+      "detect_track": 12.43,
+      "pose": 0.06,
+      "video_act": 10.68,
+      "render": 1.57
     },
     "total_frames_processed": 255
   },
@@ -72,18 +72,18 @@
     "output_csv": "outputs\\annotations\\boundary_six_demo.csv",
     "video_summary": {
       "predicted_outcome": "Boundary",
-      "peak_confidence": 0.9847,
+      "peak_confidence": 0.6262,
       "event_interval_sec": [
         0.32,
         8.48
       ]
     },
-    "processing_fps": 26.52,
+    "processing_fps": 23.78,
     "stage_ms_per_frame": {
-      "detect_track": 14.36,
-      "pose": 2.83,
-      "video_act": 9.95,
-      "render": 5.68
+      "detect_track": 16.77,
+      "pose": 2.81,
+      "video_act": 12.24,
+      "render": 5.19
     },
     "total_frames_processed": 213
   }

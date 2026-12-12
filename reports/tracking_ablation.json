@@ -1,11 +1,12 @@
 {
-  "total_track_frame_transitions": 1552,
-  "unique_tracks": 91,
-  "mean_track_length_frames": 18.05,
+  "total_track_frame_transitions": 1558,
+  "unique_tracks": 85,
+  "mean_track_length_frames": 19.33,
   "raw_role_flips": 116,
   "refined_role_flips": 38,
-  "raw_flip_rate_pct": 7.47,
-  "refined_flip_rate_pct": 2.45,
+  "raw_flip_rate_pct": 7.45,
+  "refined_flip_rate_pct": 2.44,
   "flip_reduction_pct": 67.2,
-  "spatial_context_adjustments": 130
+  "spatial_context_adjustments": 130,
+  "reid_relinks": 6
 }

@@ -112,7 +112,10 @@ def slice_video_segments(
                 "veryfast",
                 "-crf",
                 "25",
-                "-an",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "64k",
                 str(dst),
             ]
             res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -231,6 +234,8 @@ def build_video_activity_dataset() -> pd.DataFrame:
         (Path("data/raw/youtube_clips/leg_bye/n6WupnbUhNw.mp4"), "yt_lb_stokes_deflect", 4.5, 5.5, 10),
         (Path("data/raw/youtube_clips/leg_bye/QNJCLcgGqSQ.mp4"), "yt_lb_confusing4", 4.5, 4.0, 5),
         (Path("data/raw/youtube_clips/leg_bye/zv8dVncYyNU.mp4"), "yt_lb_archer_deflect", 4.5, 4.5, 5),
+        (Path("data/raw/youtube_clips/leg_bye/7QN4NOEoDUw.mp4"), "yt_lb_4legbyes_lbw", 4.5, 4.0, 4),
+        (Path("data/raw/youtube_clips/leg_bye/BO8_kDx4uPM.mp4"), "yt_lb_emirates_t20", 4.5, 3.5, 4),
     ]
     for vp, grp, sd, st, mx in leg_bye_sources:
         if vp.exists():

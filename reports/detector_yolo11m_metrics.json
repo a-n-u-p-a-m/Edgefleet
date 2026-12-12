@@ -1,0 +1,15 @@
+{
+  "model": "yolo11m",
+  "imgsz": 768,
+  "map50": 0.5631,
+  "map50_95": 0.5141,
+  "precision": 0.4952,
+  "recall": 0.5594,
+  "per_class_ap50": {
+    "Striker": 0.4066,
+    "Non-Striker": 0.4428,
+    "Umpire": 0.6355,
+    "Wicketkeeper": 0.6342,
+    "Other Person": 0.6963
+  }
+}
