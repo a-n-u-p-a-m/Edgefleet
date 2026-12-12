@@ -57,6 +57,7 @@ pip install -r requirements.txt
 ## Execution Commands
 
 ### 1. Launch Interactive FastAPI Demo Web App
+See [`DEMO_GUIDE.md`](DEMO_GUIDE.md) for a full walkthrough of all UI features, runtime controls, REST endpoints, and troubleshooting.
 ```bash
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
