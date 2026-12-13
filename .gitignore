@@ -30,5 +30,9 @@ Thumbs.db
 kaggle.json
 roboflow_api_key.txt
 
-# Assessment prompt PDF (keep local, do not clutter submission repo if unneeded)
+# Assessment prompt & personal local reference markdown docs (only README.md pushed)
 edgefleet_ai_test_kit.pdf
+CODEBASE_EXPLANATION.md
+DEMO_GUIDE.md
+TECHNICAL_REPORT.md
+data/DATA_DOCUMENTATION.md
