@@ -44,7 +44,7 @@ from src.pipeline import CricketAnalyticsPipeline
 from src.visualization.highlights import build_highlight_reel
 from src.visualization.match_report import build_match_report_pdf
 
-YTDLP_BIN = str(Path(sys.executable).parent / "yt-dlp.exe")
+YTDLP_BIN = shutil.which("yt-dlp") or str(Path(sys.executable).parent / ("yt-dlp.exe" if os.name == "nt" else "yt-dlp"))
 FFMPEG_BIN = imageio_ffmpeg.get_ffmpeg_exe()
 
 JOBS_DIR = ROOT / "outputs" / "webapp_jobs"
