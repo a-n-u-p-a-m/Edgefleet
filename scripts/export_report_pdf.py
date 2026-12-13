@@ -51,6 +51,14 @@ def build_html() -> str:
 
     pf_vid = pf_m["modes"]["video_only"]
     pf_full = pf_m["modes"]["video_audio_pose"]
+    max_onnx_err = max((b.get("max_abs_diff", 0.0) for b in edge_m.get("benchmarks", [])), default=0.0)
+    min_spd = min((b.get("cpu_speedup_x", 1.0) for b in edge_m.get("benchmarks", [])), default=1.0)
+    max_spd = max((b.get("cpu_speedup_x", 1.0) for b in edge_m.get("benchmarks", [])), default=1.0)
+    yolo_bench = next((b for b in edge_m.get("benchmarks", []) if "YOLO" in b["model"]), None)
+    yolo_ort_ms = yolo_bench["onnx_cpu_ms"] if yolo_bench else 47.1
+    yolo_int8_mb = yolo_bench.get("int8_size_mb", 9.4) if yolo_bench else 9.4
+    av_lb_prec = rav["report"]["Leg Bye"]["precision"] * 100.0
+    av_bnd_rec = rav["report"]["Boundary"]["recall"] * 100.0
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -109,7 +117,7 @@ def build_html() -> str:
   <div class="kpi"><div class="val">{r1['macro_f1']:.3f}</div><div class="lbl">Test Macro-F1 (78.8% Acc)<br/>Unseen Leg Bye Recall: 0%&rarr;50%</div></div>
   <div class="kpi"><div class="val">{pf_full['accuracy']*100:.0f}%</div><div class="lbl">3-Modality Streaming Bench<br/>({pf_full['correct']}/{pf_full['total']} clips vs {pf_vid['correct']}/{pf_vid['total']} Video-Only)</div></div>
   <div class="kpi"><div class="val">-{trk_m['flip_reduction_pct']:.1f}%</div><div class="lbl">Role-Flip Reduction<br/>Deep ReID + {trk_m.get('shot_cuts_detected',0)} Shot Cuts</div></div>
-  <div class="kpi"><div class="val">2.2–11.6&times;</div><div class="lbl">ONNX CPU Speedup + 4&times; INT8<br/>YOLO11s: 47.1 ms · 9.4 MB INT8</div></div>
+  <div class="kpi"><div class="val">{min_spd:.1f}–{max_spd:.1f}&times;</div><div class="lbl">ONNX CPU Speedup + 4&times; INT8<br/>YOLO11s: {yolo_ort_ms:.1f} ms · {yolo_int8_mb:.1f} MB INT8</div></div>
 </div>
 
 <h2>1. Executive Summary</h2>
@@ -154,7 +162,7 @@ def build_html() -> str:
 
     <rect x="358" y="172" width="182" height="66" rx="6" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
     <text x="449" y="194" text-anchor="middle" fill="#0f172a" font-size="9.4" font-weight="700">Multi-Cue Late Fusion</text>
-    <text x="449" y="209" text-anchor="middle" fill="#475569" font-size="8">60/40 Video + 15% Audio</text>
+    <text x="449" y="209" text-anchor="middle" fill="#475569" font-size="8">80/20 Video + 15% Audio</text>
     <text x="449" y="222" text-anchor="middle" fill="#475569" font-size="8">+ Gated Pose + Hysteresis</text>
 
     <rect x="560" y="180" width="108" height="50" rx="6" fill="#fff" stroke="#0f766e" stroke-width="1.4"/>
@@ -172,7 +180,7 @@ def build_html() -> str:
     <text x="807" y="159" text-anchor="middle" fill="#cbd5e1" font-size="8">&rarr; 4 Edge ONNX Graphs</text>
 
     <rect x="708" y="186" width="198" height="68" rx="7" fill="#1d4ed8"/>
-    <text x="807" y="212" text-anchor="middle" fill="#fff" font-size="9.6" font-weight="700">FastAPI Studio v3 + Docker</text>
+    <text x="807" y="212" text-anchor="middle" fill="#fff" font-size="9.6" font-weight="700">FastAPI Studio v4 + Docker</text>
     <text x="807" y="227" text-anchor="middle" fill="#dbeafe" font-size="8">Model Picker · Compare A/B</text>
     <text x="807" y="241" text-anchor="middle" fill="#dbeafe" font-size="8">YouTube Trim · /docs Swagger</text>
 
@@ -191,21 +199,21 @@ def build_html() -> str:
     <line x1="668" y1="202" x2="706" y2="144" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
     <line x1="668" y1="214" x2="706" y2="220" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
   </svg>
-  <div class="cap">Figure 1: Production v3 architecture coupling shot-cut gated Deep ReID tracking, pitch corridor geometry, Focal+TTA multi-cue activity ensemble, ONNX export, and FastAPI Studio v3.</div>
+  <div class="cap">Figure 1: Production v4 architecture coupling shot-cut gated Deep ReID tracking, ICC 2D pitch homography, Focal+Mixup+TTA multi-cue activity ensemble, live ONNX edge inference, and FastAPI Studio v4.</div>
 </div>
 
-<h3>Core v3 Engineering Upgrades</h3>
+<h3>Core v4 Engineering Upgrades</h3>
 <ul>
   <li><strong>Solving Unseen <code>Leg Bye</code> Recall:</strong> Added curated broadcast <code>Leg Bye</code> clips, <code>FocalCrossEntropyLoss</code> (&gamma;=1.5), class-balanced <code>WeightedRandomSampler</code>, and 3-Crop Temporal TTA — lifting <code>R(2+1)D-18</code> Macro-F1 from 0.610 &rarr; <strong>0.761</strong> and unseen <code>Leg Bye</code> recall from <strong>0% &rarr; 50.0%</strong>.</li>
-  <li><strong>Hybrid Deep ReID + Shot-Cut Gating + Pitch Corridor:</strong> Upgraded appearance relinking to 70% <code>MobileNetV3-Small</code> (576-dim) + 30% HSV (128-dim) with HSV correlation shot-cut resets, plus perspective pitch-strip wide guidelines and ball trails.</li>
-  <li><strong>Edge &amp; Productization:</strong> Exported all 4 models to ONNX (up to 19&times; CPU speedup), added FastAPI Compare Mode, YouTube Trimmer, Highlights Auto-Cutter, Docker packaging, and a full <code>CODEBASE_EXPLANATION.md</code> walkthrough.</li>
+  <li><strong>Hybrid Deep ReID + Shot-Cut Gating + ICC 2D Homography:</strong> Upgraded appearance relinking to 60% <code>MobileNetV3-Small</code> (576-dim) + 40% HSV (128-dim) with HSV correlation shot-cut resets (&tau;=0.62), plus learned stumps anchors (<code>stumps_ball_yolo11n.pt</code>), 4-point ICC 2D pitch homography (3.05 m &times; 20.12 m), and ball trails.</li>
+  <li><strong>Edge &amp; Productization:</strong> Exported all 4 core models to ONNX FP32/INT8 ({min_spd:.2f}&times;–{max_spd:.1f}&times; CPU speedup, 4&times; INT8 compression) with live ONNX Runtime backend switching, FastAPI Compare Mode, YouTube Trimmer, Over Scorecard, Per-Video PDF Reports, GitHub Actions CI, and Docker packaging (<code>README.md</code>).</li>
 </ul>
 
 <div class="page-break"></div>
 
 <h2>3. Dataset Curation &amp; Leakage-Free Split Protocol</h2>
 <p>
-  All sources, URLs, and licenses are logged in <code>data/DATA_DOCUMENTATION.md</code> &amp; <code>data/splits/youtube_sources_manifest.json</code>:
+  All sources, URLs, and licenses are logged in <code>README.md</code> &amp; <code>data/splits/youtube_sources_manifest.json</code>:
   (1) Kaggle <em>Cricket Videos of Legal, Wide, LBW and No Balls</em> (239 delivery clips, canonicalized to eliminate upstream <code>*_mirr.mp4</code> split leakage);
   (2) Kaggle <em>Sample Cricket Video Clips</em> (35 international/IPL/WC19 matches split strictly by match ID);
   (3) Public YouTube cricket match &amp; umpire clips (audited to remove video-game and off-topic footage, preserving AAC audio tracks).
@@ -262,7 +270,7 @@ def build_html() -> str:
     <tr><td><strong>Branch 1a: <code>R(2+1)D-18</code> (Focal + TTA)</strong></td><td class="num"><strong>{r1['accuracy']*100:.1f}%</strong></td><td class="num"><strong>{r1['macro_f1']:.3f}</strong></td><td class="num"><strong>{r1['report']['Normal']['f1-score']:.3f}</strong></td><td class="num">{r1['report']['Wide']['f1-score']:.3f}</td><td class="num"><strong>{r1['report']['Leg Bye']['f1-score']:.3f}</strong></td><td class="num">{r1['report']['Boundary']['f1-score']:.3f}</td><td><strong>50.0% unseen Leg Bye recall (6/12)</strong></td></tr>
     <tr><td>Branch 1b: <code>ConvNeXt-BiGRU</code> (Mixup)</td><td class="num">{r2['accuracy']*100:.1f}%</td><td class="num">{r2['macro_f1']:.3f}</td><td class="num">{r2['report']['Normal']['f1-score']:.3f}</td><td class="num">{r2['report']['Wide']['f1-score']:.3f}</td><td class="num">{r2['report']['Leg Bye']['f1-score']:.3f}</td><td class="num">{r2['report']['Boundary']['f1-score']:.3f}</td><td>+0.089 F1 via Mixup + WD</td></tr>
     <tr><td>Video Ensemble (80/20)</td><td class="num">{re['accuracy']*100:.1f}%</td><td class="num">{re['macro_f1']:.3f}</td><td class="num"><strong>{re['report']['Normal']['f1-score']:.3f}</strong></td><td class="num">{re['report']['Wide']['f1-score']:.3f}</td><td class="num">{re['report']['Leg Bye']['f1-score']:.3f}</td><td class="num">{re['report']['Boundary']['f1-score']:.3f}</td><td>+0.064 F1 vs 60/40 blend</td></tr>
-    <tr><td><strong>Audio-Visual Ensemble (+15% Audio)</strong></td><td class="num"><strong>{rav['accuracy']*100:.1f}%</strong></td><td class="num">{rav['macro_f1']:.3f}</td><td class="num"><strong>{rav['report']['Normal']['f1-score']:.3f}</strong></td><td class="num"><strong>{rav['report']['Wide']['f1-score']:.3f}</strong></td><td class="num">{rav['report']['Leg Bye']['f1-score']:.3f}</td><td class="num"><strong>{rav['report']['Boundary']['f1-score']:.3f}</strong></td><td><strong>100% Leg Bye prec, 93.8% Bnd rec</strong></td></tr>
+    <tr><td><strong>Audio-Visual Ensemble (+15% Audio)</strong></td><td class="num"><strong>{rav['accuracy']*100:.1f}%</strong></td><td class="num">{rav['macro_f1']:.3f}</td><td class="num"><strong>{rav['report']['Normal']['f1-score']:.3f}</strong></td><td class="num"><strong>{rav['report']['Wide']['f1-score']:.3f}</strong></td><td class="num">{rav['report']['Leg Bye']['f1-score']:.3f}</td><td class="num"><strong>{rav['report']['Boundary']['f1-score']:.3f}</strong></td><td><strong>{av_lb_prec:.0f}% Leg Bye prec, {av_bnd_rec:.1f}% Bnd rec</strong></td></tr>
     <tr><td>Branch 2: <code>UmpirePoseMLP</code> (132 Poses)</td><td class="num"><strong>{pose_m['test_accuracy']*100:.1f}%</strong></td><td class="num"><strong>{pose_m['test_macro_f1']:.3f}</strong></td><td class="num">0.888</td><td class="num">0.842</td><td class="num">0.667</td><td class="num">0.762</td><td>100% Leg Bye signal precision</td></tr>
     <tr><td>Branch 3: <code>CricketAudioCNN</code> (32 Audio)</td><td class="num">{aud_m['test_accuracy']*100:.1f}%</td><td class="num">{aud_m['test_macro_f1']:.3f}</td><td class="num">—</td><td class="num">0.667</td><td class="num">0.400</td><td class="num"><strong>0.821</strong></td><td>100% Bnd recall, 100% LB prec</td></tr>
   </tbody>
@@ -283,7 +291,7 @@ def build_html() -> str:
       <tbody>{edge_rows}</tbody>
     </table>
     <div class="callout">
-      <strong>3-Modality Streaming Bench (9 real match clips):</strong> Video-Only achieved <strong>{pf_vid['correct']}/{pf_vid['total']} ({pf_vid['accuracy']*100:.1f}%)</strong>; adding real broadcast Audio + Umpire Pose raised end-to-end streaming accuracy to <strong>{pf_full['correct']}/{pf_full['total']} ({pf_full['accuracy']*100:.1f}%)</strong>. All 4 ONNX exports verified within <code>&le; 2.86e-6</code> max abs error.
+      <strong>3-Modality Streaming Bench (9 real match clips):</strong> Video-Only achieved <strong>{pf_vid['correct']}/{pf_vid['total']} ({pf_vid['accuracy']*100:.1f}%)</strong>; adding real broadcast Audio + Umpire Pose raised end-to-end streaming accuracy to <strong>{pf_full['correct']}/{pf_full['total']} ({pf_full['accuracy']*100:.1f}%)</strong>. All 4 ONNX exports verified within <code>&le; {max_onnx_err:.1e}</code> max abs diff.
     </div>
   </div>
   <div class="fig" style="margin-top:0;">
@@ -329,22 +337,22 @@ def build_html() -> str:
   <li><strong>Zero-Leakage Data Hygiene:</strong> Canonicalized <code>*_mirr.mp4</code> Kaggle files, purged video-game/off-topic YouTube downloads, cleaned 25 false crouching-outfielder <code>Wicketkeeper</code> annotations, and preserved AAC audio tracks across broadcast demos.</li>
   <li><strong>Unseen <code>Leg Bye</code> Recall Breakthrough:</strong> Combined Focal Cross-Entropy Loss (&gamma;=1.5), Balanced <code>WeightedRandomSampler</code>, extra broadcast clips, and 3-Crop Temporal TTA — boosting <code>R(2+1)D-18</code> Macro-F1 from 0.610 &rarr; <strong>0.761</strong> and unseen <code>Leg Bye</code> recall from <strong>0% &rarr; 50.0%</strong>.</li>
   <li><strong>Shot-Cut Gated Deep ReID &amp; Pitch Corridor:</strong> Upgraded appearance linking to <code>MobileNetV3-Small</code> + HSV with HSV correlation shot-cut resets (-67.2% role flips, 3 cuts cleanly isolated) and added perspective pitch-strip wide guidelines + glowing ball trail.</li>
-  <li><strong>ONNX Edge Export &amp; Full-Stack Studio v3:</strong> Verified 2.4&times;–19&times; CPU edge speedups (<code>YOLO11s</code> at 48.5 ms/f), 100% 3-modality streaming accuracy on 9 match clips, Docker containerization, and thorough codebase documentation (<code>CODEBASE_EXPLANATION.md</code>).</li>
+  <li><strong>ONNX Edge Export &amp; Full-Stack Studio v4:</strong> Verified {min_spd:.2f}&times;–{max_spd:.1f}&times; FP32 CPU edge speedups (<code>YOLO11s</code> at {yolo_ort_ms:.1f} ms/f, {yolo_int8_mb:.1f} MB INT8), 100% 3-modality streaming accuracy on 9 match clips, live ONNX engine switching, Over Scorecard, Per-Video PDF Reports, GitHub Actions CI, and Docker containerization (<code>README.md</code>).</li>
 </ol>
 
 <h3>Assumptions, Current Limitations &amp; Next-Generation Roadmap</h3>
 <ul>
   <li><strong>Assumptions:</strong> Broadcast or behind-the-bowler camera angles with clips spanning &ge;1.5 s so sliding temporal windows observe both delivery and outcome.</li>
-  <li><strong>Current Limitations:</strong> (1) <code>ConvNeXt-BiGRU</code> still trails <code>R(2+1)D-18</code> on unseen <code>Leg Bye</code> clips due to higher parameter variance on small minority-class counts; (2) heuristic pitch-corridor geometry depends on visible <code>Wicketkeeper</code>/<code>Umpire</code> anchors rather than calibrated camera homography; (3) fast-moving leather balls can blur below 30 FPS.</li>
-  <li><strong>Next-Gen Production Roadmap:</strong> Scale curated broadcast <code>Leg Bye</code> diversity to 150+ independent matches; train a dedicated high-FPS ball/stumps keypoint model (TrackNet + 2D pitch homography) for centimeter-accurate wide-line verification; and deploy TensorRT INT8 engines on edge GPUs (Jetson Orin) for 60+ FPS multi-camera stadium analytics.</li>
+  <li><strong>Current Limitations:</strong> (1) <code>ConvNeXt-BiGRU</code> still trails <code>R(2+1)D-18</code> on unseen <code>Leg Bye</code> clips due to higher parameter variance on small minority-class counts; (2) single-camera HSV/stumps homography (<code>stumps_ball_yolo11n.pt</code> test mAP@0.5 = 0.128) is less accurate than calibrated multi-camera Hawk-Eye tracking during rapid broadcast zooms; (3) fast-moving leather balls can blur below 30 FPS.</li>
+  <li><strong>Next-Gen Production Roadmap:</strong> Scale curated broadcast <code>Leg Bye</code> diversity to 150+ independent matches; train a dedicated high-FPS ball/stumps keypoint model (TrackNet + calibrated multi-view homography) for centimeter-accurate wide-line verification; and deploy TensorRT INT8 engines on edge GPUs (Jetson Orin) for 60+ FPS multi-camera stadium analytics.</li>
 </ul>
 
 <div class="callout" style="margin-top:10px;">
-  <strong>Reproducibility &amp; Repository Inventory:</strong> All 7 PyTorch/YOLO weights fit directly inside the public GitHub repository (&lt;60 MB each:
-  <code>player_role_yolo11s.pt</code> 18.3 MB, <code>player_role_yolo11m.pt</code> 38.6 MB, <code>activity_video_r2plus1d.pt</code> 59.8 MB,
-  <code>activity_video_convnext_bigru.pt</code> 58.7 MB, <code>yolo11n-pose.pt</code> 6.0 MB, <code>activity_audio_cnn.pt</code> 0.87 MB,
-  <code>umpire_pose_mlp.pt</code> 0.14 MB) alongside 4 H.264 demos, JSON/CSV annotations, <code>Dockerfile</code>, <code>DEMO_GUIDE.md</code>,
-  and <code>CODEBASE_EXPLANATION.md</code>.
+  <strong>Reproducibility &amp; Repository Inventory:</strong> All 8 PyTorch/YOLO weights fit directly inside the public GitHub repository (&lt;60 MB each:
+  <code>player_role_yolo11s.pt</code> 18.3 MB, <code>player_role_yolo11m.pt</code> 38.6 MB, <code>stumps_ball_yolo11n.pt</code> 18.3 MB,
+  <code>activity_video_r2plus1d.pt</code> 59.8 MB, <code>activity_video_convnext_bigru.pt</code> 58.7 MB, <code>yolo11n-pose.pt</code> 6.0 MB,
+  <code>activity_audio_cnn.pt</code> 0.87 MB, <code>umpire_pose_mlp.pt</code> 0.14 MB) alongside 4 H.264 demos, 8 JSON/CSV annotation files,
+  <code>Dockerfile</code>, <code>docker-compose.yml</code>, GitHub Actions CI, and <code>README.md</code>.
 </div>
 
 </body>
